@@ -25,6 +25,14 @@ export default defineConfig({
         name: 'dev-sitemap-server',
         configureServer(server) {
           server.middlewares.use((req, res, next) => {
+            if (req.url === '/games/artcatcher' || req.url === '/games/nipponciv') {
+              res.statusCode = 301;
+              res.setHeader('Location', `${req.url}/`);
+              return res.end();
+            }
+            if (req.url === '/games/artcatcher/' || req.url === '/games/nipponciv/') {
+              req.url = `${req.url}index.html`;
+            }
             if (req.url && req.url.includes('.task')) {
               res.setHeader('Content-Type', 'application/octet-stream');
             }
@@ -45,6 +53,11 @@ export default defineConfig({
         },
         configurePreviewServer(server) {
           server.middlewares.use((req, res, next) => {
+            if (req.url === '/games/artcatcher' || req.url === '/games/nipponciv') {
+              res.statusCode = 301;
+              res.setHeader('Location', `${req.url}/`);
+              return res.end();
+            }
             if (req.url && req.url.includes('.task')) {
               res.setHeader('Content-Type', 'application/octet-stream');
             }
@@ -146,10 +159,6 @@ export default defineConfig({
     })
   ],
   redirects: {
-    '/games/artcatcher': '/games/artcatcher/index.html',
-    '/games/artcatcher/': '/games/artcatcher/index.html',
-    '/games/nipponciv': '/games/nipponciv/index.html',
-    '/games/nipponciv/': '/games/nipponciv/index.html',
     '/games/kousuan': '/games/math/',
     '/games/kousuan/': '/games/math/',
     '/sitemap.xml': '/sitemap-index.xml'
