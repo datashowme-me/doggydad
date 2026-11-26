@@ -5,9 +5,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <BaseLayout
-  title="游戏模块 · 口算速算与体感互动实验 | WordsMaster"
-  description="WordsMaster 游戏模块：专为小学低年级打造的 100 以内口算速算闯关、摄像头 AI 手势体感切水果与 Three.js 3D 艺术抓娃娃机，纯前端本地运行。"
-  keywords={['口算速算', '小学数学口算', '100以内口算', '切水果', '体感游戏', '手势识别', '浏览器游戏', 'WordsMaster 游戏']}
+  title="游戏模块 · 口算速算、体感互动与文明地图 | WordsMaster"
+  description="WordsMaster 游戏模块：专为小学低年级打造的 100 以内口算速算闯关、单词大冒险、摄像头 AI 手势体感切水果、Three.js 3D 抓娃娃机与 NIPPONCIV 日本文明六边形战略地图，纯前端本地运行。"
+  keywords={['口算速算', '小学数学口算', '100以内口算', '切水果', '体感游戏', '手势识别', '日本文明地图', 'NIPPONCIV', '浏览器游戏', 'WordsMaster 游戏']}
 >
   <section class="games-page">
     <div class="games-hero">
@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <button type="button" class="tab-item active" role="tab" id="tab-btn-all" aria-selected="true" aria-controls="panel-all" data-tab="all">
           <span class="tab-icon">🌟</span>
           <span class="tab-title">全部游戏</span>
-          <span class="tab-count">4</span>
+          <span class="tab-count">5</span>
         </button>
         <button type="button" class="tab-item" role="tab" id="tab-btn-math" aria-selected="false" aria-controls="panel-math" data-tab="math">
           <span class="tab-icon">🧮</span>
@@ -43,6 +43,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="tab-icon">🧸</span>
           <span class="tab-title">3D 抓娃娃</span>
           <span class="tab-pill">Three.js</span>
+        </button>
+        <button type="button" class="tab-item" role="tab" id="tab-btn-nipponciv" aria-selected="false" aria-controls="panel-nipponciv" data-tab="nipponciv">
+          <span class="tab-icon">🗾</span>
+          <span class="tab-title">日本文明地图</span>
+          <span class="tab-pill">六边形战略</span>
         </button>
       </div>
     </div>
@@ -133,6 +138,27 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <span>艺术手办图鉴</span>
             </div>
             <div class="game-cta">启动抓娃娃机 →</div>
+          </div>
+        </a>
+
+        <!-- 日本文明地图卡片 -->
+        <a class="game-card nipponciv-card" href={`${base}/games/nipponciv/`}>
+          <div class="card-featured-badge" style="color:#f2dfb6; border-color:rgba(201,168,106,0.45);">🗾 新上线：数据战略地图</div>
+          <div class="game-cover nipponciv-cover">
+            <span class="cover-civ civ-1">🗾</span>
+            <span class="cover-civ civ-2">⛩️</span>
+            <span class="cover-civ civ-3">🚅</span>
+          </div>
+          <div class="game-body">
+            <h2>NIPPONCIV · 日本文明地图</h2>
+            <p>将真实日本 47 都道府县的地理、GDP、人口、新干线、产业与奇观数据，转化为《文明》风格六边形战略地图，支持多维度滤镜、文明年鉴与中英日三语切换。</p>
+            <div class="game-tags">
+              <span>47 都道府县真实数据</span>
+              <span>六边形战略地图</span>
+              <span>新干线与奇观</span>
+              <span>中 / EN / 日本語</span>
+            </div>
+            <div class="game-cta">探索日本文明 →</div>
           </div>
         </a>
       </div>
@@ -354,6 +380,31 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
       </div>
     </div>
+
+    <!-- Tab 5: 日本文明地图单独专栏 -->
+    <div class="tab-panel" id="panel-nipponciv" role="tabpanel" aria-labelledby="tab-btn-nipponciv" hidden>
+      <div class="game-detail-card">
+        <div class="detail-header">
+          <div class="detail-title-group">
+            <h2>🗾 NIPPONCIV · 日本文明六边形战略地图</h2>
+            <p>用《文明》策略沙盘的视角探索真实日本：47 都道府县的经济产出、人口分布、制造业重心、科研实力、新干线干网与历史奇观一览无余。</p>
+          </div>
+          <a class="btn-primary-action" href={`${base}/games/nipponciv/`}>
+            🗺️ 进入日本文明地图
+          </a>
+        </div>
+        <div class="detail-info-grid">
+          <div class="info-box">
+            <h4>🔍 多维数据透镜</h4>
+            <p>自由切换 GDP、人口密度、制造产出、科研指数与文化旅游等多种战略滤镜，点击任意六边形地块查看详尽情报。</p>
+          </div>
+          <div class="info-box">
+            <h4>📖 文明年鉴与快速检索</h4>
+            <p>支持 Ctrl+K 搜索任意城市、奇观或都道府县，内置完整排行榜年鉴、小地图定位与中/英/日三语实时切换。</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <script is:inline>
@@ -364,7 +415,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         math: document.getElementById('panel-math'),
         words: document.getElementById('panel-words'),
         fruitwave: document.getElementById('panel-fruitwave'),
-        artcatcher: document.getElementById('panel-artcatcher')
+        artcatcher: document.getElementById('panel-artcatcher'),
+        nipponciv: document.getElementById('panel-nipponciv')
       };
 
       function switchTab(tabKey, updateHash = true) {
@@ -682,6 +734,25 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .game-cover.artcatcher-cover {
     background: linear-gradient(135deg, #2e1065 0%, #3b0764 50%, #172554 100%);
   }
+
+  .game-cover.nipponciv-cover {
+    background: radial-gradient(circle at 50% 45%, rgba(201, 168, 106, 0.25), transparent 65%), linear-gradient(135deg, #0b1322 0%, #142238 55%, #1e293b 100%);
+    gap: 1.1rem;
+    font-size: 3rem;
+  }
+
+  .cover-civ {
+    display: inline-block;
+    transition: transform 0.25s ease;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  }
+  .cover-civ.civ-1 { animation: coverFruitBob1 3.4s ease-in-out infinite alternate; }
+  .cover-civ.civ-2 { animation: coverFruitBob2 2.9s ease-in-out infinite alternate; }
+  .cover-civ.civ-3 { animation: coverFruitBob3 3.1s ease-in-out infinite alternate; }
+
+  .game-card.nipponciv-card:hover .cover-civ.civ-1 { transform: scale(1.18) rotate(-6deg); }
+  .game-card.nipponciv-card:hover .cover-civ.civ-2 { transform: scale(1.22) translateY(-5px); }
+  .game-card.nipponciv-card:hover .cover-civ.civ-3 { transform: scale(1.18) translateX(4px); }
 
   @keyframes coverSlashSweep {
     0%, 30% { opacity: 0; transform: rotate(-30deg) translate(-60px, -50%); }

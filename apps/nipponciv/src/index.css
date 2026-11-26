@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', 'Noto Serif SC', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #091524;
+    color: #ebe6dc;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom discreet dark scrollbars for cartographic sidebars */
+.civ-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.civ-scroll::-webkit-scrollbar-track {
+  background: rgba(10, 15, 24, 0.35);
+}
+
+.civ-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 106, 0.28);
+  border-radius: 9999px;
+}
+
+.civ-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 106, 0.5);
+}

@@ -64,6 +64,18 @@ npm run build:artcatcher
 
 上游仓库、固定提交号及导入说明记录在 `apps/artcatcher/README.md`。
 
+## NIPPONCIV 日本文明地图模块
+
+源码位于 `apps/nipponciv/`，以普通目录纳入当前仓库管理，不包含独立 `.git` 或 Git 子模块。主站构建时会先构建本模块，再将产物发布到 `/games/nipponciv/`。
+
+```bash
+npm run dev:nipponciv
+npm run check:nipponciv
+npm run build:nipponciv
+```
+
+上游仓库、固定提交号及导入说明记录在 `apps/nipponciv/README.md`。
+
 ## 添加文章
 
 在 `src/content/posts/<category>/` 下创建 Markdown 文件。基础字段：

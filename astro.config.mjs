@@ -57,7 +57,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       customPages: [
-        'https://wordsmaster.app/games/artcatcher/'
+        'https://wordsmaster.app/games/artcatcher/',
+        'https://wordsmaster.app/games/nipponciv/'
       ],
       filter: (page) =>
         !page.includes('/posts/general/getting-started') &&
@@ -147,6 +148,8 @@ export default defineConfig({
   redirects: {
     '/games/artcatcher': '/games/artcatcher/index.html',
     '/games/artcatcher/': '/games/artcatcher/index.html',
+    '/games/nipponciv': '/games/nipponciv/index.html',
+    '/games/nipponciv/': '/games/nipponciv/index.html',
     '/games/kousuan': '/games/math/',
     '/games/kousuan/': '/games/math/',
     '/sitemap.xml': '/sitemap-index.xml'
