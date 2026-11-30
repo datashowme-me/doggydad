@@ -25,14 +25,14 @@ const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
 ---
 
 <BaseLayout
-  title="WordsMaster | 单词盲打练习 · 趣味互动游戏 · 独立技术博客"
-  description="WordsMaster (wordsmaster.app)：集 WordKey 英语单词盲打速记、双手指法视觉雷达、趣味少儿拼词与体感游戏，以及 AI Agent 架构、图灵奖历史与价值投资长期笔记于一体的综合数字平台。"
-  keywords={['WordsMaster', 'WordKey', '单词盲打', '标准指法', '双手指法雷达', '打字练习', '少儿英语游戏', 'AI Agent', 'DoggyDad', '技术博客', '价值投资', '图灵奖', '数字花园']}
+  title="WordsMaster | 独立技术与价值投资博客 · 互动实验工坊"
+  description="WordsMaster (wordsmaster.app) 是由工程师 DoggyDad 主笔的独立技术与价值投资博客，记录 AI Agent 架构、商业护城河、图灵奖先驱历史与读书笔记，并附带 WordKey 英语盲打与浏览器互动实验工坊。"
+  keywords={['WordsMaster', 'DoggyDad', '技术博客', 'AI Agent', '软件架构', '价值投资', '商业护城河', '图灵奖', '读书笔记', '数字花园', 'WordKey', '互动实验']}
   structuredData={[{
     '@type': 'CollectionPage',
     '@id': `${new URL(withBase('/'), Astro.site).toString()}#collection`,
-    name: 'WordsMaster · 单词盲打 · 互动游戏 · 深度博客',
-    description: '开箱即用的专业单词盲打与标准指法速记平台，兼具趣味交互实验，以及对 AI Agent 架构、图灵奖历史与价值投资的深度长文。',
+    name: 'WordsMaster · 独立技术与价值投资博客 · 互动实验工坊',
+    description: '聚焦 AI Agent 架构、价值投资、图灵奖先驱历史与读书笔记的长期数字花园，辅以 WordKey 英语盲打与浏览器互动实验。',
     mainEntity: { '@type': 'ItemList', itemListElement: homeItems }
   }]}
 >
@@ -47,20 +47,20 @@ const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
         <div class="hero-kicker">
           <span class="kicker-brand">WORDSMASTER</span>
           <span class="kicker-divider" aria-hidden="true">/</span>
-          <span class="kicker-subtitle">单词盲打 · 互动游戏 · 深度博客</span>
+          <span class="kicker-subtitle">独立技术与投资博客 · 互动实验工坊</span>
         </div>
         <h1 class="hero-title">
-          把单词练习变成肌肉记忆，<span class="hero-highlight">把技术思想写成长期笔记。</span>
+          把技术演进与投资思考，<span class="hero-highlight">写成可以反复阅读的长期笔记。</span>
         </h1>
         <p class="hero-desc">
-          开箱即用的专业单词盲打与标准指法速记平台，兼具寓教于乐的互动游戏实验室，以及对 AI Agent 架构、图灵奖先驱历史与价值投资的深度长文复盘。
+          聚焦 AI Agent 工程架构、价值投资护城河、图灵奖先驱历史与经典读书笔记；同时沉淀了 WordKey 英语盲打、文明模拟与浏览器体感等轻量互动实验。
         </p>
         <div class="hero-meta-bar" aria-label="全站统计">
+          <span class="meta-stat">📚 <strong>{posts.length}</strong> 篇深度长文</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
           <span class="meta-stat">⚡ <strong>WordKey</strong> 盲打速记</span>
           <span class="meta-sep" aria-hidden="true">·</span>
-          <span class="meta-stat">🎮 <strong>4</strong> 款沉浸游戏</span>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span class="meta-stat">📚 <strong>{posts.length}</strong> 篇长期深度专栏</span>
+          <span class="meta-stat">🧪 <strong>5</strong> 款互动实验</span>
         </div>
       </div>
 

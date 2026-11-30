@@ -1,22 +1,25 @@
-<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#1c1917"/>
-      <stop offset="100%" style="stop-color:#292524"/>
-    </linearGradient>
-    <linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#f4bd5f"/>
-      <stop offset="100%" style="stop-color:#df8a63"/>
+      <stop offset="0%" stop-color="#1d1b18"/>
+      <stop offset="100%" stop-color="#292520"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect x="80" y="80" width="1040" height="470" rx="20" fill="none" stroke="rgba(255, 255, 255, 0.12)" stroke-width="2"/>
-  
-  <rect x="130" y="130" width="60" height="60" rx="12" fill="none" stroke="#df8a63" stroke-width="3"/>
-  <text x="160" y="174" text-anchor="middle" font-family="serif" font-weight="bold" font-size="40" fill="#df8a63">W</text>
-  
-  <text x="210" y="172" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#f5f5f4" letter-spacing="0.05em">WORDSMASTER</text>
-  <text x="130" y="300" font-family="'Iowan Old Style', Charter, serif" font-size="52" font-weight="bold" fill="#fafaf9">把复杂的技术与思想，写成可以反复读的笔记。</text>
-  <text x="130" y="380" font-family="system-ui, sans-serif" font-size="28" fill="#a8a29e">深度博客 · 图灵奖先驱人物 · WordKey 键盘打字 · 3D 艺术抓娃娃</text>
-  <text x="130" y="470" font-family="monospace" font-size="22" fill="#df8a63">wordsmaster.app</text>
+  <rect x="56" y="56" width="1088" height="518" rx="18" fill="none" stroke="#ded7ca" stroke-opacity="0.16" stroke-width="1.5"/>
+
+  <rect x="108" y="108" width="64" height="64" rx="12" fill="none" stroke="#df8a63" stroke-width="2.5"/>
+  <text x="140" y="153" text-anchor="middle" font-family="'Iowan Old Style', Charter, 'Liberation Serif', serif" font-weight="700" font-size="40" fill="#df8a63">W</text>
+
+  <text x="194" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#f3eee5" letter-spacing="4">WORDSMASTER</text>
+  <text x="194" y="164" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#9f9588" letter-spacing="2">TECHNICAL BLOG · VALUE INVESTING · INTERACTIVE LAB</text>
+
+  <text x="108" y="294" font-family="'Iowan Old Style', Charter, 'Noto Serif SC', serif" font-size="50" font-weight="700" fill="#f4f0e8">把复杂的技术演进与投资思考，</text>
+  <text x="108" y="364" font-family="'Iowan Old Style', Charter, 'Noto Serif SC', serif" font-size="50" font-weight="700" fill="#df8a63">写成可以反复阅读的长期笔记。</text>
+
+  <line x1="108" y1="422" x2="1092" y2="422" stroke="#ded7ca" stroke-opacity="0.18" stroke-width="1"/>
+
+  <text x="108" y="468" font-family="system-ui, -apple-system, 'Noto Sans SC', sans-serif" font-size="22" fill="#c2b8aa">AI Agent 架构 · 价值投资 · 图灵奖史 · 读书笔记 · 互动实验工坊</text>
+  <text x="108" y="520" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="20" fill="#df8a63">wordsmaster.app</text>
+  <text x="1092" y="520" text-anchor="end" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="18" fill="#9f9588">by DoggyDad</text>
 </svg>

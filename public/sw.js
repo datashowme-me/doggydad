@@ -1,5 +1,5 @@
 // WordsMaster PWA Service Worker
-const CACHE_NAME = 'wordsmaster-cache-v1';
+const CACHE_NAME = 'wordsmaster-cache-v2';
 const PRECACHE_URLS = [
   '/',
   '/games/',
@@ -8,8 +8,8 @@ const PRECACHE_URLS = [
   '/games/words/standalone.html',
   '/games/math/standalone.html',
   '/manifest.webmanifest',
-  '/icon-192.svg',
-  '/icon-512.svg'
+  '/icon-192.png',
+  '/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {

@@ -1,33 +1,39 @@
 {
   "id": "/",
-  "name": "WordsMaster · 亲子学习与少儿益智游戏",
+  "name": "WordsMaster · 技术、投资与互动实验",
   "short_name": "WordsMaster",
-  "description": "专为少儿与家长打造的趣味益智闯关平台：牛津与人教PEP单词大冒险、100以内口算速算大冲关与体感互动。",
+  "description": "把复杂的技术演进、价值投资复盘与认知模型写成长期笔记，辅以 WordKey 英语盲打与浏览器互动实验工坊。",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
-  "theme_color": "#2563eb",
-  "background_color": "#f8fafc",
+  "orientation": "any",
+  "theme_color": "#1d1b18",
+  "background_color": "#f4f0e8",
   "icons": [
     {
-      "src": "/icon-192.svg",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.svg",
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.svg",
+      "src": "/icon-maskable-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ],
-  "categories": ["education", "games", "kids"]
+  "categories": ["education", "utilities", "books"]
 }

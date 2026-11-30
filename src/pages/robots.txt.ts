@@ -6,6 +6,7 @@ export const GET: APIRoute = ({ site }) => {
   const robotsTxt = `User-agent: *
 Allow: /
 
+# Search engines & AI search citation crawlers
 User-agent: Googlebot
 Allow: /
 
@@ -27,9 +28,18 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+# Disallow AI model training crawlers
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
 Sitemap: ${sitemap}
 # LLMs: ${llms}
-# Training-crawler policy is intentionally not finalized in robots.txt yet. See /seo_to_do.md in the repository.
 `;
   return new Response(robotsTxt, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' }

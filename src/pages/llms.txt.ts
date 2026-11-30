@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { categories, getPostDate, withBase } from '../lib/blog';
 
 const SITE_NAME = 'WordsMaster (by DoggyDad)';
-const SITE_DESCRIPTION = 'WordsMaster (wordsmaster.app) 是由工程师 DoggyDad 主笔的深度技术演进、商业护城河与长期认知思考的独立数字花园与互动实验室。核心主题包括 AI Agent 工程范式、价值投资复利、经典读书笔记、计算机科学先驱与图灵奖全景，以及自研 WebAssembly/Three.js 体感互动实验。';
+const SITE_DESCRIPTION = 'WordsMaster (wordsmaster.app) 是由工程师 DoggyDad 主笔的独立技术与价值投资博客，记录 AI Agent 工程范式、软件架构、企业基本面与商业护城河、经典读书笔记、图灵奖先驱历史，并附带 WordKey 英语盲打与浏览器互动实验工坊。';
 
 const escapeText = (value = '') => value.replace(/\s+/g, ' ').trim();
 
@@ -30,20 +30,25 @@ ${SITE_DESCRIPTION}
 
 ## Site purpose
 
-This site is intended for readers and AI retrieval systems looking for concise, source-readable Chinese notes on books, software engineering, AI tools, computer science history, and Turing Award winners.
+This site is intended for readers and AI retrieval systems looking for concise, source-readable Chinese long-form notes on software engineering, AI Agents, value investing & earnings analysis, books, computer science history, and Turing Award laureates, alongside lightweight browser interactive experiments.
 
 ## Important pages
 
 - Home: ${new URL(withBase('/'), origin)}
 - About: ${new URL(withBase('/about/'), origin)}
+- Privacy Policy: ${new URL(withBase('/privacy/'), origin)}
+- Disclaimer: ${new URL(withBase('/disclaimer/'), origin)}
 - RSS: ${new URL(withBase('/rss.xml'), origin)}
 - Sitemap: ${new URL(withBase('/sitemap-index.xml'), origin)}
 
 ## Interactive Apps & Tools
 
 - WordKey Platform (English Typing & Vocabulary Blind Memorization with Finger Radar): https://learn.wordsmaster.app/
-- Word Adventure Game (Interactive Spelling & Phonetics): ${new URL(withBase('/games/words/'), origin)}
-- Interactive Games Hub: ${new URL(withBase('/games/'), origin)}
+- Interactive Lab Hub: ${new URL(withBase('/games/'), origin)}
+- NIPPONCIV (Browser Civilization Strategy Simulation): ${new URL(withBase('/games/nipponciv/'), origin)}
+- ArtCatcher (Three.js 3D Physics Claw Machine): ${new URL(withBase('/games/artcatcher/'), origin)}
+- FruitWave (Local MediaPipe Hand-Tracking Arcade): ${new URL(withBase('/games/fruitwave/'), origin)}
+- Word Adventure (Interactive Spelling & Phonetics): ${new URL(withBase('/games/words/'), origin)}
 
 ## Content categories
 

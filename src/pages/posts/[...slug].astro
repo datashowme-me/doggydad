@@ -170,6 +170,16 @@ const structuredData = [
           <Content />
         </div>
 
+        {categoryKey === 'investment' && (
+          <aside class="investment-disclaimer" aria-label="投资内容免责提示">
+            <p class="investment-disclaimer-label">RISK &amp; STUDY NOTE · 投资研究提示</p>
+            <p>
+              本文为基于公开财报与资料整理的个人学习与研究笔记，不构成任何证券买卖或投资建议，亦不保证数据持续有效。市场存在波动与本金亏损风险，请独立审慎决策。完整说明请查阅
+              <a href={withBase('/disclaimer/')}>免责声明</a>。
+            </p>
+          </aside>
+        )}
+
         <aside class="author-card" aria-label="关于作者">
           <span class="author-mark" aria-hidden="true">犬</span>
           <div>
@@ -284,7 +294,12 @@ const structuredData = [
   .article-toc a.depth-3 { padding-left: .9rem; font-size: .72rem; }
   .article-toc a:hover, .article-toc a[aria-current='location'] { color: var(--category-accent); }
 
-  .author-card { display: grid; grid-template-columns: auto 1fr; gap: 1.3rem; margin-top: 4rem; padding: 1.7rem 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+  .investment-disclaimer { margin-top: 2.8rem; padding: 1.15rem 1.35rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+  .investment-disclaimer-label { margin: 0 0 .45rem; color: var(--color-accent); font-size: .68rem; font-weight: 700; letter-spacing: .12em; }
+  .investment-disclaimer p:last-child { margin: 0; color: var(--color-text-soft); font-size: .86rem; line-height: 1.75; }
+  .investment-disclaimer a { font-weight: 600; }
+
+  .author-card { display: grid; grid-template-columns: auto 1fr; gap: 1.3rem; margin-top: 3rem; padding: 1.7rem 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
   .author-mark { display: grid; width: 3rem; height: 3rem; place-items: center; border: 1px solid var(--category-accent); color: var(--category-accent); font-family: var(--font-serif); }
   .author-card p { margin: 0; color: var(--color-text-soft); font-size: .85rem; line-height: 1.7; }
   .author-card div > p:first-child { color: var(--color-text-muted); font-size: .68rem; letter-spacing: .12em; }

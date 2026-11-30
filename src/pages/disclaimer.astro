@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/blog';
+---
+
+<BaseLayout
+  title="免责声明 — WordsMaster"
+  description="WordsMaster (wordsmaster.app) 免责声明：涵盖价值投资与财报研究非投资建议声明、技术代码示例、互动实验与第三方链接说明。"
+  breadcrumbs={[
+    { name: '首页', url: withBase('/') },
+    { name: '免责声明', url: withBase('/disclaimer/') }
+  ]}
+>
+  <article class="legal-page">
+    <header>
+      <p>DISCLAIMER / WORDSMASTER</p>
+      <h1>免责声明</h1>
+      <p class="legal-subtitle">适用范围：wordsmaster.app 全部文章专栏、测算工具及互动实验</p>
+    </header>
+
+    <div class="legal-grid">
+      <aside>
+        <span aria-hidden="true">W</span>
+        <p>
+          生效与更新日期<br />
+          2026-11-30<br /><br />
+          勘误与合规联系<br />
+          <a href="mailto:datashowme@gmail.com">datashowme@gmail.com</a>
+        </p>
+      </aside>
+
+      <div class="prose">
+        <p class="lead">欢迎访问 WordsMaster（wordsmaster.app）。在阅读本站文章或使用站内工具与互动实验前，请仔细阅读以下免责条款。</p>
+
+        <h2>一、投资与财报内容非投资建议声明</h2>
+        <p>本站「价值投资」专栏及其他涉及上市公司财报分析、商业模式探讨、财务指标拆解、估值模型与交互式测算器的全部内容，均系作者基于公开披露信息所作的<strong>个人学习笔记与研究整理</strong>：</p>
+        <ul>
+          <li><strong>不构成投资建议：</strong>任何文章、图表或计算结果均不构成对任何证券、金融产品或投资策略的买入、卖出、持有建议，亦不构成收益承诺或专业财务、法律、税务咨询意见。</li>
+          <li><strong>数据与时效限制：</strong>尽管我们力求准确引用公开年报、季报与行业资料，但不保证所有数据在发布后持续有效或完全无疏漏；历史财务表现亦不能预测未来业绩。</li>
+          <li><strong>风险自担：</strong>证券与资本市场存在显著波动及本金损失风险。请结合自身风险承受能力独立审慎判断，或咨询持牌专业投资顾问。因参考本站任何内容而产生的交易盈亏或损失，本站及作者不承担任何法律或经济责任。</li>
+        </ul>
+
+        <h2>二、技术文章与代码示例说明</h2>
+        <p>本站关于软件工程、AI Agent 架构、算法设计与读书笔记的技术内容及代码示例，均按「现状（As-Is）」提供，仅用于技术交流与学习参考。在将任何架构思路、配置脚本或代码片段应用于生产环境之前，请根据您的实际业务与安全合规要求进行独立验证与充分测试。</p>
+
+        <h2>三、互动实验与在线工具说明</h2>
+        <p>本站提供的 WordKey 盲打练习、NIPPONCIV 文明模拟、ArtCatcher 3D 物理爪机、FruitWave 体感切水果及其他练习工具，均作为免费互动实验按「现状」提供：</p>
+        <ul>
+          <li>我们不保证所有实验在所有浏览器、操作系统或网络环境下持续不间断运行或完全无缺陷；</li>
+          <li>使用摄像头体感交互（如 FruitWave）时，请留意周围物理环境与个人活动空间，避免碰撞受伤或造成物品损坏；</li>
+          <li>本地进度数据依赖于您的浏览器存储，清除缓存或更换设备可能导致记录丢失。</li>
+        </ul>
+
+        <h2>四、版权与外部链接</h2>
+        <p>本站原创文字与图表由 WordsMaster（DoggyDad）保留版权，转载请注明出处链接。文章中涉及的书籍观点、学术论文、上市公司公开财报及第三方网站链接，其知识产权与内容责任均归原权利人或目标站点所有。若您认为本站内容存在数据勘误或潜在版权争议，请通过邮箱联系我们，我们将在核实后尽快更正或移除。</p>
+
+        <h2>五、联系方式</h2>
+        <ul>
+          <li>电子邮箱：<a href="mailto:datashowme@gmail.com">datashowme@gmail.com</a></li>
+          <li>GitHub：<a href="https://github.com/pzhao16me" target="_blank" rel="noopener">github.com/pzhao16me</a></li>
+        </ul>
+        <p>您也可以查阅本站的 <a href={withBase('/privacy/')}>隐私政策</a> 或 <a href={withBase('/about/')}>关于 WordsMaster</a>。</p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal-page > header { max-width: 920px; padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+  header > p:first-child { margin: 0 0 1rem; color: var(--color-accent); font-size: .72rem; font-weight: 700; letter-spacing: .15em; }
+  h1 { max-width: 16ch; margin: 0; color: var(--color-heading); font-family: var(--font-serif); font-size: clamp(2.5rem, 6.5vw, 4.8rem); letter-spacing: -.045em; line-height: 1.08; text-wrap: balance; }
+  .legal-subtitle { margin: 1.25rem 0 0; color: var(--color-text-muted); font-size: .92rem; }
+  .legal-grid { display: grid; grid-template-columns: 13rem minmax(0, 720px); gap: clamp(2.5rem, 8vw, 7rem); }
+  aside { padding-top: .4rem; border-top: 1px solid var(--color-border); }
+  aside span { display: grid; width: 3rem; height: 3rem; margin: 1.2rem 0 1rem; place-items: center; border: 1px solid var(--color-accent); color: var(--color-accent); font-family: var(--font-serif); font-size: 1.2rem; }
+  aside p { color: var(--color-text-muted); font-size: .78rem; line-height: 1.85; word-break: break-word; }
+  aside a { color: var(--color-text-soft); }
+  .lead { color: var(--color-heading); font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.75; }
+  @media (max-width: 700px) {
+    .legal-grid { grid-template-columns: 1fr; gap: 2rem; }
+    aside { display: flex; align-items: flex-start; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
+    aside span { margin: .4rem 0 0; flex-shrink: 0; }
+    aside p { margin: .2rem 0 0; }
+  }
+</style>

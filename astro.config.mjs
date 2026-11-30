@@ -80,49 +80,26 @@ export default defineConfig({
         const cleanUrl = item.url.replace(/\/$/, '');
         const origin = site.replace(/\/$/, '');
 
+        delete item.changefreq;
+        delete item.priority;
+
         // 1. Homepage
         if (cleanUrl === origin) {
-          item.changefreq = 'daily';
-          item.priority = 1.0;
           item.lastmod = new Date(latestSiteDate);
           return item;
         }
 
-        // 2. Games hub & Game pages
-        if (cleanUrl === `${origin}/games`) {
-          item.changefreq = 'weekly';
-          item.priority = 0.85;
-          item.lastmod = new Date('2026-10-01');
-          return item;
-        }
-        if (cleanUrl.startsWith(`${origin}/games/words`)) {
-          item.changefreq = 'weekly';
-          item.priority = 0.9;
-          item.lastmod = new Date('2026-10-01');
-          return item;
-        }
-        if (cleanUrl.startsWith(`${origin}/games/`)) {
-          item.changefreq = 'weekly';
-          item.priority = 0.85;
-          item.lastmod = new Date('2026-09-15');
-          return item;
-        }
-
-        // 3. Blog posts
+        // 2. Blog posts (real frontmatter / file dates)
         if (cleanUrl.startsWith(`${origin}/posts/`)) {
           const rawSlug = cleanUrl.slice(`${origin}/posts/`.length).toLowerCase();
           const dateStr = postDates.get(rawSlug);
           if (dateStr) {
             item.lastmod = new Date(dateStr);
-          } else {
-            item.lastmod = new Date('2025-12-14');
           }
-          item.changefreq = 'weekly';
-          item.priority = 0.85;
           return item;
         }
 
-        // 4. Category pages
+        // 3. Category pages (latest real post date per category)
         if (cleanUrl.startsWith(`${origin}/category/`)) {
           const cat = cleanUrl.slice(`${origin}/category/`.length).toLowerCase();
           const dateStr = categoryDates.get(cat);
@@ -131,29 +108,21 @@ export default defineConfig({
           } else {
             item.lastmod = new Date(latestSiteDate);
           }
-          item.changefreq = 'weekly';
-          item.priority = 0.75;
           return item;
         }
 
-        // 5. Static info pages
-        if (cleanUrl === `${origin}/about`) {
-          item.changefreq = 'monthly';
-          item.priority = 0.6;
-          item.lastmod = new Date('2026-09-18');
+        // 4. Compliance & core info pages
+        if (
+          cleanUrl === `${origin}/privacy` ||
+          cleanUrl === `${origin}/disclaimer` ||
+          cleanUrl === `${origin}/about`
+        ) {
+          item.lastmod = new Date('2026-11-30');
           return item;
         }
 
-        if (cleanUrl === `${origin}/search`) {
-          item.changefreq = 'monthly';
-          item.priority = 0.5;
-          item.lastmod = new Date('2026-09-18');
-          return item;
-        }
-
-        item.changefreq = 'monthly';
-        item.priority = 0.6;
-        item.lastmod = new Date('2026-09-18');
+        // Omit invented lastmod for other generic pages rather than using fake dates
+        delete item.lastmod;
         return item;
       }
     })

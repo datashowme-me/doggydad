@@ -3,7 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../lib/blog';
 ---
 
-<BaseLayout title="关于 WordsMaster" description="关于 WordsMaster (wordsmaster.app)、写作方向与这个工坊。">
+<BaseLayout
+  title="关于 WordsMaster"
+  description="关于 WordsMaster (wordsmaster.app)：由 DoggyDad 维护的技术演进、价值投资、读书笔记与浏览器互动实验工坊。"
+  breadcrumbs={[
+    { name: '首页', url: withBase('/') },
+    { name: '关于', url: withBase('/about/') }
+  ]}
+>
   <article class="about-page">
     <header>
       <p>ABOUT / WORDSMASTER</p>
@@ -17,21 +24,23 @@ import { withBase } from '../lib/blog';
       </aside>
 
       <div class="prose">
-        <p class="lead">你好，这里是 WordsMaster（wordsmaster.app），由 DoggyDad 维护。我在这里记录技术演进、计算机科学人物，以及那些改变了我思考方式的书与互动实验。</p>
+        <p class="lead">你好，这里是 WordsMaster（wordsmaster.app），由 DoggyDad 维护。我在这里记录技术演进、价值投资研究、计算机科学先驱历史与读书笔记，并顺手构建了一些轻量级的浏览器互动实验。</p>
 
         <h2>为什么写这个博客</h2>
-        <p>技术文章很容易过期，读书笔记也很容易变成摘抄。我更想留下的是一条可以追溯的理解路径：一个概念从哪里来、解决了什么问题、今天还能怎样使用。</p>
+        <p>技术文章很容易过期，财报分析与读书笔记也很容易停留在碎片印象。我更想留下的是一条可以追溯的理解路径：一个概念或商业模式从哪里来、解决了什么核心问题、在长期时间维度上为什么有效。</p>
 
         <h2>这里有什么</h2>
         <ul>
-          <li><strong>图灵奖系列：</strong>沿着重要人物和工作理解计算机科学史。</li>
-          <li><strong>读书笔记：</strong>提炼观点，也记录我同意和不同意的地方。</li>
-          <li><strong>技术学习：</strong>记录工具、工程实践和正在形成的新范式。</li>
-          <li><strong>随笔：</strong>关于学习、工作和日常观察。</li>
+          <li><strong>技术学习：</strong>记录 AI Agent 工程范式、软件架构、工具链与系统设计实践。</li>
+          <li><strong>价值投资：</strong>围绕企业基本面、商业护城河、财报拆解与资本配置框架做的个人研究笔记。</li>
+          <li><strong>读书笔记：</strong>精读经典著作与认知模型，提炼观点并记录独立思考。</li>
+          <li><strong>图灵奖系列：</strong>沿着 1966 至今的关键人物与开创性论文理解计算机科学史。</li>
+          <li><strong>互动实验工坊：</strong>以技术探索为起点的轻量浏览器应用，包括 <a href="https://learn.wordsmaster.app/" target="_blank" rel="noopener noreferrer">WordKey 英语盲打</a>、NIPPONCIV 文明模拟、ArtCatcher 3D 物理爪机与 FruitWave 本地体感实验等。</li>
         </ul>
 
-        <h2>联系与关注</h2>
-        <p>可以在 <a href="https://github.com/pzhao16me" target="_blank" rel="noopener">GitHub</a>、<a href="https://x.com/zhaodatagrowth" target="_blank" rel="noopener">X</a> 或 <a href="https://linkedin.com/in/peng-zhao-mei" target="_blank" rel="noopener">LinkedIn</a> 找到我，也可以通过 <a href={withBase('/rss.xml')}>RSS</a> 订阅更新。</p>
+        <h2>联系与站点说明</h2>
+        <p>欢迎通过邮箱 <a href="mailto:datashowme@gmail.com">datashowme@gmail.com</a> 交流或反馈勘误，也可以在 <a href="https://github.com/pzhao16me" target="_blank" rel="noopener">GitHub</a>、<a href="https://x.com/zhaodatagrowth" target="_blank" rel="noopener">X</a> 或 <a href="https://linkedin.com/in/peng-zhao-mei" target="_blank" rel="noopener">LinkedIn</a> 找到我，或通过 <a href={withBase('/rss.xml')}>RSS</a> 订阅更新。</p>
+        <p>关于数据边界与研究免责说明，请参阅本站的 <a href={withBase('/privacy/')}>隐私政策</a> 与 <a href={withBase('/disclaimer/')}>免责声明</a>。</p>
       </div>
     </div>
   </article>
