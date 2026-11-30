@@ -536,7 +536,6 @@ JetBrains 公布的生态基本盘非常扎实：全球活跃用户 **1,250 万+
     <!-- Scale: 100元 = 480px -> 1元 = 4.8px, start x = 100 -->
     <line class="saas-grid" x1="580" y1="22" x2="580" y2="148" stroke-dasharray="4,3" />
     <text class="saas-lbl" x="580" y="16" text-anchor="middle">100元盈亏线</text>
-
     <!-- Adobe: 成本10.7(51.4), 营销27.3(131.0), 研发18.1(86.9), 其他7.3(35.0), 营业利润36.6(175.7) -->
     <text class="saas-val" x="12" y="61">Adobe</text>
     <rect x="100" y="38" width="51.4" height="34" fill="#64748b" />
@@ -548,7 +547,6 @@ JetBrains 公布的生态基本盘非常扎实：全球活跃用户 **1,250 万+
     <text x="217" y="59" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">营销 27.3</text>
     <text x="326" y="59" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">研发 18.1</text>
     <text x="492" y="59" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">营业利润 36.6</text>
-
     <!-- 万兴: 成本10(48), 营销57.1(274.1), 研发28.2(135.4), 管理14.6(70.1) -> 总109.9(527.5px) -->
     <text class="saas-val" x="12" y="121">万兴科技</text>
     <rect x="100" y="98" width="48.0" height="34" fill="#64748b" />
@@ -560,7 +558,6 @@ JetBrains 公布的生态基本盘非常扎实：全球活跃用户 **1,250 万+
     <text x="490" y="119" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">研发 28.2</text>
     <text x="593" y="119" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">管 14.6</text>
     <text class="saas-val" x="635" y="119" fill="#a34a2a">109.9</text>
-
     <text class="saas-lbl" x="12" y="168">注：万兴科技四项合计 109.9 元已超出百元收入线（未计其他损益）；Adobe 营业利润率稳定在 36.6%。</text>
   </svg>
   <div class="saas-legend">
@@ -616,7 +613,6 @@ JetBrains 公布的生态基本盘非常扎实：全球活跃用户 **1,250 万+
       <button type="button" class="saas-tab-btn" data-target="adobe">Adobe（年化回报）</button>
     </div>
   </div>
-
   <div id="panel-ws">
     <div class="saas-controls">
       <div class="saas-ctrl">
@@ -644,7 +640,6 @@ JetBrains 公布的生态基本盘非常扎实：全球活跃用户 **1,250 万+
     </div>
     <p class="saas-model-note">公式：目标市值 = 87.6 × (1 + r)^n；所需净利润 = 目标市值 / 退出 PE；所需营收 = 净利润 / 净利率（基准 TTM 营收 14.06 亿元）。</p>
   </div>
-
   <div id="panel-adbe" hidden>
     <div class="saas-controls">
       <div class="saas-ctrl">
@@ -840,12 +835,11 @@ JetBrains 公布的生态基本盘非常扎实：全球活跃用户 **1,250 万+
 3. 三家公司目前均未完整披露 AI 业务的独立收入、独立毛利率与独立营业利润，AI 真实经济性仍需后续财报持续检验；
 4. 文中所有估值模型、情景年化回报、风险排序及拐点阈值均属于框架性研究假设。
 
-<script is:inline>
+<script>
   (function () {
     const tabBtns = document.querySelectorAll('#val-calc .saas-tab-btn');
     const panelWs = document.getElementById('panel-ws');
     const panelAdbe = document.getElementById('panel-adbe');
-
     tabBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         tabBtns.forEach((b) => b.classList.remove('is-active'));
@@ -855,7 +849,6 @@ JetBrains 公布的生态基本盘非常扎实：全球活跃用户 **1,250 万+
         if (panelAdbe) panelAdbe.hidden = isWs;
       });
     });
-
     function updateWs() {
       const r = Number(document.getElementById('ws-ret')?.value || 8) / 100;
       const pe = Number(document.getElementById('ws-pe')?.value || 35);
@@ -863,12 +856,10 @@ JetBrains 公布的生态基本盘非常扎实：全球活跃用户 **1,250 万+
       const yrs = Number(document.getElementById('ws-yrs')?.value || 3);
       const baseCap = 87.6;
       const baseRev = 14.06;
-
       const targetCap = baseCap * Math.pow(1 + r, yrs);
       const needNi = targetCap / pe;
       const needRev = needNi / npm;
       const revCagr = (Math.pow(needRev / baseRev, 1 / yrs) - 1) * 100;
-
       const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
       set('ws-ret-out', `${Math.round(r * 100)}%`);
       set('ws-pe-out', `${pe}x`);
@@ -879,17 +870,14 @@ JetBrains 公布的生态基本盘非常扎实：全球活跃用户 **1,250 万+
       set('ws-rev', `${needRev.toFixed(2)} 亿`);
       set('ws-cagr', `${revCagr >= 0 ? '+' : ''}${revCagr.toFixed(1)}%`);
     }
-
     function updateAdbe() {
       const g = Number(document.getElementById('adbe-g')?.value || 5) / 100;
       const pe = Number(document.getElementById('adbe-pe')?.value || 15);
       const basePx = 232.83;
       const baseEps = 18.145;
-
       const eps3 = baseEps * Math.pow(1 + g, 3);
       const px3 = eps3 * pe;
       const cagr = (Math.pow(px3 / basePx, 1 / 3) - 1) * 100;
-
       const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
       set('adbe-g-out', `${g >= 0 ? '+' : ''}${Math.round(g * 100)}%`);
       set('adbe-pe-out', `${pe}x`);
@@ -897,14 +885,12 @@ JetBrains 公布的生态基本盘非常扎实：全球活跃用户 **1,250 万+
       set('adbe-px3', `$${px3.toFixed(2)}`);
       set('adbe-cagr', `${cagr >= 0 ? '+' : ''}${cagr.toFixed(1)}%`);
     }
-
     function updateSeat() {
       const oldSeats = Number(document.getElementById('st-old')?.value || 100);
       const newSeats = Number(document.getElementById('st-new')?.value || 20);
       const tasks = Number(document.getElementById('st-tasks')?.value || 10000);
       const price = Number(document.getElementById('st-price')?.value || 0.3);
       const cost = Number(document.getElementById('st-cost')?.value || 0.12);
-
       const oldRev = oldSeats * 50;
       const taskRev = tasks * price;
       const newRev = newSeats * 50 + taskRev;
@@ -913,7 +899,6 @@ JetBrains 公布的生态基本盘非常扎实：全球活跃用户 **1,250 万+
       const bePrice = tasks > 0 ? needTaskRev / tasks : 0;
       const taskGm = tasks * (price - cost);
       const taskGmPct = taskRev > 0 ? (taskGm / taskRev) * 100 : 0;
-
       const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
       set('st-old-out', `${oldSeats} 席`);
       set('st-new-out', `${newSeats} 席`);
@@ -925,7 +910,6 @@ JetBrains 公布的生态基本盘非常扎实：全球活跃用户 **1,250 万+
       set('st-be', `$${bePrice.toFixed(2)} / 次`);
       set('st-gm', `$${Math.round(taskGm).toLocaleString()} (${taskGmPct.toFixed(0)}%)`);
     }
-
     ['ws-ret', 'ws-pe', 'ws-npm', 'ws-yrs'].forEach((id) => {
       document.getElementById(id)?.addEventListener('input', updateWs);
     });
@@ -935,7 +919,6 @@ JetBrains 公布的生态基本盘非常扎实：全球活跃用户 **1,250 万+
     ['st-old', 'st-new', 'st-tasks', 'st-price', 'st-cost'].forEach((id) => {
       document.getElementById(id)?.addEventListener('input', updateSeat);
     });
-
     updateWs();
     updateAdbe();
     updateSeat();
