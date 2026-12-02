@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/blog';
+---
+
+<BaseLayout
+  title="WordKey Chrome Extension Privacy Policy — WordsMaster"
+  description="Privacy Policy for the WordKey Chrome Extension: local-first chrome.storage.local data handling, zero-injection offline mode, optional pronunciation audio, BYOK AI definitions, and open-source attributions."
+  keywords={['WordKey', 'Chrome Extension', 'Privacy Policy', 'WordsMaster', 'Local-First', 'chrome.storage.local']}
+  breadcrumbs={[
+    { name: 'Home', url: withBase('/') },
+    { name: 'Privacy Policy', url: withBase('/privacy/') },
+    { name: 'WordKey Chrome Extension Privacy Policy', url: withBase('/wordKey_privacy/') }
+  ]}
+>
+  <article class="legal-page" lang="en">
+    <header>
+      <p>PRIVACY POLICY / WORDKEY CHROME EXTENSION</p>
+      <h1>WordKey Chrome Extension Privacy Policy</h1>
+      <p class="legal-subtitle">Effective Date: 2026-11-20 · Local-First Browser Extension</p>
+    </header>
+
+    <div class="legal-grid">
+      <aside>
+        <span aria-hidden="true">W</span>
+        <p>
+          Effective Date<br />
+          2026-11-20<br /><br />
+          Support &amp; Issues<br />
+          <a href="https://github.com/datashowme-me/doggydad" target="_blank" rel="noopener noreferrer">github.com/datashowme-me/doggydad</a><br /><br />
+          Contact Email<br />
+          <a href="mailto:datashowme@gmail.com">datashowme@gmail.com</a>
+        </p>
+      </aside>
+
+      <div class="prose">
+        <h2>1. Local-First Data Handling</h2>
+        <p>
+          WordKey is designed as a local-first browser extension. All personal study data—including your vocabulary notebook, mistake counts, practice settings, and custom text imports—is stored exclusively inside your browser via <code>chrome.storage.local</code>. WordKey does <strong>not</strong> operate any developer-owned backend server and does <strong>not</strong> collect, sell, or transmit your browsing history or personal information.
+        </p>
+
+        <h2>2. Webpage Access &amp; Zero-Injection Option</h2>
+        <ul>
+          <li><strong>Pure Offline Mode</strong>: When selected, WordKey injects zero scripts into web pages and reads no webpage content.</li>
+          <li><strong>On-Demand Extraction (Default)</strong>: Webpage text is read strictly locally inside your browser only when you explicitly click "Extract Current Page" or use the right-click context menu.</li>
+          <li><strong>Optional Selection Bubble</strong>: Activated only with explicit user opt-in via Chrome's optional host permissions. Lookups run against the bundled local dictionaries inside the extension package.</li>
+        </ul>
+
+        <h2>3. Pronunciation Audio Requests (Optional Online Voice)</h2>
+        <p>
+          To deliver natural human pronunciation, when "Online Human Pronunciation" is enabled (default), the extension may fetch public MP3 pronunciation files for the single English word being practiced from Google Dictionary static CDN (<code>ssl.gstatic.com</code>) or Youdao Dictvoice (<code>dict.youdao.com</code>). No user identifiers, cookies, or browsing history are attached. Users can toggle off online audio at any time in Full-Tab Settings to use 100% offline browser Web Speech API synthesis.
+        </p>
+
+        <h2>4. Optional Bring-Your-Own-Key (BYOK) AI Definitions</h2>
+        <p>
+          If you voluntarily enable BYOK AI context definitions and enter your own API key (e.g., DeepSeek, OpenAI-compatible, or Gemini), that key is stored only in your local <code>chrome.storage.local</code>. Only the single word and context sentence you explicitly click to explain are sent directly from your browser to the API endpoint you configured.
+        </p>
+
+        <h2>5. Open-Source Dictionary &amp; Audio Attribution</h2>
+        <p>
+          Bundled dictionaries and mechanical switch audio samples originate from the community Qwerty Learner repository under the GNU GPL v3 license. Full attribution and license text are included in <code>dicts/NOTICE.md</code> and <code>dicts/COPYING.txt</code>.
+        </p>
+
+        <h2>6. Contact</h2>
+        <p>
+          For privacy questions or support, please open an issue at: <a href="https://github.com/datashowme-me/doggydad" target="_blank" rel="noopener noreferrer">https://github.com/datashowme-me/doggydad</a>
+        </p>
+        <p>
+          You can also review the main website <a href={withBase('/privacy/')}>WordsMaster Privacy Policy</a> or <a href={withBase('/disclaimer/')}>Disclaimer</a>.
+        </p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal-page > header { max-width: 920px; padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+  header > p:first-child { margin: 0 0 1rem; color: var(--color-accent); font-size: .72rem; font-weight: 700; letter-spacing: .15em; }
+  h1 { max-width: 18ch; margin: 0; color: var(--color-heading); font-family: var(--font-serif); font-size: clamp(2.2rem, 5.5vw, 4.2rem); letter-spacing: -.04em; line-height: 1.1; text-wrap: balance; }
+  .legal-subtitle { margin: 1.25rem 0 0; color: var(--color-text-muted); font-size: .92rem; }
+  .legal-grid { display: grid; grid-template-columns: 13rem minmax(0, 720px); gap: clamp(2.5rem, 8vw, 7rem); }
+  aside { padding-top: .4rem; border-top: 1px solid var(--color-border); }
+  aside span { display: grid; width: 3rem; height: 3rem; margin: 1.2rem 0 1rem; place-items: center; border: 1px solid var(--color-accent); color: var(--color-accent); font-family: var(--font-serif); font-size: 1.2rem; }
+  aside p { color: var(--color-text-muted); font-size: .78rem; line-height: 1.85; word-break: break-word; }
+  aside a { color: var(--color-text-soft); }
+  @media (max-width: 700px) {
+    .legal-grid { grid-template-columns: 1fr; gap: 2rem; }
+    aside { display: flex; align-items: flex-start; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
+    aside span { margin: .4rem 0 0; flex-shrink: 0; }
+    aside p { margin: .2rem 0 0; }
+  }
+</style>

@@ -112,6 +112,10 @@ export default defineConfig({
         }
 
         // 4. Compliance & core info pages
+        if (cleanUrl === `${origin}/wordKey_privacy`) {
+          item.lastmod = new Date('2026-11-20');
+          return item;
+        }
         if (
           cleanUrl === `${origin}/privacy` ||
           cleanUrl === `${origin}/disclaimer` ||
