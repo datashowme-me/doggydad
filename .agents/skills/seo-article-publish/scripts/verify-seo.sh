@@ -6,7 +6,8 @@
 set -u
 
 SITE="https://wordsmaster.app"
-ROOT="$(cd "$(dirname "$0")/../../../.." && pwd)"
+# Resolve repo root regardless of whether this script lives in the project or in ~/.agents/skills
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || (cd "$(dirname "$0")/../../../.." && pwd))"
 cd "$ROOT"
 
 slug="${1:-}"
