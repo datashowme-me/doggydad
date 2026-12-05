@@ -25,17 +25,26 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 # Disallow AI model training crawlers
 User-agent: GPTBot
 Disallow: /
 
+User-agent: ClaudeBot
+Disallow: /
+
 User-agent: CCBot
 Disallow: /
 
 User-agent: Google-Extended
+Disallow: /
+
+User-agent: Bytespider
 Disallow: /
 
 Sitemap: ${sitemap}

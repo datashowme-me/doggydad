@@ -60,9 +60,9 @@ https://wordsmaster.app/llms.txt
 - AI Crawl Control / AI Monitoring（若账号提供）。
 - Workers、Redirect Rules、Transform Rules 和缓存规则。
 
-确认 Googlebot、Bingbot、Applebot、OAI-SearchBot、ChatGPT-User、ClaudeBot、PerplexityBot 没有被 block、challenge 或 rate-limit。
+确认 Googlebot、Bingbot、Applebot、OAI-SearchBot、ChatGPT-User、Claude-SearchBot、Claude-User、PerplexityBot 没有被 block、challenge 或 rate-limit。
 
-当前 robots 策略允许搜索和 AI 问答检索型 crawler。`GPTBot`、`Google-Extended`、`CCBot`、`Bytespider` 等训练型 crawler 是否允许，保留为站长决策，不在没有明确授权的情况下自动放开。
+当前 robots 策略允许搜索和 AI 问答检索型 crawler（含 OAI-SearchBot、Claude-SearchBot、PerplexityBot）。`GPTBot`、`ClaudeBot`、`Google-Extended`、`CCBot`、`Bytespider` 等训练型 crawler 已屏蔽（Disallow）。
 
 ## 阶段四：权威与分发（第 2 至 4 周）
 
