@@ -160,9 +160,11 @@ for (const file of walk(POSTS_DIR)) {
     fallbackSvg += 1;
   }
 
-  manifest.push({ slug, image: wroteJpg ? `/og/posts/${outRel}` : `/og/posts/${slug}.svg` });
+  // Only advertise slugs that have a real rasterized image. Slugs without one
+  // fall back to the shared /og-image.png in BaseLayout (never a dangling 404).
+  if (wroteJpg) manifest.push({ slug, image: `/og/posts/${outRel}` });
 }
 
 writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + '\n');
-console.log(`generate-og: ${ok} JPG (${fallbackSvg} SVG fallback) for ${manifest.length} posts`);
+console.log(`generate-og: ${ok} JPG (${fallbackSvg} skipped -> shared og-image) for ${manifest.length} posts`);
 console.log(`manifest -> ${relative(ROOT, MANIFEST_PATH)}`);
