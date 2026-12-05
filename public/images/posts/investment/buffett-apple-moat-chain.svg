@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 460" width="1400" height="460" style="background:#0f172a; border-radius:16px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;">
+  <defs>
+    <linearGradient id="chain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="support" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Title -->
+  <text x="700" y="56" text-anchor="middle" font-size="30" font-weight="700" fill="#f8fafc">客户护城河：七位投资大师的思想链条</text>
+  <text x="700" y="88" text-anchor="middle" font-size="15" fill="#94a3b8">综合提出的待验证模型，而非七位大师共同提出的理论 · 每个环节都可能断裂</text>
+
+  <!-- Main chain boxes -->
+  <g filter="url(#shadow)">
+    <rect x="20"  y="150" width="230" height="130" rx="14" fill="url(#chain)"/>
+    <rect x="300" y="150" width="230" height="130" rx="14" fill="url(#chain)"/>
+    <rect x="580" y="150" width="230" height="130" rx="14" fill="url(#chain)"/>
+    <rect x="860" y="150" width="230" height="130" rx="14" fill="url(#chain)"/>
+    <rect x="1140" y="150" width="230" height="130" rx="14" fill="url(#chain)"/>
+  </g>
+
+  <text x="135"  y="196" text-anchor="middle" font-size="23" font-weight="700" fill="#052e22">① 需求</text>
+  <text x="135"  y="226" text-anchor="middle" font-size="19" font-weight="600" fill="#eafff7">巴菲特</text>
+  <text x="135"  y="256" text-anchor="middle" font-size="14" fill="#eafff7">被需要 · 无近似替代</text>
+
+  <text x="415"  y="196" text-anchor="middle" font-size="23" font-weight="700" fill="#052e22">② 重复交易</text>
+  <text x="415"  y="226" text-anchor="middle" font-size="19" font-weight="600" fill="#eafff7">彼得·林奇</text>
+  <text x="415"  y="256" text-anchor="middle" font-size="14" fill="#eafff7">持续购买需求</text>
+
+  <text x="695"  y="196" text-anchor="middle" font-size="23" font-weight="700" fill="#052e22">③ 心理偏好</text>
+  <text x="695"  y="226" text-anchor="middle" font-size="19" font-weight="600" fill="#eafff7">查理·芒格</text>
+  <text x="695"  y="256" text-anchor="middle" font-size="14" fill="#eafff7">条件反射 · 社会认同</text>
+
+  <text x="975"  y="196" text-anchor="middle" font-size="23" font-weight="700" fill="#052e22">④ 客户锁定</text>
+  <text x="975"  y="226" text-anchor="middle" font-size="19" font-weight="600" fill="#eafff7">格林沃尔德</text>
+  <text x="975"  y="256" text-anchor="middle" font-size="14" fill="#eafff7">习惯 · 转换 · 搜索成本</text>
+
+  <text x="1255" y="196" text-anchor="middle" font-size="23" font-weight="700" fill="#052e22">⑤ 资本回报</text>
+  <text x="1255" y="226" text-anchor="middle" font-size="19" font-weight="600" fill="#eafff7">特里·史密斯</text>
+  <text x="1255" y="256" text-anchor="middle" font-size="14" fill="#eafff7">小额重复交易 · 高 ROIC</text>
+
+  <!-- Arrows -->
+  <g stroke="#34d399" stroke-width="3" fill="none">
+    <line x1="252" y1="215" x2="292" y2="215"/>
+    <line x1="532" y1="215" x2="572" y2="215"/>
+    <line x1="812" y1="215" x2="852" y2="215"/>
+    <line x1="1092" y1="215" x2="1132" y2="215"/>
+  </g>
+  <g fill="#34d399">
+    <polygon points="292,215 282,208 282,222"/>
+    <polygon points="572,215 562,208 562,222"/>
+    <polygon points="852,215 842,208 842,222"/>
+    <polygon points="1132,215 1122,208 1122,222"/>
+  </g>
+
+  <!-- Support layer -->
+  <text x="700" y="340" text-anchor="middle" font-size="15" fill="#64748b">支撑层 · 让链条可验证、可定价</text>
+
+  <g filter="url(#shadow)">
+    <rect x="20" y="360" width="670" height="88" rx="12" fill="url(#support)"/>
+    <rect x="710" y="360" width="670" height="88" rx="12" fill="url(#support)"/>
+  </g>
+  <text x="355" y="398" text-anchor="middle" font-size="20" font-weight="700" fill="#f8fafc">费雪 · 证据方法</text>
+  <text x="355" y="425" text-anchor="middle" font-size="14.5" fill="#e0f2fe">Scuttlebutt：向客户、供应商、竞争对手验证每个环节</text>
+
+  <text x="1045" y="398" text-anchor="middle" font-size="20" font-weight="700" fill="#f8fafc">格雷厄姆 · 估值约束</text>
+  <text x="1045" y="425" text-anchor="middle" font-size="14.5" fill="#e0f2fe">安全边际：好公司不等于任何价格都值得买入</text>
+</svg>
