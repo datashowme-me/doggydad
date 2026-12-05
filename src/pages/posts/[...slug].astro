@@ -3,7 +3,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Comments from '../../components/Comments.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getCollection } from 'astro:content';
+import fs from 'node:fs';
+import path from 'node:path';
 import { categories, formatDate, getPostCategory, getPostDate, readingTime, relatedPosts, withBase } from '../../lib/blog';
+
+let ogImages = {};
+try {
+  ogImages = Object.fromEntries(
+    JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src', 'lib', 'og-manifest.json'), 'utf8')).map((e) => [e.slug, e.image])
+  );
+} catch {
+  ogImages = {};
+}
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -30,6 +41,7 @@ const published = post.data.date || post.data.publishDate;
 const updated = post.data.updatedDate;
 const showUpdated = updated && new Date(updated).getTime() !== new Date(published).getTime();
 const postUrl = new URL(withBase(`/posts/${post.slug}/`), Astro.site).toString();
+const ogImage = ogImages[post.slug] ? new URL(ogImages[post.slug], Astro.site).toString() : undefined;
 const bookId = `${postUrl}#book`;
 const reviewId = `${postUrl}#review`;
 const profileId = `${postUrl}#profile`;
@@ -93,6 +105,9 @@ const structuredData = [
 <BaseLayout
   title={`${post.data.title} — DoggyDad`}
   description={post.data.description}
+  image={ogImage}
+  imageWidth={1400}
+  imageHeight={788}
   keywords={post.data.keywords?.length ? post.data.keywords : post.data.tags}
   article={{
     publishedTime: published,

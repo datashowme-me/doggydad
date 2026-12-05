@@ -10,6 +10,14 @@ dist-ssr/
 public/games/artcatcher/
 public/games/nipponciv/
 
+# Generated image optimization artifacts (regenerate with `npm run images`)
+public/images/**/*.webp
+src/lib/image-manifest.json
+
+# Generated per-post OG images (regenerate with `npm run og`)
+public/og/
+src/lib/og-manifest.json
+
 # Local audit artifacts
 audit-comparison/
 verification/

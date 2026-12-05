@@ -3,6 +3,7 @@ import path from 'node:path';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import remarkDemoteFirstHeading from './src/lib/remark-demote-first-heading.mjs';
+import rehypeImageOptimize from './src/lib/rehype-image-optimize.mjs';
 import { getSitemapDates } from './src/lib/sitemap-dates.mjs';
 
 const site = process.env.SITE_URL || 'https://wordsmaster.app';
@@ -138,6 +139,7 @@ export default defineConfig({
   },
   markdown: {
     remarkPlugins: [remarkDemoteFirstHeading],
+    rehypePlugins: [rehypeImageOptimize],
     shikiConfig: {
       theme: 'github-dark',
       wrap: true
