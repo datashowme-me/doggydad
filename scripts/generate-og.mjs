@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 /**
- * Generate a unique 16:9 social/OG image (PNG) for every blog post.
+ * Generate a unique 16:9 social/OG image (JPEG) for every blog post.
  *
  * - Renders a branded SVG card from each post's frontmatter (title, description, category, date).
- * - Rasterizes SVG -> JPEG via macOS `sips` (fallback: keeps the SVG).
- * - Writes src/lib/og-manifest.json listing slugs that have a generated image.
+ * - Rasterizes SVG -> JPEG locally via macOS `sips` (only for posts missing an image).
+ * - Writes src/lib/og-manifest.json listing slugs that have a rasterized image.
  *
- * Output: public/og/posts/<slug>.jpg  (gitignored, regenerated during `npm run build`)
+ * Output: public/og/posts/<slug>.jpg — COMMITTED to the repo so Cloudflare's
+ * Linux build can serve per-post OG cards without any rasterizer. Use
+ * `--force` to regenerate an existing image (e.g. after a title change).
  *
- * Run: node scripts/generate-og.mjs
+ * Run: node scripts/generate-og.mjs [--force]
  */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, existsSync, writeFileSync } from 'node:fs';
@@ -133,18 +135,29 @@ function* walk(dir) {
 }
 
 const manifest = [];
-let ok = 0;
-let fallbackSvg = 0;
+let existing = 0;
+let generated = 0;
+let skipped = 0;
+const force = process.argv.includes('--force');
 
 for (const file of walk(POSTS_DIR)) {
   const rel = relative(POSTS_DIR, file).split(sep).join('/');
   const slug = rel.replace(/\.md$/, '').toLowerCase(); // match Astro's normalized content slug
+  const outRel = `${slug}.jpg`;
+  const outPath = join(OUT_DIR, outRel);
+
+  // Prefer an already-rasterized image (committed in the repo), so Cloudflare's
+  // Linux build never needs to rasterize anything itself.
+  if (existsSync(outPath) && !force) {
+    manifest.push({ slug, image: `/og/posts/${outRel}` });
+    existing += 1;
+    continue;
+  }
+
+  // Missing (or --force): try to rasterize locally via macOS `sips`.
   const category = slug.split('/')[0];
   const { title, description, date } = frontmatter(readFileSync(file, 'utf8'));
   const svg = renderSvg({ title, description, date, category });
-
-  const outRel = `${slug}.jpg`;
-  const outPath = join(OUT_DIR, outRel);
   mkdirSync(dirname(outPath), { recursive: true });
 
   const tmpSvg = join(tmpdir(), `og-${slug.replace(/\//g, '_')}.svg`);
@@ -155,9 +168,9 @@ for (const file of walk(POSTS_DIR)) {
     if (existsSync(outPath)) unlinkSync(outPath);
     execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '85', tmpSvg, '--out', outPath], { stdio: 'ignore' });
     wroteJpg = true;
-    ok += 1;
+    generated += 1;
   } catch {
-    fallbackSvg += 1;
+    skipped += 1;
   }
 
   // Only advertise slugs that have a real rasterized image. Slugs without one
@@ -166,5 +179,5 @@ for (const file of walk(POSTS_DIR)) {
 }
 
 writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + '\n');
-console.log(`generate-og: ${ok} JPG (${fallbackSvg} skipped -> shared og-image) for ${manifest.length} posts`);
+console.log(`generate-og: ${existing} existing, ${generated} generated, ${skipped} skipped (shared og-image) — ${manifest.length} posts`);
 console.log(`manifest -> ${relative(ROOT, MANIFEST_PATH)}`);

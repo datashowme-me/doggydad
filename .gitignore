@@ -14,8 +14,8 @@ public/games/nipponciv/
 public/images/**/*.webp
 src/lib/image-manifest.json
 
-# Generated per-post OG images (regenerate with `npm run og`)
-public/og/
+# Generated per-post OG images (committed so Linux CI can serve them; regenerate locally with `npm run og -- --force`)
+# public/og/ is intentionally NOT ignored — see scripts/generate-og.mjs
 src/lib/og-manifest.json
 
 # Local audit artifacts
