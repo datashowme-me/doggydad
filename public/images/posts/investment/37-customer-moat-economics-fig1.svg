@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 480" width="1400" height="480" style="background:#0f172a; border-radius:16px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <text x="700" y="54" text-anchor="middle" font-size="30" font-weight="700" fill="#f8fafc">图 1｜同样续约，理由可能完全不同</text>
+  <text x="700" y="86" text-anchor="middle" font-size="15" fill="#94a3b8">今天的留存曲线几乎一样，明天却会对提价、故障和新竞争者作出完全不同的反应</text>
+
+  <!-- 今天：相同的留存 -->
+  <rect x="500" y="112" width="400" height="52" rx="26" fill="#334155"/>
+  <text x="700" y="145" text-anchor="middle" font-size="22" font-weight="700" fill="#e2e8f0">今天：两家都留住约 90% 的客户</text>
+
+  <!-- 分叉箭头 -->
+  <path d="M620 164 L380 214" stroke="#475569" stroke-width="3" fill="none"/>
+  <path d="M780 164 L1020 214" stroke="#475569" stroke-width="3" fill="none"/>
+  <polygon points="380,214 392,204 388,220" fill="#475569"/>
+  <polygon points="1020,214 1008,204 1012,220" fill="#475569"/>
+
+  <!-- 企业A -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="226" width="640" height="220" rx="16" fill="url(#a)"/>
+  </g>
+  <text x="380" y="272" text-anchor="middle" font-size="26" font-weight="700" fill="#052e22">企业 A · 主动留下</text>
+  <text x="380" y="306" text-anchor="middle" font-size="19" fill="#eafff7">客户到期即可轻松换供应商</text>
+  <text x="380" y="338" text-anchor="middle" font-size="19" fill="#eafff7">比较价格、质量、售后之后，仍决定续约</text>
+  <text x="380" y="382" text-anchor="middle" font-size="18" font-weight="700" fill="#052e22">明天：提价、故障时更稳健</text>
+  <text x="380" y="412" text-anchor="middle" font-size="16" fill="#eafff7">护城河来自「客户主动选择」</text>
+
+  <!-- 企业B -->
+  <g filter="url(#shadow)">
+    <rect x="700" y="226" width="640" height="220" rx="16" fill="url(#b)"/>
+  </g>
+  <text x="1020" y="272" text-anchor="middle" font-size="26" font-weight="700" fill="#451a03">企业 B · 暂时被困住</text>
+  <text x="1020" y="306" text-anchor="middle" font-size="19" fill="#fffbeb">客户已在找替代方案</text>
+  <text x="1020" y="338" text-anchor="middle" font-size="19" fill="#fffbeb">只是数据整理、重新培训、旧合同没处理完</text>
+  <text x="1020" y="382" text-anchor="middle" font-size="18" font-weight="700" fill="#451a03">明天：更易被新竞争者撬动</text>
+  <text x="1020" y="412" text-anchor="middle" font-size="16" fill="#fffbeb">护城河可能只是「暂时还走不了」</text>
+</svg>

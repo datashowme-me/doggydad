@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" width="1400" height="520" style="background:#0f172a; border-radius:16px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <text x="700" y="54" text-anchor="middle" font-size="30" font-weight="700" fill="#f8fafc">图 3｜英国 CMA 调查：2,851 名智能手机用户上次换机时的选择</text>
+  <text x="700" y="86" text-anchor="middle" font-size="15" fill="#94a3b8">按上一部手机系统分组 · 单位是各组受访者比例，时间单位不是一年 · 数据：CMA 最终决定 §6.38</text>
+
+  <!-- 图例 -->
+  <g font-size="17" fill="#e2e8f0">
+    <rect x="330" y="116" width="18" height="18" rx="4" fill="#34d399"/>
+    <text x="356" y="131">改用另一系统</text>
+    <rect x="520" y="116" width="18" height="18" rx="4" fill="#f59e0b"/>
+    <text x="546" y="131">考虑过更换但留下</text>
+    <rect x="760" y="116" width="18" height="18" rx="4" fill="#334155"/>
+    <text x="786" y="131">没有考虑</text>
+  </g>
+
+  <!-- iOS 行 -->
+  <text x="120" y="210" font-size="24" font-weight="700" fill="#f8fafc">原 iOS 用户</text>
+  <g filter="url(#shadow)">
+    <rect x="120" y="232" width="52" height="64" fill="#34d399"/>
+    <rect x="172" y="232" width="143" height="64" fill="#f59e0b"/>
+    <rect x="315" y="232" width="1105" height="64" fill="#334155"/>
+  </g>
+  <text x="146" y="268" text-anchor="middle" font-size="22" font-weight="700" fill="#052e22">4%</text>
+  <text x="243" y="268" text-anchor="middle" font-size="20" font-weight="700" fill="#451a03">11%</text>
+  <text x="850" y="268" text-anchor="middle" font-size="20" font-weight="700" fill="#e2e8f0">85% 没有考虑</text>
+
+  <!-- Android 行 -->
+  <text x="120" y="372" font-size="24" font-weight="700" fill="#f8fafc">原 Android 用户</text>
+  <g filter="url(#shadow)">
+    <rect x="120" y="394" width="182" height="64" fill="#34d399"/>
+    <rect x="302" y="394" width="130" height="64" fill="#f59e0b"/>
+    <rect x="432" y="394" width="988" height="64" fill="#334155"/>
+  </g>
+  <text x="211" y="430" text-anchor="middle" font-size="22" font-weight="700" fill="#052e22">14%</text>
+  <text x="367" y="430" text-anchor="middle" font-size="20" font-weight="700" fill="#451a03">10%</text>
+  <text x="900" y="430" text-anchor="middle" font-size="20" font-weight="700" fill="#e2e8f0">76% 没有考虑</text>
+
+  <!-- 底部提示 -->
+  <text x="700" y="492" text-anchor="middle" font-size="16" fill="#64748b">最容易被忽略的是中间一段：愿意尝试另一个系统、最终却留下来的人，才最适合研究切换费用与替代方案。</text>
+</svg>

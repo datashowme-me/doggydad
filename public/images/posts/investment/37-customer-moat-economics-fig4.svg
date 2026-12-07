@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" width="1400" height="420" style="background:#0f172a; border-radius:16px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;">
+  <defs>
+    <linearGradient id="n1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="n2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="n3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <text x="700" y="54" text-anchor="middle" font-size="30" font-weight="700" fill="#f8fafc">图 4｜事件发生、服务持续与客户真正重选供应商，是三个不同的时点</text>
+  <text x="700" y="86" text-anchor="middle" font-size="15" fill="#94a3b8">CrowdStrike 案例：账面留存与真正「可以离开时签了什么」提供两种证据</text>
+
+  <!-- 时间轴 -->
+  <line x1="120" y1="200" x2="1280" y2="200" stroke="#475569" stroke-width="4"/>
+
+  <!-- 节点1 -->
+  <circle cx="220" cy="200" r="16" fill="#f87171"/>
+  <g filter="url(#shadow)">
+    <rect x="80" y="240" width="280" height="120" rx="14" fill="url(#n1)"/>
+  </g>
+  <text x="220" y="278" text-anchor="middle" font-size="22" font-weight="700" fill="#450a0a">① 事件发生</text>
+  <text x="220" y="310" text-anchor="middle" font-size="16" fill="#fef2f2">2024 年 7 月，CrowdStrike 事件</text>
+  <text x="220" y="338" text-anchor="middle" font-size="15" fill="#fef2f2">账面留存往往还没变化</text>
+
+  <!-- 节点2 -->
+  <circle cx="700" cy="200" r="16" fill="#f59e0b"/>
+  <g filter="url(#shadow)">
+    <rect x="560" y="240" width="280" height="120" rx="14" fill="url(#n2)"/>
+  </g>
+  <text x="700" y="278" text-anchor="middle" font-size="22" font-weight="700" fill="#451a03">② 服务持续</text>
+  <text x="700" y="310" text-anchor="middle" font-size="16" fill="#fffbeb">合同尚未到期，补偿方案出台</text>
+  <text x="700" y="338" text-anchor="middle" font-size="15" fill="#fffbeb">折扣、模块、延长订阅掩盖真实意愿</text>
+
+  <!-- 节点3 -->
+  <circle cx="1180" cy="200" r="16" fill="#34d399"/>
+  <g filter="url(#shadow)">
+    <rect x="1040" y="240" width="280" height="120" rx="14" fill="url(#n3)"/>
+  </g>
+  <text x="1180" y="278" text-anchor="middle" font-size="22" font-weight="700" fill="#052e22">③ 真正重选</text>
+  <text x="1180" y="310" text-anchor="middle" font-size="16" fill="#eafff7">合同真正到期、可自由离开时</text>
+  <text x="1180" y="338" text-anchor="middle" font-size="15" fill="#eafff7">看客户是否比较、续约净价格与服务</text>
+
+  <!-- 连线标注 -->
+  <text x="460" y="180" text-anchor="middle" font-size="16" fill="#64748b">账单未到期</text>
+  <text x="940" y="180" text-anchor="middle" font-size="16" fill="#64748b">冲击可能延迟</text>
+</svg>

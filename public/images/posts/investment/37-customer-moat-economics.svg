@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="客户为什么不离开：客户护城河的经济学">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="barA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#41633f"/>
+      <stop offset="100%" stop-color="#5b7d59"/>
+    </linearGradient>
+    <linearGradient id="barB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b641f"/>
+      <stop offset="100%" stop-color="#a97f2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#41633f"/>
+  <circle cx="1050" cy="120" r="260" fill="#41633f" opacity="0.08"/>
+
+  <text x="90" y="100" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="26" font-weight="700" fill="#41633f">投资笔记 · The Economics of Great Businesses · Vol.02</text>
+
+  <text x="90" y="220" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="76" font-weight="700" fill="#f8fafc">客户为什么不离开</text>
+  <text x="90" y="320" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="52" font-weight="600" fill="#cbd5e1">客户护城河的经济学</text>
+  <text x="90" y="392" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="28" fill="#64748b">同样的续约率，可能来自「主动留下」，也可能来自「暂时被困住」。</text>
+
+  <!-- 两栏对比：同样 90% 续约，不同理由 -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <rect x="90" y="452" width="300" height="92" rx="10" fill="#41633f" opacity="0.14"/>
+    <text x="110" y="488" font-size="24" font-weight="700" fill="#f8fafc">企业 A · 主动留下</text>
+    <text x="110" y="524" font-size="20" fill="#cbd5e1">认真比较价格、质量、售后，仍选择续约</text>
+
+    <rect x="420" y="452" width="300" height="92" rx="10" fill="#8b641f" opacity="0.14"/>
+    <text x="440" y="488" font-size="24" font-weight="700" fill="#f8fafc">企业 B · 暂时被困住</text>
+    <text x="440" y="524" font-size="20" fill="#cbd5e1">已在找替代，只是迁移与旧合同未处理完</text>
+  </g>
+</svg>
