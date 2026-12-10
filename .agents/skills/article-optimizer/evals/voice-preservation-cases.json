@@ -1,0 +1,21 @@
+[
+  {
+    "id": "hedge",
+    "mode": "balanced",
+    "input": "I think this might work, but I have not tested it.",
+    "assertions": [
+      "preserve uncertainty",
+      "no invented test"
+    ]
+  },
+  {
+    "id": "format-blocked",
+    "mode": "formatting",
+    "input": "AI is great.",
+    "assertions": [
+      "preserve every word",
+      "report insufficient content if relevant",
+      "no substantive rewrite"
+    ]
+  }
+]

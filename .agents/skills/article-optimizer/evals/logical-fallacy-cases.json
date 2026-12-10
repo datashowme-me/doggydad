@@ -1,0 +1,20 @@
+[
+  {
+    "id": "juxtaposition",
+    "mode": "deep",
+    "input": "The benchmark is saturated. The model fails in production.",
+    "assertions": [
+      "no invented causal relation",
+      "flag evidence gap if needed"
+    ]
+  },
+  {
+    "id": "alternatives",
+    "mode": "balanced",
+    "input": "Sales rose after a campaign; seasonality was not controlled.",
+    "assertions": [
+      "retain confounder",
+      "no causal inflation"
+    ]
+  }
+]

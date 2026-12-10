@@ -106,6 +106,14 @@ takeaways:
 
 Markdown 正文可以从 `#` 开始；构建时会自动将正文中的第一个一级标题降为二级标题，保证页面只有一个主标题。
 
+## 文章编辑技能
+
+在仓库中用 `$article-optimizer` 润色或审阅已有文章。默认做保留原意的润色，也可指定 `formatting` 仅调整排版，或用 `deep` 重构文章。需要单独交付时，可以指定输出路径。
+
+例如，`用 $article-optimizer 润色 src/content/posts/tech-learning/git-workflow.md，把修订稿另存到 verification/git-workflow.md`。
+
+[文章编辑技能](.agents/skills/article-optimizer/SKILL.md) · [SEO 与发布检查技能](.agents/skills/seo-article-publish/SKILL.md)
+
 ## 内容分类
 
 - `reading-notes`：读书笔记

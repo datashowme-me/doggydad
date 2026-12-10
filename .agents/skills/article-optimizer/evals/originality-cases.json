@@ -1,0 +1,20 @@
+[
+  {
+    "id": "generic",
+    "mode": "deep",
+    "input": "AI is changing everything. Businesses should adapt.",
+    "assertions": [
+      "BLOCKED or justified narrower scope",
+      "no invented examples or data"
+    ]
+  },
+  {
+    "id": "context",
+    "mode": "balanced",
+    "input": "A primary key uniquely identifies a row. To avoid duplicate IDs, define a primary key on id.",
+    "assertions": [
+      "necessary generic context retained",
+      "no mandatory personal anecdote"
+    ]
+  }
+]
