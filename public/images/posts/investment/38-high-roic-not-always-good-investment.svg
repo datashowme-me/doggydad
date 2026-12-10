@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="高 ROIC 企业为什么不一定是好投资：存量回报、再投资与买入价格">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#41633f"/>
+  <circle cx="1060" cy="120" r="250" fill="#41633f" opacity="0.08"/>
+
+  <text x="86" y="96" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="25" font-weight="700" fill="#5b8a58">投资笔记 · The Economics of Great Businesses · Vol.03</text>
+
+  <text x="86" y="206" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="64" font-weight="700" fill="#f8fafc">高 ROIC 企业为什么不一定是好投资</text>
+  <text x="86" y="286" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="40" font-weight="600" fill="#cbd5e1">存量回报、增量再投资与买入价格</text>
+  <text x="86" y="352" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="25" fill="#94a3b8">一家店可以很赚钱，下一家店却未必值得开；好生意也不自动等于好买价。</text>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <rect x="86" y="418" width="320" height="122" rx="10" fill="#41633f" opacity="0.16" stroke="#41633f" stroke-opacity="0.45"/>
+    <text x="108" y="454" font-size="22" font-weight="700" fill="#f8fafc">01 · 存量资本回报</text>
+    <text x="108" y="488" font-size="18" fill="#cbd5e1">回答：旧生意效率高不高</text>
+    <text x="108" y="518" font-size="16" fill="#94a3b8">分母 = 原有经营投入资本</text>
+
+    <rect x="434" y="418" width="320" height="122" rx="10" fill="#326b91" opacity="0.18" stroke="#326b91" stroke-opacity="0.45"/>
+    <text x="456" y="454" font-size="22" font-weight="700" fill="#f8fafc">02 · 增量再投资</text>
+    <text x="456" y="488" font-size="18" fill="#cbd5e1">回答：下一笔钱去哪复利</text>
+    <text x="456" y="518" font-size="16" fill="#94a3b8">分母 = 新增项目与更新资本</text>
+
+    <rect x="782" y="418" width="332" height="122" rx="10" fill="#8b641f" opacity="0.18" stroke="#8b641f" stroke-opacity="0.45"/>
+    <text x="804" y="454" font-size="22" font-weight="700" fill="#f8fafc">03 · 买方入场价格</text>
+    <text x="804" y="488" font-size="18" fill="#cbd5e1">回答：现价预支了几年好消息</text>
+    <text x="804" y="518" font-size="16" fill="#94a3b8">分母 = 企业价值 / 股权市值</text>
+  </g>
+</svg>
