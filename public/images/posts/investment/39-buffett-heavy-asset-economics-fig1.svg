@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500" role="img" aria-label="图 1｜相邻厂房都买到同样的高效织机，先行者的成本优势可能很快消失。原创概念插图。">
+  <rect width="1400" height="500" rx="14" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1400" height="6" fill="#41633f"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <text x="56" y="56" font-size="24" font-weight="700" fill="#0f172a">图 1｜纺织厂困境：当同行都能买到同一台高效织机（假设机制示意）</text>
+    <text x="56" y="88" font-size="16" fill="#475569">原创概念插图。展示单一项目立项模型忽略「行业供给响应」后，成本节省如何从厂商流向客户。</text>
+
+    <!-- Stage 1 -->
+    <rect x="56" y="128" width="372" height="270" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="56" y="128" width="372" height="44" rx="12" fill="#e2e8f0"/>
+    <text x="80" y="157" font-size="18" font-weight="700" fill="#0f172a">阶段一：升级前的均衡</text>
+    <text x="80" y="210" font-size="17" fill="#334155">每米售价：10 元</text>
+    <text x="80" y="244" font-size="17" fill="#334155">每米成本：9 元</text>
+    <rect x="80" y="270" width="324" height="44" rx="8" fill="#f1f5f9"/>
+    <text x="96" y="298" font-size="18" font-weight="700" fill="#0f172a">每米毛利：1 元</text>
+    <text x="80" y="352" font-size="15" fill="#64748b">产品差异化弱，行业按成本线定价。</text>
+    <text x="80" y="376" font-size="15" fill="#64748b">立项模型通常把「售价 10 元」当常数。</text>
+
+    <!-- Connector 1 -> 2 -->
+    <line x1="436" y1="262" x2="498" y2="262" stroke="#64748b" stroke-width="2.5"/>
+    <polygon points="498,255 512,262 498,269" fill="#64748b"/>
+
+    <!-- Stage 2 -->
+    <rect x="516" y="128" width="372" height="270" rx="12" fill="#ffffff" stroke="#41633f" stroke-width="2"/>
+    <rect x="516" y="128" width="372" height="44" rx="12" fill="#41633f"/>
+    <text x="540" y="157" font-size="18" font-weight="700" fill="#ffffff">阶段二：率先采购新织机</text>
+    <text x="540" y="210" font-size="17" fill="#334155">每米售价：10 元（暂未变动）</text>
+    <text x="540" y="244" font-size="17" font-weight="700" fill="#41633f">每米成本：降至 8 元（−1 元）</text>
+    <rect x="540" y="270" width="324" height="44" rx="8" fill="#ecfdf5"/>
+    <text x="556" y="298" font-size="18" font-weight="700" fill="#166534">账面每米利润：增至 2 元</text>
+    <text x="540" y="352" font-size="15" fill="#475569">单看项目测算，IRR 极具吸引力。</text>
+    <text x="540" y="376" font-size="15" fill="#475569">前提是：竞争对手按兵不动。</text>
+
+    <!-- Connector 2 -> 3 -->
+    <line x1="896" y1="262" x2="958" y2="262" stroke="#b91c1c" stroke-width="2.5"/>
+    <polygon points="958,255 972,262 958,269" fill="#b91c1c"/>
+
+    <!-- Stage 3 -->
+    <rect x="976" y="128" width="368" height="270" rx="12" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+    <rect x="976" y="128" width="368" height="44" rx="12" fill="#fef2f2"/>
+    <text x="1000" y="157" font-size="18" font-weight="700" fill="#991b1b">阶段三：同行跟进，客户压价</text>
+    <text x="1000" y="210" font-size="17" font-weight="700" fill="#b91c1c">每米售价：被压至 9 元（−1 元）</text>
+    <text x="1000" y="244" font-size="17" fill="#334155">每米成本：8 元（已付机器资本开支）</text>
+    <rect x="1000" y="270" width="320" height="44" rx="8" fill="#fef2f2"/>
+    <text x="1016" y="298" font-size="18" font-weight="700" fill="#991b1b">每米利润退回 1 元，现金已花出</text>
+    <text x="1000" y="352" font-size="15" fill="#475569">投资只换来「不掉队」，未留住超额收益。</text>
+    <text x="1000" y="376" font-size="15" fill="#475569">最终赢家：下游买家与设备卖方。</text>
+
+    <!-- Footer note -->
+    <text x="56" y="454" font-size="15" fill="#64748b">注：上述 10 / 9 / 8 元为正文机制示意数字，非真实企业历史售价；现实分析仍需计入产量、良品率与替代方案。</text>
+  </g>
+</svg>

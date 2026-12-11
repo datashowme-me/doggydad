@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 540" width="1400" height="540" role="img" aria-label="图 2｜BNSF 2025 年从经营现金到扣两项资本支出后的余额。右侧分配为独立数据，不是瀑布图最后一项。单位：亿美元。来源：BNSF 2025 年 Form 10-K，合并现金流量表。">
+  <rect width="1400" height="540" rx="14" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1400" height="6" fill="#41633f"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <text x="56" y="54" font-size="24" font-weight="700" fill="#0f172a">图 2｜BNSF 2025 年现金桥（单位：亿美元）</text>
+    <text x="56" y="84" font-size="16" fill="#475569">左侧为经营现金流扣两项资本支出的简化小计；右侧「向伯克希尔分配」为独立对照项，非瀑布图最后一步。</text>
+
+    <!-- Chart baseline & gridlines: baseline y=410, max 90 -> scale = 280 / 90 = 3.111 px per $1B -->
+    <g stroke="#e2e8f0" stroke-width="1">
+      <line x1="96" y1="410" x2="1320" y2="410" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="96" y1="347.8" x2="1320" y2="347.8"/>
+      <line x1="96" y1="285.6" x2="1320" y2="285.6"/>
+      <line x1="96" y1="223.3" x2="1320" y2="223.3"/>
+      <line x1="96" y1="161.1" x2="1320" y2="161.1"/>
+      <line x1="96" y1="130" x2="1320" y2="130"/>
+    </g>
+
+    <!-- Y-axis labels -->
+    <g font-size="14" fill="#64748b" text-anchor="end">
+      <text x="84" y="415">0</text>
+      <text x="84" y="352">20</text>
+      <text x="84" y="290">40</text>
+      <text x="84" y="228">60</text>
+      <text x="84" y="166">80</text>
+      <text x="84" y="135">90</text>
+    </g>
+
+    <!-- Bar 1: Operating Cash Flow = 81.26 -> h = 252.8, y = 157.2 -->
+    <rect x="136" y="157.2" width="176" height="252.8" rx="6" fill="#1e3a5f"/>
+    <text x="224" y="145" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">81.26</text>
+    <text x="224" y="438" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">经营活动现金净流入</text>
+    <text x="224" y="460" font-size="14" fill="#64748b" text-anchor="middle">Operating Cash Flow</text>
+
+    <!-- Dashed connector 1->2 at y=157.2 -->
+    <line x1="312" y1="157.2" x2="376" y2="157.2" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.5"/>
+
+    <!-- Bar 2: Capex excl. equipment = -32.72 -> top 81.26 (y=157.2), bottom 48.54 (y=259.0), h=101.8 -->
+    <rect x="376" y="157.2" width="176" height="101.8" rx="6" fill="#c2410c"/>
+    <text x="464" y="145" font-size="20" font-weight="700" fill="#9a3412" text-anchor="middle">−32.72</text>
+    <text x="464" y="438" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">资本开支（不含设备）</text>
+    <text x="464" y="460" font-size="14" fill="#64748b" text-anchor="middle">轨道、基础设施等</text>
+
+    <!-- Dashed connector 2->3 at y=259.0 -->
+    <line x1="552" y1="259.0" x2="616" y2="259.0" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.5"/>
+
+    <!-- Bar 3: Equipment purchases = -5.25 -> top 48.54 (y=259.0), bottom 43.29 (y=275.3), h=16.3 -->
+    <rect x="616" y="259.0" width="176" height="16.3" rx="4" fill="#ea580c"/>
+    <text x="704" y="246" font-size="20" font-weight="700" fill="#9a3412" text-anchor="middle">−5.25</text>
+    <text x="704" y="438" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">设备购置</text>
+    <text x="704" y="460" font-size="14" fill="#64748b" text-anchor="middle">机车与车辆设备</text>
+
+    <!-- Dashed connector 3->4 at y=275.3 -->
+    <line x1="792" y1="275.3" x2="856" y2="275.3" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.5"/>
+
+    <!-- Bar 4: Subtotal after two capex lines = 43.29 -> h=134.7, y=275.3 -->
+    <rect x="856" y="275.3" width="176" height="134.7" rx="6" fill="#41633f"/>
+    <text x="944" y="262" font-size="20" font-weight="700" fill="#166534" text-anchor="middle">43.29</text>
+    <text x="944" y="438" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">扣两项资本支出余额</text>
+    <text x="944" y="460" font-size="14" fill="#64748b" text-anchor="middle">三行简化小计（非所有者收益）</text>
+
+    <!-- Vertical separator before independent reference bar -->
+    <line x1="1076" y1="118" x2="1076" y2="466" stroke="#64748b" stroke-dasharray="7,5" stroke-width="2"/>
+    <rect x="1096" y="122" width="212" height="30" rx="6" fill="#fef3c7" stroke="#d97706" stroke-opacity="0.5"/>
+    <text x="1202" y="142" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle">独立对照项（非瀑布终点）</text>
+
+    <!-- Bar 5: Actual distribution = 44.00 -> h=136.9, y=273.1 -->
+    <rect x="1114" y="273.1" width="176" height="136.9" rx="6" fill="#b45309"/>
+    <text x="1202" y="260" font-size="20" font-weight="700" fill="#92400e" text-anchor="middle">44.00</text>
+    <text x="1202" y="438" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">向伯克希尔现金分配</text>
+    <text x="1202" y="460" font-size="14" fill="#64748b" text-anchor="middle">含融资与现金安排后实际分配</text>
+
+    <!-- Source & caveat footer -->
+    <text x="56" y="512" font-size="14" fill="#64748b">数据来源：BNSF 2025 年 Form 10-K，合并现金流量表第 22 页。同年长期债务发行流入约 18.50 亿、偿付约 12.63 亿、现金净增约 4.59 亿美元。</text>
+  </g>
+</svg>

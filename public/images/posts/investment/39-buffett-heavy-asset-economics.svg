@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="封面｜重资产的第一项义务，是让现有网络能继续运转。原创概念插图。">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#41633f"/>
+  <circle cx="1060" cy="120" r="250" fill="#41633f" opacity="0.08"/>
+
+  <text x="86" y="96" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="25" font-weight="700" fill="#5b8a58">投资笔记 · The Economics of Great Businesses · Vol.04</text>
+
+  <text x="86" y="206" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="60" font-weight="700" fill="#f8fafc">为什么巴菲特开始投资重资产企业</text>
+  <text x="86" y="284" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="38" font-weight="600" fill="#cbd5e1">一笔资本开支，最后是谁赚到了钱？</text>
+  <text x="86" y="348" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="24" fill="#94a3b8">重资产的第一项义务，是让现有网络继续运转；原创概念插图。</text>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <rect x="86" y="416" width="320" height="126" rx="10" fill="#8b3a3a" opacity="0.18" stroke="#b95a5a" stroke-opacity="0.45"/>
+    <text x="108" y="452" font-size="22" font-weight="700" fill="#f8fafc">01 · 纺织厂教训</text>
+    <text x="108" y="486" font-size="18" fill="#cbd5e1">对手可复制的机器升级</text>
+    <text x="108" y="516" font-size="16" fill="#94a3b8">省下的成本最终流向客户报价</text>
+
+    <rect x="434" y="416" width="320" height="126" rx="10" fill="#41633f" opacity="0.18" stroke="#5b8a58" stroke-opacity="0.5"/>
+    <text x="456" y="452" font-size="22" font-weight="700" fill="#f8fafc">02 · 铁路网络</text>
+    <text x="456" y="486" font-size="18" fill="#cbd5e1">买连起来的网络与货流密度</text>
+    <text x="456" y="516" font-size="16" fill="#94a3b8">但必须先扣除铁轨维护现金</text>
+
+    <rect x="782" y="416" width="332" height="126" rx="10" fill="#326b91" opacity="0.18" stroke="#4f94c4" stroke-opacity="0.48"/>
+    <text x="804" y="452" font-size="22" font-weight="700" fill="#f8fafc">03 · 公用事业与 AI 电网</text>
+    <text x="804" y="486" font-size="18" fill="#cbd5e1">规模可大，但回报看规则与合同</text>
+    <text x="804" y="516" font-size="16" fill="#94a3b8">先问谁签了支票、谁承担退出风险</text>
+  </g>
+</svg>

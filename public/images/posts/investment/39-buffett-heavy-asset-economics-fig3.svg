@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500" role="img" aria-label="图 3｜数据中心接入电网以后，容量由谁预订、成本能否回收，比项目体量更重要。原创概念插图。">
+  <rect width="1400" height="500" rx="14" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1400" height="6" fill="#326b91"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <text x="56" y="54" font-size="24" font-weight="700" fill="#0f172a">图 3｜AI 数据中心并网：同样的「用电增长」，两种完全不同的现金归属</text>
+    <text x="56" y="84" font-size="16" fill="#475569">原创概念插图。决定股东回报的不是公告兆瓦数，而是付款承诺、成本分摊与退出保护四道闸门。</text>
+
+    <!-- Left origin box -->
+    <rect x="56" y="176" width="236" height="176" rx="12" fill="#0f172a"/>
+    <text x="174" y="224" font-size="20" font-weight="700" fill="#f8fafc" text-anchor="middle">AI 算力新增电力需求</text>
+    <text x="174" y="260" font-size="15" fill="#cbd5e1" text-anchor="middle">变电站 · 输电线路</text>
+    <text x="174" y="286" font-size="15" fill="#cbd5e1" text-anchor="middle">备用容量 · 并网改造</text>
+    <text x="174" y="324" font-size="14" font-weight="700" fill="#93c5fd" text-anchor="middle">起点相同，结果分化</text>
+
+    <!-- Branching arrows -->
+    <path d="M 292 232 L 368 182" stroke="#41633f" stroke-width="3" fill="none"/>
+    <polygon points="364,176 378,176 371,188" fill="#41633f"/>
+    <path d="M 292 296 L 368 346" stroke="#b91c1c" stroke-width="3" fill="none"/>
+    <polygon points="371,340 378,352 364,352" fill="#b91c1c"/>
+
+    <!-- Top path: Protected / Contracted -->
+    <rect x="384" y="114" width="960" height="156" rx="12" fill="#ffffff" stroke="#41633f" stroke-width="2"/>
+    <rect x="384" y="114" width="14" height="156" rx="6" fill="#41633f"/>
+    <text x="418" y="148" font-size="19" font-weight="700" fill="#166534">路径 A｜硬合同 + 明确回收机制（风险与回报匹配）</text>
+
+    <rect x="418" y="168" width="212" height="82" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="434" y="196" font-size="15" font-weight="700" fill="#14532d">1. 约束性容量付费</text>
+    <text x="434" y="220" font-size="14" fill="#334155">母公司信用背书</text>
+    <text x="434" y="240" font-size="14" fill="#334155">投产即付固定容量费</text>
+
+    <rect x="646" y="168" width="212" height="82" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="662" y="196" font-size="15" font-weight="700" fill="#14532d">2. 超支与分摊清晰</text>
+    <text x="662" y="220" font-size="14" fill="#334155">增量成本由大客户承担</text>
+    <text x="662" y="240" font-size="14" fill="#334155">不挤占普通用户可靠性</text>
+
+    <rect x="874" y="168" width="212" height="82" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="890" y="196" font-size="15" font-weight="700" fill="#14532d">3. 退出与转用保护</text>
+    <text x="890" y="220" font-size="14" fill="#334155">违约补偿与担保品到位</text>
+    <text x="890" y="240" font-size="14" fill="#334155">资产可服务其他负荷</text>
+
+    <rect x="1102" y="168" width="222" height="82" rx="8" fill="#41633f"/>
+    <text x="1213" y="202" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">潜在长期可投去处</text>
+    <text x="1213" y="228" font-size="13" fill="#dcfce7" text-anchor="middle">仍须逐期核验合同执行与账单</text>
+
+    <!-- Bottom path: Unprotected / Speculative -->
+    <rect x="384" y="294" width="960" height="156" rx="12" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+    <rect x="384" y="294" width="14" height="156" rx="6" fill="#b91c1c"/>
+    <text x="418" y="328" font-size="19" font-weight="700" fill="#991b1b">路径 B｜先投后收 + 弱约束意向（替客户承担选址与进度风险）</text>
+
+    <rect x="418" y="348" width="212" height="82" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="434" y="376" font-size="15" font-weight="700" fill="#7f1d1d">1. 仅按实际用电收费</text>
+    <text x="434" y="400" font-size="14" fill="#334155">并网排队可能重复申报</text>
+    <text x="434" y="420" font-size="14" fill="#334155">延迟上线即现现金空档</text>
+
+    <rect x="646" y="348" width="212" height="82" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="662" y="376" font-size="15" font-weight="700" fill="#7f1d1d">2. 监管与费率缺口</text>
+    <text x="662" y="400" font-size="14" fill="#334155">关键开支可能不获认可</text>
+    <text x="662" y="420" font-size="14" fill="#334155">不能向普通用户追偿</text>
+
+    <rect x="874" y="348" width="212" height="82" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="890" y="376" font-size="15" font-weight="700" fill="#7f1d1d">3. 客户迁址或缩容</text>
+    <text x="890" y="400" font-size="14" fill="#334155">高度定制设备难转用</text>
+    <text x="890" y="420" font-size="14" fill="#334155">无等额退出补偿或仅签 SPV</text>
+
+    <rect x="1102" y="348" width="222" height="82" rx="8" fill="#991b1b"/>
+    <text x="1213" y="382" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">体量越大，风险越重</text>
+    <text x="1213" y="408" font-size="13" fill="#fee2e2" text-anchor="middle">新增容量不等于股东赚到钱</text>
+
+    <!-- Footer note -->
+    <text x="56" y="482" font-size="14" fill="#64748b">注：本图为结构分析框架示意，不代表对任何具体公用事业或数据中心合同条款的评估结论。</text>
+  </g>
+</svg>
