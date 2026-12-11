@@ -1,10 +1,17 @@
 # Blog Project Rules
 
+## Mandatory Skills for Publishing & Editing Posts
+
+Whenever creating, optimizing, reviewing, or publishing any post under `src/content/posts/`, follow `AGENTS.md` and load **both** project skills in order:
+
+1. `.agents/skills/article-optimizer/SKILL.md` (with `references/doggydad-posts.md` and `references/fact-preservation.md`) — prose clarity, author voice protection, and G1–G11 factual/numerical/visual fidelity.
+2. `.agents/skills/seo-article-publish/SKILL.md` — Mode A SEO/AI-search structure, per-post OG card (`public/og/posts/<slug>.jpg`), and Mode B post-build verification via `npm run verify:post -- <slug>`.
+
 ## Content Location
 
 - All blog posts must be placed in `src/content/posts/` directory
 - Do NOT use the root `/posts` folder - it's not used by Astro
-- Categories are subdirectories: `general/`, `reading-notes/`, `tech-learning/`, `turing-award/`
+- Categories are subdirectories: `investment/`, `general/`, `reading-notes/`, `tech-learning/`, `turing-award/`
 
 ## SEO Requirements
 

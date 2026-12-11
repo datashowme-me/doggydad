@@ -48,8 +48,11 @@ Search and AI-citation practices evolve quickly. **Prefer retrieval over pre-tra
 
 Two modes. Do **Mode A** when writing/reviewing a post before publishing; do **Mode B** after `npm run build` to verify the emitted HTML.
 
+> **Paired Skill Prerequisite**: For editorial revision, structure refinement, or factual/visual auditing of a draft under `src/content/posts/`, load `.agents/skills/article-optimizer/SKILL.md` (and `references/doggydad-posts.md` + `references/fact-preservation.md`) **before** or alongside Mode A so SEO edits never erode caveats, numbers, or author voice.
+
 ```
 Mode A — Pre-publish optimization
+  A0. Load article-optimizer (balanced mode + G1–G11 fact preservation)
   A1. Content quality (E-E-A-T / non-commodity)
   A2. AI-answer structure (headings, Q&A, lists, snippable)
   A3. Metadata & frontmatter
@@ -133,10 +136,12 @@ Image optimization is automated by `src/lib/rehype-image-optimize.mjs` (wired in
 ### B1. Build and inspect
 
 ```bash
+# Recommended one-command check (builds + verify-seo.sh + HTML/OG/image sanity)
+npm run verify:post -- <slug>
+
+# Or run steps individually
 npm run build
-# Fast path: run the bundled checker (site-level + per-post)
 .agents/skills/seo-article-publish/scripts/verify-seo.sh <slug>
-# Manual inspection of the emitted HTML for the post
 ls dist/posts/<slug>/
 ```
 
