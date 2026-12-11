@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500" role="img" aria-label="图 1｜看见报表不等于看见最坏情景。原创概念插图，不是 Freddie Mac 实景。">
+  <rect width="1400" height="500" rx="14" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1400" height="6" fill="#326b91"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <text x="56" y="54" font-size="24" font-weight="700" fill="#0f172a">图 1｜看见平静年份的报表，不等于看见最坏情景的下行边界</text>
+    <text x="56" y="84" font-size="16" fill="#475569">原创概念插图，不是 Freddie Mac 实景。离开不一定需要证明灾难必然发生，有时是因为下行边界已无法合理估计。</text>
+
+    <!-- Left: Visible Calm-Year Surface -->
+    <rect x="56" y="122" width="416" height="312" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="56" y="122" width="416" height="46" rx="12" fill="#e2e8f0"/>
+    <text x="80" y="152" font-size="18" font-weight="700" fill="#0f172a">可见层：平静年份的当期报表</text>
+    <rect x="80" y="190" width="368" height="52" rx="8" fill="#f1f5f9"/>
+    <text x="98" y="222" font-size="16" fill="#334155">· 业务放量带来的同比收入与利润增长</text>
+    <rect x="80" y="256" width="368" height="52" rx="8" fill="#f1f5f9"/>
+    <text x="98" y="288" font-size="16" fill="#334155">· 正常市场条件下的利差与违约率</text>
+    <rect x="80" y="322" width="368" height="52" rx="8" fill="#f1f5f9"/>
+    <text x="98" y="354" font-size="16" fill="#334155">· 尚未触发压力情景的账面稳健感</text>
+    <text x="80" y="410" font-size="14" fill="#64748b">仅靠这一层，无法推导压力情景下的损失放大倍数。</text>
+
+    <!-- Middle: Hidden Tail Risk Drivers -->
+    <rect x="504" y="122" width="416" height="312" rx="12" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+    <rect x="504" y="122" width="416" height="46" rx="12" fill="#fef2f2"/>
+    <text x="528" y="152" font-size="18" font-weight="700" fill="#991b1b">隐藏层：改变坏情景范围的风险变量</text>
+    <rect x="528" y="190" width="368" height="52" rx="8" fill="#fff5f5"/>
+    <text x="546" y="222" font-size="16" fill="#7f1d1d">· 压力情景下的资产相关性与流动性</text>
+    <rect x="528" y="256" width="368" height="52" rx="8" fill="#fff5f5"/>
+    <text x="546" y="288" font-size="16" fill="#7f1d1d">· 融资期限错配与表外担保义务</text>
+    <rect x="528" y="322" width="368" height="52" rx="8" fill="#fff5f5"/>
+    <text x="546" y="354" font-size="16" fill="#7f1d1d">· 平台依赖、无上限责任或难核实计费</text>
+    <text x="528" y="410" font-size="14" fill="#991b1b">风险轮廓已经改变，但不会立刻反映在当季同比收入里。</text>
+
+    <!-- Right: 3-Line Verification Rule -->
+    <rect x="952" y="122" width="392" height="312" rx="12" fill="#0f172a"/>
+    <text x="978" y="160" font-size="19" font-weight="700" fill="#f8fafc">把「难以估计」写具体的三行清单</text>
+    <line x1="978" y1="178" x2="1318" y2="178" stroke="#334155" stroke-width="1.5"/>
+
+    <text x="978" y="218" font-size="16" font-weight="700" fill="#77a674">01 · 缺的是哪条具体信息？</text>
+    <text x="978" y="244" font-size="14" fill="#cbd5e1">写明不可见指标，避免沦为情绪借口</text>
+
+    <text x="978" y="290" font-size="16" font-weight="700" fill="#93c5fd">02 · 变坏会穿透哪项防线？</text>
+    <text x="978" y="316" font-size="14" fill="#cbd5e1">现金流、资本充足率，还是迫近偿付能力</text>
+
+    <text x="978" y="362" font-size="16" font-weight="700" fill="#fcd34d">03 · 是否存在可独立核实的下界？</text>
+    <text x="978" y="388" font-size="14" fill="#cbd5e1">有下界可按时间换信息；无下界须先控暴露</text>
+
+    <text x="56" y="472" font-size="14" fill="#64748b">注：本图为风险识别框架示意，用于说明「无法量化下行」与「预言必将出事」的区别。</text>
+  </g>
+</svg>

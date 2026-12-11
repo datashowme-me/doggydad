@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500" role="img" aria-label="图 3｜一张好用的决策卡，必须留出一格写什么证据会让你改变主意。原创概念插图。">
+  <rect width="1400" height="500" rx="14" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1400" height="6" fill="#41633f"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <text x="56" y="54" font-size="24" font-weight="700" fill="#0f172a">图 3｜把复盘和执行分开：三类触发器与有日期决策卡闭环</text>
+    <text x="56" y="84" font-size="16" fill="#475569">原创概念插图。在没有波动的日子先定规则，同时保留旧版预期并写清「什么证据会让你改回主意」。</text>
+
+    <!-- 3 Triggers Column -->
+    <rect x="56" y="122" width="368" height="96" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="80" y="156" font-size="18" font-weight="700" fill="#0f172a">1. 价格提醒（如跌 20%）</text>
+    <text x="80" y="186" font-size="15" fill="#475569">只负责触发复盘找消息，不直接下单</text>
+
+    <rect x="56" y="234" width="368" height="96" rx="10" fill="#ffffff" stroke="#41633f" stroke-width="2"/>
+    <text x="80" y="268" font-size="18" font-weight="700" fill="#166534">2. 证据提醒（经营事实变化）</text>
+    <text x="80" y="298" font-size="15" fill="#475569">更新续约、净价、债务与资本支出假设</text>
+
+    <rect x="56" y="346" width="368" height="96" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <text x="80" y="380" font-size="18" font-weight="700" fill="#92400e">3. 执行提醒（组合层约束）</text>
+    <text x="80" y="410" font-size="15" fill="#475569">现金用途、集中度、杠杆与流动性单独立卡</text>
+
+    <!-- Arrows to Center Card -->
+    <line x1="424" y1="170" x2="492" y2="230" stroke="#64748b" stroke-width="2"/>
+    <line x1="424" y1="282" x2="492" y2="282" stroke="#41633f" stroke-width="2.5"/>
+    <line x1="424" y1="394" x2="492" y2="334" stroke="#b45309" stroke-width="2"/>
+
+    <!-- Center: Dated Decision Card -->
+    <rect x="498" y="122" width="430" height="320" rx="12" fill="#0f172a"/>
+    <text x="526" y="160" font-size="20" font-weight="700" fill="#f8fafc">有日期决策卡（保留旧版 + 新增新版）</text>
+    <line x1="526" y1="178" x2="900" y2="178" stroke="#334155" stroke-width="1.5"/>
+    <text x="526" y="212" font-size="15" fill="#cbd5e1">① 原投资逻辑与基准估值区间（不覆盖）</text>
+    <text x="526" y="244" font-size="15" fill="#cbd5e1">② 新增经营事实与独立来源</text>
+    <text x="526" y="276" font-size="15" fill="#cbd5e1">③ 修正了哪条因果假设 + 尚未得知的变量</text>
+    <rect x="522" y="294" width="382" height="46" rx="8" fill="#41633f" fill-opacity="0.35" stroke="#77a674"/>
+    <text x="538" y="323" font-size="15" font-weight="700" fill="#dcfce7">④ 关键一格：什么对称证据会让你改回主意</text>
+    <text x="526" y="370" font-size="15" fill="#cbd5e1">⑤ 税后机会成本对照与执行摩擦</text>
+    <text x="526" y="402" font-size="15" fill="#fcd34d">⑥ 明确复核日期或下一个可核实事件</text>
+
+    <!-- Arrows to Outcomes -->
+    <line x1="928" y1="210" x2="988" y2="170" stroke="#41633f" stroke-width="2.5"/>
+    <line x1="928" y1="282" x2="988" y2="282" stroke="#326b91" stroke-width="2.5"/>
+    <line x1="928" y1="354" x2="988" y2="394" stroke="#b91c1c" stroke-width="2.5"/>
+
+    <!-- Right: 3 Purposeful Actions -->
+    <rect x="994" y="122" width="350" height="96" rx="10" fill="#f0fdf4" stroke="#41633f" stroke-width="1.5"/>
+    <text x="1018" y="156" font-size="18" font-weight="700" fill="#166534">继续持有 / 暂缓加仓</text>
+    <text x="1018" y="186" font-size="14" fill="#334155">核心事实未坏，或限定期内用时间换信息</text>
+
+    <rect x="994" y="234" width="350" height="96" rx="10" fill="#eff6ff" stroke="#326b91" stroke-width="1.5"/>
+    <text x="1018" y="268" font-size="18" font-weight="700" fill="#1e40af">降低仓位</text>
+    <text x="1018" y="298" font-size="14" fill="#334155">先缩至保守情景可承受暴露，分开判断清仓</text>
+
+    <rect x="994" y="346" width="350" height="96" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+    <text x="1018" y="380" font-size="18" font-weight="700" fill="#991b1b">退出 / 换入替代品</text>
+    <text x="1018" y="410" font-size="14" fill="#334155">逻辑证伪、下行难估，或税后机会成本反超</text>
+
+    <text x="56" y="478" font-size="14" fill="#64748b">注：事后复盘需拆成「决策前证据是否完整」与「结果差异来源」两栏，避免用单一结果反推过程对错。</text>
+  </g>
+</svg>
