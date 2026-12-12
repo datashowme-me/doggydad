@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="封面｜刚公布的续费率，未必量到了顾客刚遇到的竞争。原创概念插图。">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#41633f"/>
+  <circle cx="1060" cy="120" r="250" fill="#41633f" opacity="0.08"/>
+
+  <text x="86" y="96" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="25" font-weight="700" fill="#5b8a58">投资笔记 · The Economics of Great Businesses · Vol.06</text>
+
+  <text x="86" y="206" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="60" font-weight="700" fill="#f8fafc">如何量化一家企业的护城河</text>
+  <text x="86" y="284" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="38" font-weight="600" fill="#cbd5e1">把优势写成一条能被推翻的因果链</text>
+  <text x="86" y="348" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="24" fill="#94a3b8">刚公布的续费率，未必量到了顾客刚遇到的竞争；原创概念插图。</text>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <rect x="86" y="416" width="320" height="126" rx="10" fill="#41633f" opacity="0.18" stroke="#5b8a58" stroke-opacity="0.5"/>
+    <text x="108" y="452" font-size="22" font-weight="700" fill="#f8fafc">01 · 有替代时的选择</text>
+    <text x="108" y="486" font-size="18" fill="#cbd5e1">先对齐观察窗口与到期分母</text>
+    <text x="108" y="516" font-size="16" fill="#94a3b8">区分真实偏好与结构偏移</text>
+
+    <rect x="434" y="416" width="320" height="126" rx="10" fill="#326b91" opacity="0.18" stroke="#4f94c4" stroke-opacity="0.48"/>
+    <text x="456" y="452" font-size="22" font-weight="700" fill="#f8fafc">02 · 净经济利润</text>
+    <text x="456" y="486" font-size="18" fill="#cbd5e1">扣除权益让利与新增资本成本</text>
+    <text x="456" y="516" font-size="16" fill="#94a3b8">别把标价上调混同于净价提升</text>
+
+    <rect x="782" y="416" width="332" height="126" rx="10" fill="#8b641f" opacity="0.18" stroke="#c08d32" stroke-opacity="0.5"/>
+    <text x="804" y="452" font-size="22" font-weight="700" fill="#f8fafc">03 · 持续期与证据卡</text>
+    <text x="804" y="486" font-size="18" fill="#cbd5e1">3 年、7 年与 12 年现值差距显著</text>
+    <text x="804" y="516" font-size="16" fill="#94a3b8">提前写明对称的反证与未观测项</text>
+  </g>
+</svg>

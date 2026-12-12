@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 510" width="1400" height="510" role="img" aria-label="图 3｜两家店今天同样赚钱。如果优势消退的速度不同，价值可能差很多。原创概念插图。">
+  <rect width="1400" height="510" rx="14" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1400" height="6" fill="#8b641f"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <text x="56" y="54" font-size="24" font-weight="700" fill="#0f172a">图 3｜今天的盈利完全相同，但护城河持续期改写超额利润现值（假设演示模型）</text>
+    <text x="56" y="84" font-size="16" fill="#475569">原创概念插图。固定期初投入资本 100、ROIC 20%、WACC 10%（每年超额经济利润 = 10），按 10% 折现。</text>
+
+    <!-- Left panel: Bar chart of PV of Economic Profit -->
+    <!-- Baseline y=396, max 80 -> height 240px (3px per unit) -->
+    <g stroke="#e2e8f0" stroke-width="1">
+      <line x1="112" y1="396" x2="770" y2="396" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="112" y1="336" x2="770" y2="336"/>
+      <line x1="112" y1="276" x2="770" y2="276"/>
+      <line x1="112" y1="216" x2="770" y2="216"/>
+      <line x1="112" y1="156" x2="770" y2="156"/>
+    </g>
+    <g font-size="14" fill="#64748b" text-anchor="end">
+      <text x="100" y="401">0</text>
+      <text x="100" y="341">20</text>
+      <text x="100" y="281">40</text>
+      <text x="100" y="221">60</text>
+      <text x="100" y="161">80</text>
+    </g>
+
+    <!-- 3 years: 24.87 -> h = 74.6, y = 321.4 -->
+    <rect x="176" y="321.4" width="132" height="74.6" rx="6" fill="#94a3b8"/>
+    <text x="242" y="308" font-size="22" font-weight="700" fill="#334155" text-anchor="middle">24.87</text>
+    <text x="242" y="428" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">优势持续 3 年</text>
+    <text x="242" y="450" font-size="14" fill="#64748b" text-anchor="middle">第 3 年末后归零</text>
+
+    <!-- 7 years: 48.68 -> h = 146.0, y = 250.0 -->
+    <rect x="382" y="250.0" width="132" height="146.0" rx="6" fill="#326b91"/>
+    <text x="448" y="236" font-size="22" font-weight="700" fill="#1e40af" text-anchor="middle">48.68</text>
+    <text x="448" y="428" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">优势持续 7 年</text>
+    <text x="448" y="450" font-size="14" fill="#64748b" text-anchor="middle">现值约为 3 年的 1.96 倍</text>
+
+    <!-- 12 years: 68.14 -> h = 204.4, y = 191.6 -->
+    <rect x="588" y="191.6" width="132" height="204.4" rx="6" fill="#41633f"/>
+    <text x="654" y="178" font-size="22" font-weight="700" fill="#166534" text-anchor="middle">68.14</text>
+    <text x="654" y="428" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">优势持续 12 年</text>
+    <text x="654" y="450" font-size="14" fill="#64748b" text-anchor="middle">现值约为 3 年的 2.74 倍</text>
+
+    <!-- Right panel: 3 Realistic Fade Paths -->
+    <rect x="822" y="126" width="522" height="316" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="850" y="164" font-size="19" font-weight="700" fill="#0f172a">现实不会整齐归零：先解释退坡机制再填斜率</text>
+    <line x1="850" y1="182" x2="1316" y2="182" stroke="#e2e8f0" stroke-width="1.5"/>
+
+    <rect x="850" y="200" width="466" height="66" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="868" y="226" font-size="16" font-weight="700" fill="#166534">路径 1 · 稳态受限（空间见顶）</text>
+    <text x="868" y="250" font-size="14" fill="#334155">原有客户与净贡献稳健，仅扩张空间自然收窄。</text>
+
+    <rect x="850" y="278" width="466" height="66" rx="8" fill="#fef3c7" stroke="#fcd34d"/>
+    <text x="868" y="304" font-size="16" font-weight="700" fill="#92400e">路径 2 · 竞争侵蚀（净价让步）</text>
+    <text x="868" y="328" font-size="14" fill="#334155">替代品追平成本或体验，每户净贡献逐步下修。</text>
+
+    <rect x="850" y="356" width="466" height="66" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="868" y="382" font-size="16" font-weight="700" fill="#991b1b">路径 3 · 双重恶化（最差情景）</text>
+    <text x="868" y="406" font-size="14" fill="#334155">净贡献与扩张空间同时收窄，维护投入反而上升。</text>
+
+    <text x="56" y="488" font-size="14" fill="#64748b">注：上述 24.87 / 48.68 / 68.14 为纯假设演示模型，不用于估算 Costco 的股价、优势持续期或增量回报。</text>
+  </g>
+</svg>
