@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 540" width="1400" height="540" role="img" aria-label="图 3｜同一份年报中的两项分部数据。两个面板均标出零线；纵轴量级不同。">
+  <rect width="1400" height="540" rx="14" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1400" height="6" fill="#41633f"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <text x="56" y="54" font-size="24" font-weight="700" fill="#0f172a">图 3｜Eastman Kodak 2011 Form 10-K 两项分部原始披露（单位：百万美元）</text>
+    <text x="56" y="84" font-size="16" fill="#475569">两个面板均标出零线，纵轴量级不同；仅绘制正文援引的原始披露数字，未插补未列出年份。</text>
+
+    <!-- LEFT PANEL: Film, Photofinishing & Entertainment (2009 vs 2011) -->
+    <rect x="56" y="114" width="628" height="366" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="84" y="148" font-size="18" font-weight="700" fill="#0f172a">面板 A｜胶卷、冲印及娱乐分部（2009 vs 2011）</text>
+    <text x="84" y="172" font-size="14" fill="#64748b">纵轴 0–2,500（百万美元）· 销售额 −31.6%，分部盈利 −81.8%</text>
+
+    <!-- Left panel chart: zero line y=406, max 2500 -> height 200px (0.08 px per $1M) -->
+    <g stroke="#e2e8f0" stroke-width="1">
+      <line x1="138" y1="406" x2="646" y2="406" stroke="#334155" stroke-width="1.8"/>
+      <line x1="138" y1="326" x2="646" y2="326"/>
+      <line x1="138" y1="246" x2="646" y2="246"/>
+      <line x1="138" y1="206" x2="646" y2="206"/>
+    </g>
+    <g font-size="13" fill="#64748b" text-anchor="end">
+      <text x="128" y="410">0</text>
+      <text x="128" y="330">1,000</text>
+      <text x="128" y="250">2,000</text>
+      <text x="128" y="210">2,500</text>
+    </g>
+
+    <!-- Sales 2009: 2262 -> h=181.0, y=225.0 -->
+    <rect x="176" y="225.0" width="76" height="181.0" rx="4" fill="#326b91"/>
+    <text x="214" y="215" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">2,262</text>
+    <!-- Sales 2011: 1547 -> h=123.8, y=282.2 -->
+    <rect x="266" y="282.2" width="76" height="123.8" rx="4" fill="#60a5fa"/>
+    <text x="304" y="272" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">1,547</text>
+    <text x="259" y="434" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">分部销售额</text>
+    <text x="259" y="456" font-size="13" fill="#64748b" text-anchor="middle">2009 年 vs 2011 年</text>
+
+    <!-- Earnings 2009: 187 -> h=15.0, y=391.0 -->
+    <rect x="424" y="391.0" width="76" height="15.0" rx="3" fill="#41633f"/>
+    <text x="462" y="378" font-size="15" font-weight="700" fill="#166534" text-anchor="middle">187</text>
+    <!-- Earnings 2011: 34 -> h=3.0 (min visible), y=403.0 -->
+    <rect x="514" y="402.5" width="76" height="3.5" rx="2" fill="#86efac"/>
+    <text x="552" y="388" font-size="15" font-weight="700" fill="#166534" text-anchor="middle">34</text>
+    <text x="507" y="434" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">分部盈利（利润率 8.3%→2.2%）</text>
+    <text x="507" y="456" font-size="13" fill="#64748b" text-anchor="middle">2009 年 vs 2011 年</text>
+
+    <!-- RIGHT PANEL: Consumer Digital Imaging Group (2010 vs 2011 Earnings + 2009 Sales note) -->
+    <rect x="716" y="114" width="628" height="366" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="744" y="148" font-size="18" font-weight="700" fill="#0f172a">面板 B｜消费数码影像分部盈利（2010 vs 2011）</text>
+    <text x="744" y="172" font-size="14" fill="#64748b">纵轴 −400 至 +400（百万美元）· 注：2009 年该分部销售额已达 2,626 百万美元</text>
+
+    <!-- Right panel chart: zero line y=316, range +400 (y=216) to -400 (y=416) -> 0.25 px per $1M -->
+    <g stroke="#e2e8f0" stroke-width="1">
+      <line x1="798" y1="216" x2="1310" y2="216"/>
+      <line x1="798" y1="266" x2="1310" y2="266"/>
+      <line x1="798" y1="316" x2="1310" y2="316" stroke="#334155" stroke-width="2"/>
+      <line x1="798" y1="366" x2="1310" y2="366"/>
+      <line x1="798" y1="416" x2="1310" y2="416"/>
+    </g>
+    <g font-size="13" fill="#64748b" text-anchor="end">
+      <text x="788" y="220">+400</text>
+      <text x="788" y="270">+200</text>
+      <text x="788" y="320">0 零线</text>
+      <text x="788" y="370">−200</text>
+      <text x="788" y="420">−400</text>
+    </g>
+
+    <!-- 2010 Earnings: +278 -> h=69.5, y=246.5 -->
+    <rect x="866" y="246.5" width="126" height="69.5" rx="5" fill="#41633f"/>
+    <text x="929" y="234" font-size="18" font-weight="700" fill="#166534" text-anchor="middle">+278</text>
+    <rect x="826" y="330" width="206" height="58" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-opacity="0.6"/>
+    <text x="929" y="352" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">2010 年含非经常性 IP 协议</text>
+    <text x="929" y="372" font-size="12" fill="#78350f" text-anchor="middle">8.38 亿美元收入及毛利贡献</text>
+    <text x="929" y="446" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">2010 年分部盈利</text>
+
+    <!-- 2011 Earnings: -349 -> h=87.25, y=316 -->
+    <rect x="1116" y="316" width="126" height="87.25" rx="5" fill="#b91c1c"/>
+    <text x="1179" y="424" font-size="18" font-weight="700" fill="#991b1b" text-anchor="middle">−349</text>
+    <text x="1179" y="294" font-size="13" fill="#991b1b" text-anchor="middle">次年 2012 年 1 月申请 Chapter 11</text>
+    <text x="1179" y="446" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">2011 年分部亏损</text>
+
+    <text x="56" y="514" font-size="14" fill="#64748b">数据来源：Eastman Kodak 2011 Form 10-K 第 38–42 页及附注 25（未作通胀调整）。两面板纵轴量级不同，不可跨面板直接目测柱高。</text>
+  </g>
+</svg>

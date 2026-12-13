@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 480" width="1400" height="480" role="img" aria-label="图 2｜拍摄任务保留，胶卷与冲印不再是每次拍摄的必经环节。原创示意图。">
+  <rect width="1400" height="480" rx="14" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1400" height="6" fill="#41633f"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <text x="56" y="54" font-size="24" font-weight="700" fill="#0f172a">图 2｜柯达的两条交易路径：消失的是「按张数收费」的重复环节</text>
+    <text x="56" y="84" font-size="16" fill="#475569">原创示意图。拍照需求与照片数量增长时，旧路径上持续收钱的耗材环节却可能萎缩。</text>
+
+    <!-- Top Path: Film Era -->
+    <rect x="56" y="122" width="1288" height="142" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <rect x="56" y="122" width="14" height="142" rx="6" fill="#b45309"/>
+    <text x="90" y="156" font-size="18" font-weight="700" fill="#92400e">胶卷时代：按下快门只是重复收款的起点</text>
+
+    <rect x="90" y="176" width="230" height="68" rx="8" fill="#fef3c7" stroke="#fcd34d"/>
+    <text x="205" y="206" font-size="16" font-weight="700" fill="#78350f" text-anchor="middle">1. 购买相机</text>
+    <text x="205" y="230" font-size="13" fill="#92400e" text-anchor="middle">一次性设备入口</text>
+
+    <line x1="320" y1="210" x2="374" y2="210" stroke="#b45309" stroke-width="2.5"/>
+    <polygon points="374,204 386,210 374,216" fill="#b45309"/>
+
+    <rect x="388" y="176" width="276" height="68" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="526" y="206" font-size="16" font-weight="700" fill="#92400e" text-anchor="middle">2. 持续购买胶卷（消耗品）</text>
+    <text x="526" y="230" font-size="13" fill="#78350f" text-anchor="middle">每拍一卷即产生新交易</text>
+
+    <line x1="664" y1="210" x2="718" y2="210" stroke="#b45309" stroke-width="2.5"/>
+    <polygon points="718,204 730,210 718,216" fill="#b45309"/>
+
+    <rect x="732" y="176" width="276" height="68" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="870" y="206" font-size="16" font-weight="700" fill="#92400e" text-anchor="middle">3. 冲印与分销（必经闸口）</text>
+    <text x="870" y="230" font-size="13" fill="#78350f" text-anchor="middle">看见照片前必须再付一笔钱</text>
+
+    <line x1="1008" y1="210" x2="1062" y2="210" stroke="#b45309" stroke-width="2.5"/>
+    <polygon points="1062,204 1074,210 1062,216" fill="#b45309"/>
+
+    <rect x="1076" y="176" width="242" height="68" rx="8" fill="#0f172a"/>
+    <text x="1197" y="206" font-size="16" font-weight="700" fill="#f8fafc" text-anchor="middle">得到照片与回忆</text>
+    <text x="1197" y="230" font-size="13" fill="#fcd34d" text-anchor="middle">高毛利重复利润池</text>
+
+    <!-- Bottom Path: Digital Era -->
+    <rect x="56" y="286" width="1288" height="142" rx="12" fill="#ffffff" stroke="#326b91" stroke-width="2"/>
+    <rect x="56" y="286" width="14" height="142" rx="6" fill="#326b91"/>
+    <text x="90" y="320" font-size="18" font-weight="700" fill="#1e40af">数码时代：多拍一百张，不再触发新的耗材交易</text>
+
+    <rect x="90" y="340" width="230" height="68" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="205" y="370" font-size="16" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. 购买数码设备</text>
+    <text x="205" y="394" font-size="13" fill="#334155" text-anchor="middle">一次性交易，竞争者可降价</text>
+
+    <line x1="320" y1="374" x2="1062" y2="374" stroke="#326b91" stroke-width="3"/>
+    <polygon points="1062,368 1074,374 1062,380" fill="#326b91"/>
+
+    <rect x="464" y="342" width="460" height="58" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="6,4"/>
+    <text x="694" y="368" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">拍完即看 · 重复拍摄边际耗材费趋近于零</text>
+    <text x="694" y="390" font-size="13" fill="#64748b" text-anchor="middle">除非另有客户愿长期付费的打印、存储或分享服务</text>
+
+    <rect x="1076" y="340" width="242" height="68" rx="8" fill="#0f172a"/>
+    <text x="1197" y="370" font-size="16" font-weight="700" fill="#f8fafc" text-anchor="middle">得到照片与回忆</text>
+    <text x="1197" y="394" font-size="13" fill="#93c5fd" text-anchor="middle">照片总量暴增，按张收费萎缩</text>
+
+    <text x="56" y="460" font-size="14" fill="#64748b">注：研究数字化转型时，先定位正在消失的计费单位，再评估市场规模扩张能否转化为可分配现金。</text>
+  </g>
+</svg>

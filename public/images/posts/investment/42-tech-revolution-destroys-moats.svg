@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="图 1｜同一个目的地，换了一条不用过闸的路。原创示意图，非业务数据。">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#41633f"/>
+  <circle cx="1060" cy="120" r="250" fill="#41633f" opacity="0.08"/>
+
+  <text x="86" y="94" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="25" font-weight="700" fill="#5b8a58">投资笔记 · The Economics of Great Businesses · Vol.07</text>
+
+  <text x="86" y="198" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="58" font-weight="700" fill="#f8fafc">技术革命如何摧毁企业竞争优势</text>
+  <text x="86" y="270" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="34" font-weight="600" fill="#cbd5e1">技术变了，先问谁还能收钱</text>
+  <text x="86" y="324" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="22" fill="#94a3b8">图 1｜同一个目的地，换了一条不用过闸的路。原创示意图，非业务数据。</text>
+
+  <!-- Visual Tollgate Bypass Diagram -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <!-- Start node -->
+    <rect x="86" y="408" width="190" height="114" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+    <text x="181" y="456" font-size="20" font-weight="700" fill="#f8fafc" text-anchor="middle">客户任务起点</text>
+    <text x="181" y="488" font-size="15" fill="#94a3b8" text-anchor="middle">拍照 · 解题 · 练口语</text>
+
+    <!-- Old tollgate path (top) -->
+    <line x1="276" y1="440" x2="386" y2="416" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6,4"/>
+    <rect x="392" y="372" width="388" height="82" rx="10" fill="#8b3a3a" fill-opacity="0.24" stroke="#b95a5a" stroke-opacity="0.6"/>
+    <text x="586" y="406" font-size="18" font-weight="700" fill="#fecaca" text-anchor="middle">旧路径：经过原企业收费闸口</text>
+    <text x="586" y="434" font-size="15" fill="#cbd5e1" text-anchor="middle">胶卷冲印 · 搜索点击 · 单独高价档</text>
+    <line x1="780" y1="416" x2="890" y2="440" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6,4"/>
+
+    <!-- New bypass path (bottom) -->
+    <line x1="276" y1="490" x2="386" y2="520" stroke="#5b8a58" stroke-width="3"/>
+    <rect x="392" y="476" width="388" height="82" rx="10" fill="#41633f" fill-opacity="0.28" stroke="#77a674" stroke-width="2"/>
+    <text x="586" y="510" font-size="18" font-weight="700" fill="#dcfce7" text-anchor="middle">新路径：换条不用过闸（或不再单付）的路</text>
+    <text x="586" y="538" font-size="15" fill="#cbd5e1" text-anchor="middle">零边际数码 · 搜索页直达 · 功能打包标配</text>
+    <line x1="780" y1="520" x2="890" y2="490" stroke="#5b8a58" stroke-width="3"/>
+
+    <!-- Destination node -->
+    <rect x="896" y="408" width="218" height="114" rx="10" fill="#326b91" fill-opacity="0.28" stroke="#60a5fa" stroke-width="2"/>
+    <text x="1005" y="456" font-size="20" font-weight="700" fill="#f8fafc" text-anchor="middle">同一目的地</text>
+    <text x="1005" y="488" font-size="15" fill="#cbd5e1" text-anchor="middle">需求仍在，利润落点已变</text>
+  </g>
+</svg>
