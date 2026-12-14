@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500" role="img" aria-label="图 4｜接上电的机柜不等于付费使用的机柜。原创示意图，不代表任何企业。">
+  <rect width="1400" height="500" fill="#ffffff"/>
+  <rect x="0" y="0" width="1400" height="6" fill="#41633f"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <text x="72" y="56" font-size="28" font-weight="700" fill="#0f172a">AI 基础设施利用率链条：从机柜上架到净现金实收</text>
+    <text x="72" y="88" font-size="17" fill="#475569">图 4｜接上电的机柜不等于付费使用的机柜。原创示意图，不代表任何企业。</text>
+
+    <!-- 5-Stage Progressive Funnel Steps (Conceptual heights, no fabricated numbers) -->
+    <!-- Stage 1: 上架 -->
+    <rect x="72" y="130" width="218" height="210" rx="10" fill="#1e293b"/>
+    <text x="181" y="172" font-size="22" font-weight="700" fill="#f8fafc" text-anchor="middle">1. 上架</text>
+    <text x="181" y="206" font-size="15" fill="#cbd5e1" text-anchor="middle">硬件采购并进场</text>
+    <text x="181" y="236" font-size="14" fill="#94a3b8" text-anchor="middle">常见口径：CapEx 投入</text>
+    <text x="181" y="316" font-size="13" fill="#94a3b8" text-anchor="middle">尚未形成可交付产能</text>
+
+    <!-- Arrow 1 -->
+    <polygon points="300,235 316,225 316,245" fill="#94a3b8" transform="rotate(180 308 235)"/>
+
+    <!-- Stage 2: 通电 -->
+    <rect x="326" y="152" width="218" height="188" rx="10" fill="#2c4460"/>
+    <text x="435" y="192" font-size="22" font-weight="700" fill="#f8fafc" text-anchor="middle">2. 通电</text>
+    <text x="435" y="226" font-size="15" fill="#cbd5e1" text-anchor="middle">接入电力、散热与网络</text>
+    <text x="435" y="256" font-size="14" fill="#cbd5e1" text-anchor="middle">开始产生折旧与固定运维</text>
+    <text x="435" y="316" font-size="13" fill="#94a3b8" text-anchor="middle">电力最低承诺已锁定</text>
+
+    <!-- Arrow 2 -->
+    <polygon points="554,246 570,236 570,256" fill="#94a3b8" transform="rotate(180 562 246)"/>
+
+    <!-- Stage 3: 可用 -->
+    <rect x="580" y="176" width="218" height="164" rx="10" fill="#325b75"/>
+    <text x="689" y="216" font-size="22" font-weight="700" fill="#f8fafc" text-anchor="middle">3. 可用</text>
+    <text x="689" y="250" font-size="15" fill="#e2e8f0" text-anchor="middle">通过调试进入可用池</text>
+    <text x="689" y="280" font-size="14" fill="#cbd5e1" text-anchor="middle">须预留峰谷与故障余量</text>
+    <text x="689" y="318" font-size="13" fill="#cbd5e1" text-anchor="middle">仍不等于客户已买单</text>
+
+    <!-- Arrow 3 -->
+    <polygon points="808,258 824,248 824,268" fill="#94a3b8" transform="rotate(180 816 258)"/>
+
+    <!-- Stage 4: 计费 -->
+    <rect x="834" y="202" width="218" height="138" rx="10" fill="#3b6e5c"/>
+    <text x="943" y="242" font-size="22" font-weight="700" fill="#f8fafc" text-anchor="middle">4. 计费</text>
+    <text x="943" y="274" font-size="15" fill="#e2e8f0" text-anchor="middle">实际产生客户调用</text>
+    <text x="943" y="304" font-size="14" fill="#dcfce7" text-anchor="middle">扣除内部测试与赠送额度</text>
+
+    <!-- Arrow 4 -->
+    <polygon points="1062,272 1078,262 1078,282" fill="#41633f" transform="rotate(180 1070 272)"/>
+
+    <!-- Stage 5: 实收 -->
+    <rect x="1088" y="226" width="240" height="114" rx="10" fill="#41633f" stroke="#2d472c" stroke-width="2"/>
+    <text x="1208" y="264" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">5. 实收净现金</text>
+    <text x="1208" y="294" font-size="15" fill="#dcfce7" text-anchor="middle">扣折扣退款后的真实回款</text>
+    <text x="1208" y="320" font-size="14" fill="#bbf7d0" text-anchor="middle">唯一能检验资本回收的分母</text>
+
+    <!-- Bottom Three-Layer Ledger Box -->
+    <rect x="72" y="374" width="1256" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="102" y="408" font-size="17" font-weight="700" fill="#0f172a">核查前先分清三笔不同的账：</text>
+    <text x="102" y="442" font-size="16" fill="#334155">① 供货商卖出设备的毛利率　｜　② 云厂商签下的合同与租赁承诺　｜　③ 终端客户持续复购并覆盖完整成本的实收净价</text>
+  </g>
+</svg>

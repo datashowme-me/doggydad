@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 490" width="1400" height="490" role="img" aria-label="图 3｜保住一台机器的产能和多装一台机器，是两种出钱理由。原创示意图。">
+  <rect width="1400" height="490" fill="#ffffff"/>
+  <rect x="0" y="0" width="1400" height="6" fill="#41633f"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <text x="72" y="56" font-size="28" font-weight="700" fill="#0f172a">维持存量与创造增量，必须是两笔账</text>
+    <text x="72" y="88" font-size="17" fill="#475569">图 3｜保住一台机器的产能和多装一台机器，是两种出钱理由。原创示意图。</text>
+
+    <!-- Left Card: Maintenance Capex -->
+    <rect x="72" y="122" width="596" height="258" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="72" y="122" width="596" height="52" rx="12" fill="#334155"/>
+    <rect x="72" y="156" width="596" height="18" fill="#334155"/>
+    <text x="102" y="157" font-size="21" font-weight="700" fill="#f8fafc">第一笔账：维持性资本开支（保住现有机器）</text>
+
+    <text x="102" y="212" font-size="18" font-weight="700" fill="#0f172a">出钱理由：不丢客户、不掉产能、守住现有竞争地位</text>
+    <text x="102" y="248" font-size="16" fill="#334155">• 老化设备置换、门店翻修、必须维持的最低库存</text>
+    <text x="102" y="280" font-size="16" fill="#334155">• 系统迁移中用于「替换已停服旧架构」的最低配置</text>
+    <text x="102" y="316" font-size="16" font-weight="700" fill="#9a3412">决定指标：所有者收益（现有生意不扩张还能拿走多少钱）</text>
+    <text x="102" y="348" font-size="15" fill="#64748b">警示：压低维持支出换来的当期现金，往往晚一年反噬利润表</text>
+
+    <!-- Center Divider Symbol -->
+    <circle cx="700" cy="251" r="24" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="700" y="259" font-size="22" font-weight="700" fill="#334155" text-anchor="middle">≠</text>
+
+    <!-- Right Card: Growth Capex -->
+    <rect x="732" y="122" width="596" height="258" rx="12" fill="#f6faf6" stroke="#86ab84" stroke-width="2"/>
+    <rect x="732" y="122" width="596" height="52" rx="12" fill="#41633f"/>
+    <rect x="732" y="156" width="596" height="18" fill="#41633f"/>
+    <text x="762" y="157" font-size="21" font-weight="700" fill="#f8fafc">第二笔账：增长性资本开支（多装一台机器）</text>
+
+    <text x="762" y="212" font-size="18" font-weight="700" fill="#14532d">出钱理由：扩充新产能、获取新批次客户、放大现金基数</text>
+    <text x="762" y="248" font-size="16" fill="#334155">• 超出存量最低配置的新增算力、新门店或新产品线投入</text>
+    <text x="762" y="280" font-size="16" fill="#334155">• 按经济实质核查：获客、研发或实施费用资本化须对称调整</text>
+    <text x="762" y="316" font-size="16" font-weight="700" fill="#166534">决定指标：增量 ROIC × 再投资空间（是否跑赢资本成本 WACC）</text>
+    <text x="762" y="348" font-size="15" fill="#475569">警示：若增量回报低于 WACC，扩张越多反而越稀释内在价值</text>
+
+    <!-- Bottom Rule Bar -->
+    <rect x="72" y="406" width="1256" height="56" rx="8" fill="#0f172a"/>
+    <text x="700" y="440" font-size="17" font-weight="600" fill="#f8fafc" text-anchor="middle">估值底线：从 NOPAT 走到 FCFF 时同一台机器不能减两遍；计算 EV 后须调整多余现金、有息债与少数权益才接近普通股价值</text>
+  </g>
+</svg>

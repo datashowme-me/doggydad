@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" width="1400" height="520" role="img" aria-label="图 2｜Scott Fetzer 1986 年净利润桥接。两端是同一年，不是同比；数字为百万美元。">
+  <rect width="1400" height="520" fill="#ffffff"/>
+  <rect x="0" y="0" width="1400" height="6" fill="#41633f"/>
+
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+    <!-- Header -->
+    <text x="72" y="56" font-size="28" font-weight="700" fill="#0f172a">Scott Fetzer 1986 年净利润桥接（单位：百万美元）</text>
+    <text x="72" y="88" font-size="17" fill="#475569">同一年的同一家公司（收入同为 $677.24M）｜两端是两套会计口径，不是同比变化｜来源：Berkshire Hathaway 1986 年股东信</text>
+
+    <!-- Chart Frame: y=0 at 408, y=45 at 138 => 6px per $1M -->
+    <!-- Gridlines -->
+    <g stroke="#e2e8f0" stroke-width="1">
+      <line x1="108" y1="138" x2="1328" y2="138"/>
+      <line x1="108" y1="198" x2="1328" y2="198"/>
+      <line x1="108" y1="258" x2="1328" y2="258"/>
+      <line x1="108" y1="318" x2="1328" y2="318"/>
+      <line x1="108" y1="378" x2="1328" y2="378"/>
+    </g>
+    <!-- Zero Baseline -->
+    <line x1="108" y1="408" x2="1328" y2="408" stroke="#64748b" stroke-width="2"/>
+
+    <!-- Y-axis Labels -->
+    <g font-size="14" fill="#64748b" text-anchor="end">
+      <text x="96" y="143">45</text>
+      <text x="96" y="203">35</text>
+      <text x="96" y="263">25</text>
+      <text x="96" y="323">15</text>
+      <text x="96" y="383">5</text>
+      <text x="96" y="413">0</text>
+    </g>
+
+    <!-- Connector Lines -->
+    <!-- After Bar 1 (40.231 => y=166.61) -->
+    <line x1="274" y1="166.6" x2="344" y2="166.6" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <!-- After Adj 1 (35.252 => y=196.49) -->
+    <line x1="474" y1="196.5" x2="544" y2="196.5" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <!-- After Adj 2 (30.198 => y=226.81) -->
+    <line x1="674" y1="226.8" x2="744" y2="226.8" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <!-- After Adj 3 (29.603 => y=230.38) -->
+    <line x1="874" y1="230.4" x2="944" y2="230.4" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <!-- After Adj 4 (28.605 => y=236.37) -->
+    <line x1="1074" y1="236.4" x2="1144" y2="236.4" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+    <!-- Bar 1: Historical Basis 40.231 (y=166.61, h=241.39) -->
+    <rect x="144" y="166.6" width="130" height="241.4" rx="4" fill="#2c5282"/>
+    <text x="209" y="154" font-size="18" font-weight="700" fill="#1e3a5f" text-anchor="middle">40.231</text>
+
+    <!-- Adj 1: Non-cash inventory -4.979 (y=166.61, h=29.87) -->
+    <rect x="344" y="166.6" width="130" height="29.9" rx="3" fill="#c0564b"/>
+    <text x="409" y="155" font-size="17" font-weight="700" fill="#9b2c2c" text-anchor="middle">−4.979</text>
+
+    <!-- Adj 2: Additional depreciation -5.054 (y=196.49, h=30.32) -->
+    <rect x="544" y="196.5" width="130" height="30.3" rx="3" fill="#c0564b"/>
+    <text x="609" y="185" font-size="17" font-weight="700" fill="#9b2c2c" text-anchor="middle">−5.054</text>
+
+    <!-- Adj 3: Goodwill amortization -0.595 (y=226.81, h=3.57) -->
+    <rect x="744" y="226.8" width="130" height="4" rx="1" fill="#c0564b"/>
+    <text x="809" y="216" font-size="17" font-weight="700" fill="#9b2c2c" text-anchor="middle">−0.595</text>
+
+    <!-- Adj 4: Non-cash deferred tax -0.998 (y=230.38, h=5.99) -->
+    <rect x="944" y="230.4" width="130" height="6" rx="2" fill="#c0564b"/>
+    <text x="1009" y="219" font-size="17" font-weight="700" fill="#9b2c2c" text-anchor="middle">−0.998</text>
+
+    <!-- Bar 6: Post-acquisition Reported 28.605 (y=236.37, h=171.63) -->
+    <rect x="1144" y="236.4" width="130" height="171.6" rx="4" fill="#41633f"/>
+    <text x="1209" y="224" font-size="18" font-weight="700" fill="#2d472c" text-anchor="middle">28.605</text>
+
+    <!-- Callout Note Inside Open Area -->
+    <rect x="344" y="286" width="730" height="84" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="709" y="318" font-size="17" font-weight="700" fill="#991b1b" text-anchor="middle">四项收购会计调整合计：−11.626 百万美元</text>
+    <text x="709" y="349" font-size="15" fill="#7f1d1d" text-anchor="middle">并非当期新增现金支出；但两列利润都不直接等于股东可拿走的现金（维持性投资另行估算）</text>
+
+    <!-- X-axis Labels -->
+    <g font-size="15" fill="#334155" text-anchor="middle">
+      <text x="209" y="438" font-weight="700">旧会计口径</text>
+      <text x="209" y="460" font-size="13" fill="#64748b">假设未收购比较数</text>
+
+      <text x="409" y="438" font-weight="600">非现金存货</text>
+      <text x="409" y="460" font-size="13" fill="#64748b">收购重置调整</text>
+
+      <text x="609" y="438" font-weight="600">额外折旧</text>
+      <text x="609" y="460" font-size="13" fill="#64748b">资产重估摊提</text>
+
+      <text x="809" y="438" font-weight="600">商誉摊销</text>
+      <text x="809" y="460" font-size="13" fill="#64748b">会计分摊项</text>
+
+      <text x="1009" y="438" font-weight="600">非现金递延税</text>
+      <text x="1009" y="460" font-size="13" fill="#64748b">分摊调整</text>
+
+      <text x="1209" y="438" font-weight="700">收购后报告数</text>
+      <text x="1209" y="460" font-size="13" fill="#64748b">实际合并报表</text>
+    </g>
+
+    <text x="72" y="498" font-size="14" fill="#64748b">核对：40.231 − 4.979 − 5.054 − 0.595 − 0.998 = 28.605（百万美元）。两列对应的营业收入均为 677.24 百万美元。</text>
+  </g>
+</svg>
