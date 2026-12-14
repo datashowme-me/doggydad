@@ -36,54 +36,71 @@ const categoryItems = posts.map((post, index) => ({
     mainEntity: { '@type': 'ItemList', itemListElement: categoryItems }
   }]}
 >
-  <header class="category-header" style={`--category-accent:${categoryInfo.accent}`}>
-    <p class="eyebrow">CATEGORY / {category.toUpperCase()}</p>
-    <div>
-      <h1>{categoryInfo.name}</h1>
-      <p>{categoryInfo.description}</p>
+  <div class="archive-layout">
+    <div class="archive-intro">
+      <header class="category-header">
+        <span class="archive-count">{posts.length} 篇文章</span>
+        <h1>{categoryInfo.name}</h1>
+        <p>{categoryInfo.description}</p>
+      </header>
+      <nav class="category-switcher" aria-label="切换分类">
+        <a href={withBase('/')}>首页</a>
+        {Object.entries(categories).map(([key, item]) => (
+          <a href={withBase(`/category/${key}/`)} aria-current={key === category ? 'page' : undefined}>{item.name}</a>
+        ))}
+      </nav>
     </div>
-    <span>{String(posts.length).padStart(2, '0')} 篇</span>
-  </header>
 
-  <nav class="category-switcher" aria-label="切换分类">
-    <a href={withBase('/')}>全部</a>
-    {Object.entries(categories).map(([key, item]) => (
-      <a href={withBase(`/category/${key}/`)} aria-current={key === category ? 'page' : undefined}>{item.name}</a>
-    ))}
-  </nav>
-
-  {posts.length > 0 ? (
-    <section class="category-posts" aria-label={`${categoryInfo.name}文章`}>
-      {posts.map((post, index) => <PostCard post={post} featured={index === 0} />)}
-    </section>
-  ) : (
-    <section class="empty-state">
-      <p>这个分类还没有文章。</p>
-      <a href={withBase('/')}>返回首页</a>
-    </section>
-  )}
+    {posts.length > 0 ? (
+      <section class="category-posts" aria-label={`${categoryInfo.name}文章`}>
+        {posts.map((post) => <PostCard post={post} showCategory={false} />)}
+      </section>
+    ) : (
+      <section class="empty-state">
+        <p>这个分类还没有文章。</p>
+        <a href={withBase('/')}>返回首页</a>
+      </section>
+    )}
+  </div>
 </BaseLayout>
 
 <style>
-  .category-header { --category-accent: var(--color-accent); display: grid; grid-template-columns: 11rem 1fr auto; align-items: end; gap: 2rem; padding: 1rem 0 clamp(3.5rem, 8vw, 6.5rem); border-bottom: 1px solid var(--color-border); }
-  .eyebrow { align-self: start; margin: .35rem 0 0; color: var(--category-accent); font-size: .7rem; font-weight: 700; letter-spacing: .13em; }
-  h1 { margin: 0; color: var(--color-heading); font-family: var(--font-serif); font-size: clamp(3rem, 8vw, 6.3rem); letter-spacing: -.055em; line-height: 1; }
-  .category-header div p { max-width: 32rem; margin: 1.2rem 0 0; color: var(--color-text-soft); line-height: 1.8; }
-  .category-header > span { color: var(--color-text-muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
-
-  .category-switcher { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--color-border); }
-  .category-switcher a { color: var(--color-text-muted); font-size: .84rem; font-weight: 600; text-decoration: none; }
-  .category-switcher a:hover, .category-switcher a[aria-current='page'] { color: var(--color-heading); }
-  .category-switcher a[aria-current='page']::before { content: '●'; margin-right: .4rem; color: var(--category-accent); font-size: .6rem; }
-
-  .category-posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 7vw, 6rem); padding-top: 2rem; }
-  .category-posts :global(.featured) { grid-column: 1 / -1; }
-  .empty-state { padding: 5rem 0; }
-
+  .archive-layout {
+    display: grid;
+    grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.25fr);
+    align-items: start;
+    gap: clamp(2.5rem, 7vw, 6rem);
+  }
+  .archive-intro { position: sticky; top: 6.75rem; }
+  .category-header { border-top: 3px solid var(--color-heading); padding-top: 1rem; }
+  .archive-count { color: var(--color-accent); font-size: .78rem; font-variant-numeric: tabular-nums; }
+  h1 {
+    margin: .7rem 0 1rem;
+    color: var(--color-heading);
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 4.2vw, 4.5rem);
+    letter-spacing: -.045em;
+    line-height: 1.15;
+  }
+  .category-header p { margin: 0; color: var(--color-text-soft); line-height: 1.8; }
+  .category-switcher { display: grid; margin-top: 1.75rem; border-top: 1px solid var(--color-border); }
+  .category-switcher a {
+    padding: .6rem .1rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-soft);
+    font-size: .88rem;
+    text-decoration: none;
+  }
+  .category-switcher a:hover, .category-switcher a[aria-current='page'] { color: var(--color-accent); }
+  .category-switcher a[aria-current='page'] { font-weight: 700; }
+  .category-switcher a[aria-current='page']::after { content: '→'; float: right; }
+  .empty-state { padding-block: 2rem; }
   @media (max-width: 760px) {
-    .category-header { grid-template-columns: 1fr auto; }
-    .category-header .eyebrow { grid-column: 1 / -1; }
-    .category-posts { grid-template-columns: 1fr; }
-    .category-posts :global(.featured) { grid-column: auto; }
+    .archive-layout { display: block; }
+    .archive-intro { position: static; }
+    .category-switcher { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: 1.2rem 0; }
+    .category-switcher a { border: 0; }
+    .category-switcher a[aria-current='page'] { text-decoration: underline; text-underline-offset: .3em; }
+    .category-switcher a[aria-current='page']::after { content: none; }
   }
 </style>

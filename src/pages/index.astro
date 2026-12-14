@@ -1,22 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
+import JournalHome from '../components/JournalHome.astro';
 import { getCollection } from 'astro:content';
-import { categories, getPostCategory, getPostDate, withBase } from '../lib/blog';
+import { getPostDate, withBase } from '../lib/blog';
 
 const posts = await getCollection('posts');
 const sortedPosts = posts.sort((a, b) => getPostDate(b).getTime() - getPostDate(a).getTime());
-const featuredPost = sortedPosts[0];
-const latestPosts = sortedPosts.slice(1, 9);
-
-// 统计各大分类真实文章数量
-const categoryCounts = posts.reduce((acc, post) => {
-  const cat = getPostCategory(post);
-  acc[cat] = (acc[cat] || 0) + 1;
-  return acc;
-}, {} as Record<string, number>);
-
-const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
+const coverStory = sortedPosts.find(post => post.slug === 'investment/06-margin-of-safety');
+const recent = sortedPosts.filter(post => post !== coverStory).slice(0, 8);
+const visiblePosts = coverStory ? [coverStory, ...recent] : recent;
+const homeItems = visiblePosts.map((post, index) => ({
   '@type': 'ListItem',
   position: index + 1,
   url: new URL(withBase(`/posts/${post.slug}/`), Astro.site).toString(),
@@ -37,142 +30,23 @@ const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
   }]}
 >
   <!-- PixelFX 像素复古动效画布 (覆盖全屏与 WordKey 游戏主体) -->
-  <canvas id="wordkey-fx-canvas" class="wordkey-fx-canvas"></canvas>
+  <canvas id="wordkey-fx-canvas" class="wordkey-fx-canvas" aria-hidden="true"></canvas>
 
-  <!-- 左右平衡的精致 Editorial Hero 区域 -->
-  <header class="home-hero">
-    <div class="hero-grid">
-      <!-- 左侧：网站叙事与定位 -->
-      <div class="hero-left">
-        <div class="hero-kicker">
-          <span class="kicker-brand">WORDSMASTER</span>
-          <span class="kicker-divider" aria-hidden="true">/</span>
-          <span class="kicker-subtitle">独立技术与投资博客 · 互动实验工坊</span>
-        </div>
-        <h1 class="hero-title">
-          把技术演进与投资思考，<span class="hero-highlight">写成可以反复阅读的长期笔记。</span>
-        </h1>
-        <p class="hero-desc">
-          聚焦 AI Agent 工程架构、价值投资护城河、图灵奖先驱历史与经典读书笔记；同时沉淀了 WordKey 英语盲打、文明模拟与浏览器体感等轻量互动实验。
-        </p>
-        <div class="hero-meta-bar" aria-label="全站统计">
-          <span class="meta-stat">📚 <strong>{posts.length}</strong> 篇深度长文</span>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span class="meta-stat">⚡ <strong>WordKey</strong> 盲打速记</span>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span class="meta-stat">🧪 <strong>5</strong> 款互动实验</span>
-        </div>
-      </div>
-
-      <!-- 右侧：每日先驱灵感卡（Echoes of Pioneers） -->
-      <div class="hero-right">
-        <div class="pioneer-quote-card" id="pioneer-card">
-          <div class="quote-header">
-            <div class="quote-badge">
-              <span class="quote-spark">✦</span>
-              <span>先驱回响 · PIONEER ECHOES</span>
-            </div>
-            <button type="button" class="quote-refresh-btn" id="quote-refresh-btn" title="换一条先驱思考" aria-label="切换下一条格言">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"></path>
-              </svg>
-              <span>换一条</span>
-            </button>
-          </div>
-          <blockquote class="quote-body">
-            <p id="quote-text">“Simplicity is prerequisite for reliability.”</p>
-            <cite id="quote-translation">“简单，是软件系统可靠性的首要前提。”</cite>
-          </blockquote>
-          <div class="quote-footer">
-            <div class="quote-author-info">
-              <strong id="quote-author">Edsger W. Dijkstra</strong>
-              <small id="quote-award">1972 图灵奖得主 · 结构化程序设计先驱</small>
-            </div>
-            <a href={withBase('/posts/turing-award/07_1972_edsger_w_dijkstra/')} id="quote-link" class="quote-article-link">
-              <span>人物专访</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- 首页三大核心 Tab 控制器 (Fluid Segmented Dock) -->
   <div class="tabs-container">
-    <div class="tabs-sticky-dock">
-      <div class="tabs-toolbar">
-        <nav class="segmented-control" role="tablist" aria-label="首页内容板块切换">
-          <!-- 平滑滑动背景滑块 -->
-          <div class="segmented-indicator" id="segmented-indicator" aria-hidden="true"></div>
-
-          <button
-            type="button"
-            id="tab-btn-words"
-            class="segmented-btn active"
-            role="tab"
-            aria-selected="true"
-            aria-controls="panel-words"
-            data-tab="words"
-          >
-            <svg class="btn-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="20" height="14" x="2" y="5" rx="2"></rect>
-              <path d="M6 10h.01"></path>
-              <path d="M10 10h.01"></path>
-              <path d="M14 10h.01"></path>
-              <path d="M18 10h.01"></path>
-              <path d="M8 14h8"></path>
-            </svg>
-            <span class="btn-title">单词练习</span>
-            <span class="btn-counter">WordKey</span>
-            <kbd class="key-shortcut" title="按键盘数字键 1 快速切换">1</kbd>
-          </button>
-
-          <button
-            type="button"
-            id="tab-btn-games"
-            class="segmented-btn"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-games"
-            data-tab="games"
-          >
-            <svg class="btn-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="20" height="12" x="2" y="6" rx="2"></rect>
-              <path d="M6 12h4"></path>
-              <path d="M8 10v4"></path>
-              <circle cx="15" cy="11" r="1"></circle>
-              <circle cx="18" cy="13" r="1"></circle>
-            </svg>
-            <span class="btn-title">游戏实验室</span>
-            <span class="btn-counter">FruitWave / 单词大冒险</span>
-            <kbd class="key-shortcut" title="按键盘数字键 2 快速切换">2</kbd>
-          </button>
-
-          <button
-            type="button"
-            id="tab-btn-blog"
-            class="segmented-btn"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-blog"
-            data-tab="blog"
-          >
-            <svg class="btn-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
-              <path d="M6 6h10"></path>
-              <path d="M6 10h10"></path>
-            </svg>
-            <span class="btn-title">博客文章</span>
-            <span class="btn-counter">{posts.length}</span>
-            <kbd class="key-shortcut" title="按键盘数字键 3 快速切换">3</kbd>
-          </button>
-        </nav>
-      </div>
+    <div class="home-nav">
+      <nav class="segmented-control" role="tablist" aria-label="首页栏目">
+        <button type="button" id="tab-btn-blog" class="segmented-btn active" role="tab" aria-selected="true" aria-controls="panel-blog" data-tab="blog" aria-keyshortcuts="3">博客文章</button>
+        <button type="button" id="tab-btn-words" class="segmented-btn" role="tab" aria-selected="false" aria-controls="panel-words" data-tab="words" tabindex="-1" aria-keyshortcuts="1">单词练习</button>
+        <button type="button" id="tab-btn-games" class="segmented-btn" role="tab" aria-selected="false" aria-controls="panel-games" data-tab="games" tabindex="-1" aria-keyshortcuts="2">游戏实验室</button>
+      </nav>
+      <span class="masthead-byline">DoggyDad 的技术与投资手记</span>
     </div>
 
-    <!-- ================= Tab 1: 单词练习 (WordKey) ================= -->
-    <section id="panel-words" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-words">
+    <section id="panel-blog" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-blog">
+      <JournalHome posts={sortedPosts} coverStory={coverStory} recent={recent} />
+    </section>
+
+    <section id="panel-words" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-words">
       <!-- 极简 Zen Stage 容器 (Monkeytype + Qwerty Learner 风格) -->
       <div class="zen-trainer-container" style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem;">
         <!-- 顶部轻量导流栏 -->
@@ -670,163 +544,23 @@ const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
       </div>
     </section>
 
-    <!-- ================= Tab 3: 博客文章 ================= -->
-    <section id="panel-blog" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-blog">
-      <!-- 5 大分类导航条（带精确收录篇数透出） -->
-      <nav class="category-strip" aria-label="内容专栏分类">
-        {Object.entries(categories).map(([key, category], index) => {
-          const count = categoryCounts[key] || 0;
-          return (
-            <a href={withBase(`/category/${key}/`)} class="category-strip-item" style={`--cat-color:${category.accent}`}>
-              <div class="cat-top">
-                <span class="cat-num">0{index + 1}</span>
-                <span class="cat-count-badge">{count} 篇</span>
-              </div>
-              <span class="cat-name">{category.name}</span>
-              <span class="cat-desc">{category.description}</span>
-            </a>
-          );
-        })}
-      </nav>
-
-      <!-- 精选推荐 -->
-      {featuredPost && (
-        <div class="featured-block">
-          <div class="block-header">
-            <span class="block-kicker">FEATURED HIGHLIGHT</span>
-            <h2 class="block-title">从这里开始</h2>
-          </div>
-          <PostCard post={featuredPost} featured />
-        </div>
-      )}
-
-      <!-- 最新文章列表 -->
-      <div class="archive-block">
-        <div class="block-header">
-          <span class="block-kicker">RECENT ARTICLES</span>
-          <h2 class="block-title">最新归档</h2>
-        </div>
-        <div class="post-grid">
-          {latestPosts.map((post) => <PostCard post={post} />)}
-        </div>
-        <div class="all-link-wrapper">
-          <a class="all-posts-btn" href={withBase('/search/')}>
-            <span>浏览全部 {posts.length} 篇归档文章</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-    </section>
   </div>
 </BaseLayout>
 
 <script>
-  // ================= 1. 先驱格言随机轮播交互 =================
-  interface PioneerQuote {
-    quote: string;
-    translation: string;
-    author: string;
-    award: string;
-    link: string;
-  }
-
-  const PIONEER_QUOTES: PioneerQuote[] = [
-    {
-      quote: '“Simplicity is prerequisite for reliability.”',
-      translation: '“简单，是系统可靠性的首要前提。”',
-      author: 'Edsger W. Dijkstra',
-      award: '1972 图灵奖得主 · 结构化程序设计先驱',
-      link: '/posts/turing-award/07_1972_edsger_w_dijkstra/'
-    },
-    {
-      quote: '“Premature optimization is the root of all evil.”',
-      translation: '“过早的优化，是软件开发中一切灾难的根源。”',
-      author: 'Donald E. Knuth',
-      award: '1974 图灵奖得主 · 《计算机程序设计艺术》作者',
-      link: '/posts/turing-award/09_1974_donald_e_knuth/'
-    },
-    {
-      quote: '“A language that doesn\'t affect the way you think about programming, is not worth knowing.”',
-      translation: '“如果一门语言无法影响你的编程思维方式，那它就不值得学习。”',
-      author: 'Alan Perlis',
-      award: '1966 首届图灵奖得主 · 编译器与编程语言开拓者',
-      link: '/posts/turing-award/01_1966_alan_perlis/'
-    },
-    {
-      quote: '“We can only see a short distance ahead, but we can see plenty there that needs to be done.”',
-      translation: '“我们能看清的距离很短，但眼前已有太多值得做的事情。”',
-      author: 'Alan Turing',
-      award: '计算机科学之父 · 图灵机与人工智能先驱',
-      link: '/posts/turing-award/alan-turing/'
-    },
-    {
-      quote: '“The best way to predict the future is to invent it.”',
-      translation: '“预测未来的最好方法，就是亲手去发明它。”',
-      author: 'Alan Kay',
-      award: '2003 图灵奖得主 · 面向对象与图形界面先驱',
-      link: '/posts/turing-award/38_2003_alan_kay/'
-    }
-  ];
-
-  let currentQuoteIndex = 0;
-  const quoteText = document.getElementById('quote-text');
-  const quoteTranslation = document.getElementById('quote-translation');
-  const quoteAuthor = document.getElementById('quote-author');
-  const quoteAward = document.getElementById('quote-award');
-  const quoteLink = document.getElementById('quote-link') as HTMLAnchorElement | null;
-  const quoteRefreshBtn = document.getElementById('quote-refresh-btn');
-  const pioneerCard = document.getElementById('pioneer-card');
-
-  function renderQuote(index: number) {
-    const q = PIONEER_QUOTES[index];
-    if (!q || !quoteText || !quoteTranslation || !quoteAuthor || !quoteAward || !quoteLink) return;
-
-    pioneerCard?.classList.add('fade-anim');
-    quoteText.textContent = q.quote;
-    quoteTranslation.textContent = q.translation;
-    quoteAuthor.textContent = q.author;
-    quoteAward.textContent = q.award;
-    quoteLink.href = q.link;
-
-    setTimeout(() => {
-      pioneerCard?.classList.remove('fade-anim');
-    }, 200);
-  }
-
-  quoteRefreshBtn?.addEventListener('click', () => {
-    currentQuoteIndex = (currentQuoteIndex + 1) % PIONEER_QUOTES.length;
-    renderQuote(currentQuoteIndex);
-  });
-
   // ================= 2. Tab 切换与滑动指示器 =================
   const tabButtons = document.querySelectorAll<HTMLButtonElement>('.segmented-btn');
   const tabPanels = document.querySelectorAll<HTMLElement>('.tab-panel');
-  const indicator = document.getElementById('segmented-indicator');
-
-  function updateIndicatorPosition(activeBtn: HTMLButtonElement) {
-    if (!indicator) return;
-    const nav = activeBtn.parentElement;
-    if (!nav) return;
-    const navRect = nav.getBoundingClientRect();
-    const btnRect = activeBtn.getBoundingClientRect();
-    const leftOffset = btnRect.left - navRect.left;
-    const width = btnRect.width;
-
-    indicator.style.transform = `translateX(${leftOffset}px)`;
-    indicator.style.width = `${width}px`;
-  }
-
   function switchTab(tabId: string, updateUrl = true) {
     if (!['words', 'games', 'blog'].includes(tabId)) {
-      tabId = 'words';
+      tabId = 'blog';
     }
 
-    let activeBtn: HTMLButtonElement | null = null;
     tabButtons.forEach((btn) => {
       const isTarget = btn.getAttribute('data-tab') === tabId;
       btn.classList.toggle('active', isTarget);
       btn.setAttribute('aria-selected', String(isTarget));
-      if (isTarget) activeBtn = btn;
+      btn.tabIndex = isTarget ? 0 : -1;
     });
 
     tabPanels.forEach((panel) => {
@@ -834,9 +568,6 @@ const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
       panel.classList.toggle('active', isTarget);
     });
 
-    if (activeBtn) {
-      updateIndicatorPosition(activeBtn);
-    }
 
     if (updateUrl) {
       const url = new URL(window.location.href);
@@ -844,9 +575,11 @@ const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
       window.history.replaceState({}, '', url.toString());
     }
 
-    if (tabId === 'words') {
-      const hiddenInput = document.getElementById('hidden-word-input') as HTMLInputElement | null;
-      hiddenInput?.focus();
+    if (tabId === 'words' && !trainerStarted) {
+      trainerStarted = true;
+      if (wkCanvas) pixelFx.init(wkCanvas);
+      startTimer();
+      renderCurrentWord();
     }
   }
 
@@ -865,28 +598,25 @@ const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
     }
   });
 
-  // 初始化根据 URL 参数或 Hash 激活对应 Tab
-  const initialParams = new URLSearchParams(window.location.search);
-  const tabParam = initialParams.get('tab') || window.location.hash.replace('#', '');
-  if (tabParam && ['blog', 'games', 'words'].includes(tabParam)) {
-    switchTab(tabParam, false);
-  } else {
-    const defaultActiveBtn = document.querySelector<HTMLButtonElement>('.segmented-btn.active');
-    if (defaultActiveBtn) {
-      requestAnimationFrame(() => updateIndicatorPosition(defaultActiveBtn));
-    }
-  }
-
-  window.addEventListener('resize', () => {
-    const activeBtn = document.querySelector<HTMLButtonElement>('.segmented-btn.active');
-    if (activeBtn) updateIndicatorPosition(activeBtn);
-  });
-
   tabButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetTab = btn.getAttribute('data-tab');
       if (targetTab) switchTab(targetTab);
+      if (targetTab === 'words') hiddenInput?.focus({ preventScroll: true });
     });
+  });
+
+  document.querySelector('[role="tablist"]')?.addEventListener('keydown', (event) => {
+    if (!(event instanceof KeyboardEvent)) return;
+    const tabs = Array.from(tabButtons);
+    const index = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    if (index < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    let next = (index + (event.key === 'ArrowLeft' ? -1 : 1) + tabs.length) % tabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = tabs.length - 1;
+    switchTab(tabs[next].dataset.tab!);
+    tabs[next].focus();
   });
 
   // ================= 3. 游戏实验室切换与嵌入试玩 =================
@@ -993,9 +723,7 @@ const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
 
   // 初始化全屏覆盖画布
   const wkCanvas = document.getElementById('wordkey-fx-canvas') as HTMLCanvasElement | null;
-  if (wkCanvas) {
-    pixelFx.init(wkCanvas);
-  }
+  let trainerStarted = false;
 
   interface WordEntry {
     word: string;
@@ -1425,6 +1153,7 @@ const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
     }
 
     timerInterval = window.setInterval(() => {
+      if (!document.getElementById('panel-words')?.classList.contains('active')) return;
       elapsedSeconds++;
       if (timeLimit > 0) {
         const remaining = Math.max(0, timeLimit - elapsedSeconds);
@@ -1800,6 +1529,8 @@ const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
   window.addEventListener('keydown', (e) => {
     const wordsPanel = document.getElementById('panel-words');
     if (!wordsPanel || !wordsPanel.classList.contains('active')) return;
+    if (e.target instanceof HTMLElement && e.target.closest('button, a, select, nav, header')) return;
+    if (e.key === 'Tab' && (e.target !== hiddenInput || e.shiftKey)) return;
 
     if (e.target instanceof HTMLInputElement && e.target !== hiddenInput) return;
     if (e.target instanceof HTMLTextAreaElement) return;
@@ -1861,9 +1592,8 @@ const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
     if (currentEntry) pronounceWord(currentEntry.word);
   });
 
-  // 启动计时器与渲染首词
-  startTimer();
-  renderCurrentWord();
+  const initialTab = new URLSearchParams(location.search).get('tab') || location.hash.slice(1);
+  switchTab(initialTab || 'blog', false);
 </script>
 
 <style is:global>
@@ -2048,432 +1778,17 @@ const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
 </style>
 
 <style>
-  /* ================= 1. 左右平衡的 Editorial Hero ================= */
-  .home-hero {
-    padding: clamp(0.6rem, 1.8vw, 1.2rem) 0 clamp(1.2rem, 2vw, 1.8rem);
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 1fr);
-    align-items: stretch;
-    gap: 2.5rem;
-  }
-
-  .hero-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .hero-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    font-size: .75rem;
-    font-weight: 700;
-    letter-spacing: .12em;
-    color: var(--color-accent);
-    margin-bottom: .6rem;
-  }
-  .kicker-brand {
-    font-family: var(--font-sans);
-  }
-  .kicker-divider {
-    opacity: .4;
-  }
-  .kicker-subtitle {
-    font-weight: 500;
-    color: var(--color-text-muted);
-  }
-
-  .hero-title {
-    margin: 0 0 .75rem;
-    color: var(--color-heading);
-    font-family: var(--font-serif);
-    font-size: clamp(1.75rem, 3.6vw, 2.7rem);
-    font-weight: 700;
-    letter-spacing: -.03em;
-    line-height: 1.26;
-    text-wrap: balance;
-  }
-
-  .hero-highlight {
-    font-style: normal;
-    color: var(--color-accent);
-    font-weight: 700;
-  }
-
-  .hero-desc {
-    margin: 0 0 1rem;
-    color: var(--color-text-soft);
-    font-size: clamp(.9rem, 1.3vw, 1rem);
-    line-height: 1.75;
-    max-width: 44ch;
-    text-wrap: pretty;
-  }
-
-  .hero-meta-bar {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: .45rem .75rem;
-    color: var(--color-text-muted);
-    font-size: .82rem;
-  }
-  .meta-stat strong {
-    color: var(--color-heading);
-    font-variant-numeric: tabular-nums;
-  }
-  .meta-sep {
-    opacity: .5;
-  }
-
-  /* 右侧：先驱灵感卡 */
-  .hero-right {
-    display: flex;
-    align-items: center;
-  }
-
-  .pioneer-quote-card {
-    position: relative;
-    width: 100%;
-    padding: 1.4rem 1.6rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .03);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 12.5rem;
-    transition: opacity .18s ease;
-  }
-  .pioneer-quote-card.fade-anim {
-    opacity: .6;
-  }
-
-  .quote-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: .8rem;
-  }
-  .quote-badge {
-    display: flex;
-    align-items: center;
-    gap: .35rem;
-    font-size: .72rem;
-    font-weight: 700;
-    letter-spacing: .08em;
-    color: var(--color-accent);
-  }
-  .quote-spark {
-    font-size: .85rem;
-  }
-  .quote-refresh-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: .35rem;
-    padding: .2rem .5rem;
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-    background: var(--color-surface-raised);
-    color: var(--color-text-muted);
-    font-size: .72rem;
-    cursor: pointer;
-    transition: all .15s ease;
-  }
-  .quote-refresh-btn:hover {
-    color: var(--color-heading);
-    border-color: var(--color-border-strong);
-  }
-
-  .quote-body {
-    margin: 0 0 1rem;
-    padding: 0;
-  }
-  .quote-body p {
-    margin: 0 0 .35rem;
-    font-family: var(--font-serif);
-    font-size: 1.05rem;
-    font-style: italic;
-    color: var(--color-heading);
-    line-height: 1.45;
-  }
-  .quote-body cite {
-    display: block;
-    font-style: normal;
-    font-size: .84rem;
-    color: var(--color-text-soft);
-    line-height: 1.5;
-  }
-
-  .quote-footer {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-top: .75rem;
-    border-top: 1px dashed var(--color-border);
-  }
-  .quote-author-info {
-    display: flex;
-    flex-direction: column;
-  }
-  .quote-author-info strong {
-    font-size: .85rem;
-    color: var(--color-heading);
-  }
-  .quote-author-info small {
-    font-size: .72rem;
-    color: var(--color-text-muted);
-  }
-  .quote-article-link {
-    display: inline-flex;
-    align-items: center;
-    gap: .3rem;
-    font-size: .78rem;
-    font-weight: 700;
-    color: var(--color-accent);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .quote-article-link:hover {
-    text-decoration: underline;
-  }
-
-  /* ================= 2. 流体 Segmented Tab Dock ================= */
-  .tabs-container {
-    margin-top: 1.2rem;
-  }
-
-  .tabs-sticky-dock {
-    position: sticky;
-    top: 4.8rem;
-    z-index: 40;
-    margin-bottom: 2rem;
-  }
-
-  .segmented-control {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    padding: 4px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, .04);
-  }
-
-  /* 平滑滑动的指示背景 */
-  .segmented-indicator {
-    position: absolute;
-    top: 4px;
-    bottom: 4px;
-    left: 0;
-    width: 33.333%;
-    border-radius: calc(var(--radius-md) - 3px);
-    background: var(--color-heading);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
-    pointer-events: none;
-    transition: transform .24s cubic-bezier(0.16, 1, 0.3, 1), width .24s ease;
-  }
-
-  .segmented-btn {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: .5rem;
-    padding: .65rem .85rem;
-    border: 0;
-    border-radius: calc(var(--radius-md) - 3px);
-    background: transparent;
-    color: var(--color-text-muted);
-    font-family: var(--font-sans);
-    font-size: .88rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: color .18s ease;
-  }
-
-  .segmented-btn:hover {
-    color: var(--color-heading);
-  }
-
-  .segmented-btn.active {
-    color: var(--color-bg);
-  }
-
-  .btn-svg {
-    flex-shrink: 0;
-    opacity: .85;
-  }
-  .segmented-btn.active .btn-svg {
-    opacity: 1;
-  }
-
-  .btn-counter {
-    display: inline-block;
-    padding: .1rem .45rem;
-    border-radius: 4px;
-    font-size: .72rem;
-    font-weight: 500;
-    font-family: var(--font-sans);
-    color: var(--color-text-muted);
-    background: color-mix(in srgb, var(--color-border) 45%, transparent);
-    transition: all .2s ease;
-  }
-  .segmented-btn.active .btn-counter {
-    background: color-mix(in srgb, var(--color-bg) 20%, transparent);
-    color: var(--color-bg);
-  }
-
-  .key-shortcut {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.15rem;
-    height: 1.15rem;
-    border: 1px solid var(--color-border);
-    border-radius: 3px;
-    font-size: .65rem;
-    font-family: var(--font-sans);
-    color: var(--color-text-muted);
-    opacity: .7;
-  }
-  .segmented-btn.active .key-shortcut {
-    border-color: color-mix(in srgb, var(--color-bg) 35%, transparent);
-    color: var(--color-bg);
-    opacity: .9;
-  }
-
-  /* 面板显隐过渡 */
-  .tab-panel {
-    display: none;
-    opacity: 0;
-    transform: translateY(4px);
-    transition: opacity .25s ease, transform .25s ease;
-  }
-
-  .tab-panel.active {
-    display: block;
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ================= 3. 博客文章面板 ================= */
-  .category-strip {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    overflow: hidden;
-    margin-bottom: 2.8rem;
-  }
-
-  .category-strip-item {
-    display: flex;
-    flex-direction: column;
-    padding: 1.1rem 1.2rem 1.3rem;
-    border-right: 1px solid var(--color-border);
-    border-top: 3px solid var(--cat-color, var(--color-accent));
-    color: var(--color-heading);
-    text-decoration: none;
-    transition: background .18s ease, transform .18s ease;
-  }
-  .category-strip-item:last-child {
-    border-right: 0;
-  }
-  .category-strip-item:hover {
-    background: var(--color-surface-raised);
-  }
-  .cat-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .cat-num {
-    font-size: .68rem;
-    font-weight: 700;
-    color: var(--color-text-muted);
-    letter-spacing: .08em;
-  }
-  .cat-count-badge {
-    font-size: .7rem;
-    font-weight: 600;
-    color: var(--color-text-soft);
-    font-variant-numeric: tabular-nums;
-  }
-  .cat-name {
-    margin: .5rem 0 .25rem;
-    font-family: var(--font-serif);
-    font-size: 1.12rem;
-    font-weight: 700;
-  }
-  .cat-desc {
-    font-size: .78rem;
-    color: var(--color-text-muted);
-    line-height: 1.5;
-  }
-
-  .featured-block, .archive-block {
-    margin-bottom: 3.5rem;
-  }
-
-  .block-header {
-    margin-bottom: 1.4rem;
-  }
-  .block-kicker {
-    display: block;
-    font-size: .72rem;
-    font-weight: 700;
-    letter-spacing: .14em;
-    color: var(--color-accent);
-    margin-bottom: .25rem;
-  }
-  .block-title {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: 1.6rem;
-    color: var(--color-heading);
-    letter-spacing: -.02em;
-  }
-
-  .post-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 3rem;
-  }
-
-  .all-link-wrapper {
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--color-border);
-  }
-  .all-posts-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    color: var(--color-heading);
-    font-size: .95rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: color .2s ease;
-  }
-  .all-posts-btn span:last-child {
-    color: var(--color-accent);
-    transition: transform .2s ease;
-  }
-  .all-posts-btn:hover span:last-child {
-    transform: translateX(4px);
-  }
+  .wordkey-fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+  .home-nav { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-block: 1px solid var(--color-border); }
+  .segmented-control { display: flex; gap: clamp(1rem, 3vw, 2rem); }
+  .segmented-btn { margin-bottom: -1px; padding: .65rem 0; background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--color-text-soft); cursor: pointer; font: 600 .9rem/1.5 var(--font-sans); }
+  .segmented-btn.active, .segmented-btn:hover { color: var(--color-accent); }
+  .segmented-btn.active { border-bottom-color: currentColor; }
+  .masthead-byline { font-family: var(--font-serif); font-size: .85rem; color: var(--color-text-muted); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  #panel-words, #panel-games { padding-top: 1.5rem; }
+  @media (max-width: 600px) { .masthead-byline { display: none; } }
 
   /* ================= 4. 游戏实验室板块 ================= */
   .games-subnav-bar {
@@ -4050,19 +3365,6 @@ const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
 
   /* ================= 响应式断点适配 ================= */
   @media (max-width: 960px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-      gap: 1.8rem;
-    }
-    .category-strip {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .category-strip-item:nth-child(2n) {
-      border-right: 0;
-    }
-    .category-strip-item:nth-child(-n+4) {
-      border-bottom: 1px solid var(--color-border);
-    }
     .games-hero-card {
       grid-template-columns: 1fr;
     }
@@ -4072,26 +3374,6 @@ const homeItems = sortedPosts.slice(0, 12).map((post, index) => ({
   }
 
   @media (max-width: 768px) {
-    .home-hero {
-      padding-top: 0;
-    }
-    .hero-title {
-      font-size: clamp(1.65rem, 6.5vw, 2.2rem);
-    }
-    .tabs-sticky-dock {
-      top: 4.2rem;
-    }
-    .segmented-btn {
-      padding: .55rem .35rem;
-      font-size: .8rem;
-      gap: .25rem;
-    }
-    .btn-counter, .key-shortcut {
-      display: none;
-    }
-    .post-grid {
-      grid-template-columns: 1fr;
-    }
     .game-visual-col {
       display: none;
     }

@@ -1,0 +1,183 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { categories, formatDate, getPostCategory, getPostDate, readingTime, withBase } from '../lib/blog';
+import PostCard from './PostCard.astro';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+  coverStory?: CollectionEntry<'posts'>;
+  recent: CollectionEntry<'posts'>[];
+}
+
+const { posts, coverStory, recent } = Astro.props;
+const coverUrl = coverStory && withBase(`/posts/${coverStory.slug}/`);
+const columns = Object.entries(categories).map(([key, category]) => ({
+  key,
+  name: category.name,
+  count: posts.filter(post => getPostCategory(post) === key).length
+}));
+---
+
+{coverStory && (
+  <article class="cover" aria-labelledby="cover-title">
+    <div class="cover-copy">
+      <div class="edition"><strong>编辑选读</strong><span>{categories[getPostCategory(coverStory)].name}</span></div>
+      <h1 id="cover-title"><a href={coverUrl}>{coverStory.data.title.replace('：', '：\n')}</a></h1>
+      <p>{coverStory.data.description}</p>
+      <a class="read-story" href={coverUrl}>阅读文章 <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure>
+      <img src={withBase('/images/posts/investment/06-margin-of-safety.jpg')} width="1400" height="788" fetchpriority="high" alt="横跨峡谷的石拱桥" />
+      <figcaption><span>《安全边际》配图</span><span>{formatDate(getPostDate(coverStory))} · {readingTime(coverStory.body)} 分钟阅读</span></figcaption>
+    </figure>
+  </article>
+)}
+
+<div class="journal-grid">
+  <section aria-labelledby="recent-heading">
+    <header class="section-head">
+      {coverStory ? <h2 id="recent-heading">近期文章</h2> : <h1 id="recent-heading">近期文章</h1>}
+      <a href={withBase('/search/')}>全部 {posts.length} 篇 <span aria-hidden="true">↗</span></a>
+    </header>
+    {recent.map(post => <PostCard post={post} />)}
+  </section>
+  <aside>
+    <nav aria-labelledby="columns-title">
+      <h2 id="columns-title">专栏索引</h2>
+      {columns.map(column => (
+        <a class="column-link" href={withBase(`/category/${column.key}/`)}>
+          <span>{column.name}</span><span class="count">{column.count} 篇</span>
+        </a>
+      ))}
+    </nav>
+    <section class="pioneer" aria-labelledby="pioneer-title">
+      <header class="section-head">
+        <h2 id="pioneer-title">先驱回响</h2>
+        <button type="button" id="quote-refresh-btn">换一条 ↻</button>
+      </header>
+      <div aria-live="polite">
+        <blockquote><p id="quote-text" lang="en">“Simplicity is prerequisite for reliability.”</p><p id="quote-translation">“简单，是系统可靠性的首要前提。”</p></blockquote>
+        <a id="quote-link" href={withBase('/posts/turing-award/07_1972_edsger_w_dijkstra/')}><span id="quote-author">Edsger W. Dijkstra</span> ↗</a>
+        <small id="quote-award">1972 图灵奖得主 · 结构化程序设计先驱</small>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<style>
+  .cover {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(1.5rem, 3.2vw, 2.75rem);
+    align-items: center;
+  }
+  .cover-copy { padding-bottom: 1.4rem; }
+  .edition { display: flex; align-items: center; gap: .85rem; color: var(--color-text-muted); font-size: .82rem; }
+  .edition strong { border-left: 3px solid; padding-left: .6rem; color: var(--color-accent); letter-spacing: .12em; }
+  .cover h1 { margin: 1.1rem 0; font: 700 clamp(2.5rem, 3.8vw, 3.65rem)/1.23 var(--font-serif); white-space: pre-line; color: var(--color-heading); letter-spacing: -.04em; }
+  .cover h1 a { color: inherit; text-decoration: none; }
+  .cover h1 a:hover { color: var(--color-accent); }
+  .cover-copy p { margin: 0; max-width: 26em; color: var(--color-text-soft); font-size: 1.03rem; line-height: 1.85; }
+  .read-story { display: inline-flex; align-items: center; gap: 1.6rem; margin-top: 1.65rem; padding: .6rem 1.15rem; background: var(--color-heading); color: var(--color-bg); font-weight: 600; font-size: .88rem; text-decoration: none; }
+  .read-story:hover { background: var(--color-accent); }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem; padding-top: .5rem; font-size: .73rem; color: var(--color-text-muted); }
+  .journal-grid { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(14rem, 1fr); gap: clamp(2rem, 5vw, 5rem); }
+  .journal-grid > section, aside > nav, .pioneer { border-top: 2px solid var(--color-heading); }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .journal-grid h1, .journal-grid h2 { margin: 1rem 0; color: var(--color-heading); font: 700 1.55rem/1.4 var(--font-serif); }
+  .section-head a, .pioneer a, .pioneer button { color: var(--color-accent); font: 600 .8rem/1.5 var(--font-sans); }
+  .section-head a, .pioneer a { text-decoration: none; }
+  .section-head a:hover, .pioneer a:hover { text-decoration: underline; }
+  .column-link { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; border-top: 1px solid var(--color-border); padding: .65rem 0; color: var(--color-heading); text-decoration: none; }
+  .column-link:hover { color: var(--color-accent); }
+  .count { font-size: .76rem; font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+  .pioneer { margin-top: 2rem; }
+  .pioneer button { border: 0; background: transparent; padding: .4rem 0 .4rem .5rem; cursor: pointer; }
+  .pioneer blockquote { margin: 0 0 1rem; }
+  .pioneer blockquote p:first-child { margin: 0 0 .65rem; font: italic 1.45rem/1.35 var(--font-serif); }
+  .pioneer blockquote p:last-child, .pioneer small { color: var(--color-text-soft); font-size: .85rem; }
+  .pioneer small { display: block; margin-top: .35rem; }
+  @media (max-width: 760px) {
+    .cover, .journal-grid { grid-template-columns: 1fr; }
+    .cover { gap: 1.25rem; }
+    .cover-copy { padding: 0; }
+    .cover h1 { font-size: clamp(2.2rem, 7vw, 2.9rem); }
+    .read-story { margin-top: 1rem; }
+  }
+</style>
+
+<script>
+  // ================= 1. 先驱格言随机轮播交互 =================
+  interface PioneerQuote {
+    quote: string;
+    translation: string;
+    author: string;
+    award: string;
+    link: string;
+  }
+
+  const PIONEER_QUOTES: PioneerQuote[] = [
+    {
+      quote: '“Simplicity is prerequisite for reliability.”',
+      translation: '“简单，是系统可靠性的首要前提。”',
+      author: 'Edsger W. Dijkstra',
+      award: '1972 图灵奖得主 · 结构化程序设计先驱',
+      link: '/posts/turing-award/07_1972_edsger_w_dijkstra/'
+    },
+    {
+      quote: '“Premature optimization is the root of all evil.”',
+      translation: '“过早的优化，是软件开发中一切灾难的根源。”',
+      author: 'Donald E. Knuth',
+      award: '1974 图灵奖得主 · 《计算机程序设计艺术》作者',
+      link: '/posts/turing-award/09_1974_donald_e_knuth/'
+    },
+    {
+      quote: '“A language that doesn\'t affect the way you think about programming, is not worth knowing.”',
+      translation: '“如果一门语言无法影响你的编程思维方式，那它就不值得学习。”',
+      author: 'Alan Perlis',
+      award: '1966 首届图灵奖得主 · 编译器与编程语言开拓者',
+      link: '/posts/turing-award/01_1966_alan_perlis/'
+    },
+    {
+      quote: '“We can only see a short distance ahead, but we can see plenty there that needs to be done.”',
+      translation: '“我们能看清的距离很短，但眼前已有太多值得做的事情。”',
+      author: 'Alan Turing',
+      award: '计算机科学之父 · 图灵机与人工智能先驱',
+      link: '/posts/turing-award/alan-turing/'
+    },
+    {
+      quote: '“The best way to predict the future is to invent it.”',
+      translation: '“预测未来的最好方法，就是亲手去发明它。”',
+      author: 'Alan Kay',
+      award: '2003 图灵奖得主 · 面向对象与图形界面先驱',
+      link: '/posts/turing-award/38_2003_alan_kay/'
+    }
+  ];
+
+  let currentQuoteIndex = 0;
+  const quoteText = document.getElementById('quote-text');
+  const quoteTranslation = document.getElementById('quote-translation');
+  const quoteAuthor = document.getElementById('quote-author');
+  const quoteAward = document.getElementById('quote-award');
+  const quoteLink = document.getElementById('quote-link') as HTMLAnchorElement | null;
+  const quoteRefreshBtn = document.getElementById('quote-refresh-btn');
+
+  function renderQuote(index: number) {
+    const q = PIONEER_QUOTES[index];
+    if (!q || !quoteText || !quoteTranslation || !quoteAuthor || !quoteAward || !quoteLink) return;
+
+    quoteText.textContent = q.quote;
+    quoteTranslation.textContent = q.translation;
+    quoteAuthor.textContent = q.author;
+    quoteAward.textContent = q.award;
+    quoteLink.href = import.meta.env.BASE_URL.replace(/\/$/, '') + q.link;
+  }
+
+  quoteRefreshBtn?.addEventListener('click', () => {
+    currentQuoteIndex = (currentQuoteIndex + 1) % PIONEER_QUOTES.length;
+    renderQuote(currentQuoteIndex);
+  });
+</script>
