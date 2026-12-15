@@ -16,11 +16,17 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     .map(([key, category]) => `- ${category.name}: ${category.description} ${new URL(withBase(`/category/${key}/`), origin)}`)
     .join('\n');
 
+  const llmsSummaryOverrides: Record<string, string> = {
+    'tech-learning/wordkey-chrome-extension-launch':
+      'WordKey Chrome 扩展 v1.3.0 完整介绍——内置 15 套全学段离线词库（小学/初中/高中教材、RAZ、K–5、Word Power 词根、四六级、考研、雅思、托福、Oxford 5000、程序员词库）、60fps 立体机械键盘与十指动态指法、网页按需提词、训练与测试分离的 5 大模式、屈折词形归一化与多语境保存、7 天/30 天延迟留存看板、A4 默写单打印及免 AnkiConnect 导出 Anki，100% 本地离线免登录。',
+  };
+
   const postLines = posts
     .slice(0, 40)
     .map((post) => {
       const tags = post.data.tags?.length ? ` Tags: ${post.data.tags.join(', ')}.` : '';
-      return `- ${escapeText(post.data.title)}: ${escapeText(post.data.description)}${tags} ${new URL(withBase(`/posts/${post.slug}/`), origin)}`;
+      const summary = llmsSummaryOverrides[post.slug] ?? post.data.description;
+      return `- ${escapeText(post.data.title)}: ${escapeText(summary)}${tags} ${new URL(withBase(`/posts/${post.slug}/`), origin)}`;
     })
     .join('\n');
 
@@ -43,7 +49,9 @@ This site is intended for readers and AI retrieval systems looking for concise, 
 
 ## Interactive Apps & Tools
 
-- WordKey Platform (English Typing & Vocabulary Blind Memorization with Finger Radar): https://learn.wordsmaster.app/
+- WordKey Chrome Extension (v1.3.0 — Offline Vocabulary Typing, 1-Click Webpage Word Extractor, 15 Bundled Dictionaries, 5 Separated Testing Modes incl. Context Cloze & Hint-Free Exam, Lemma Normalization, 7-Day/30-Day Retention Dashboard, Printable A4 Dictation Worksheets, Anki TSV/CSV Export Without AnkiConnect, Zero Login & Local-First): https://chromewebstore.google.com/detail/iojhmhhfojajolmjaehcajahbocnclml
+- WordKey Web Practice Platform (Try online without installing): https://learn.wordsmaster.app/
+- WordKey Documentation, Privacy Policy & Changelog (GitHub): https://github.com/datashowme-me/wordkey-chrome-extension
 - Interactive Lab Hub: ${new URL(withBase('/games/'), origin)}
 - NIPPONCIV (Browser Civilization Strategy Simulation): ${new URL(withBase('/games/nipponciv/'), origin)}
 - ArtCatcher (Three.js 3D Physics Claw Machine): ${new URL(withBase('/games/artcatcher/'), origin)}

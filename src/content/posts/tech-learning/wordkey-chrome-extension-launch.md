@@ -1,18 +1,27 @@
 ---
-title: 'WordKey 正式上线 Chrome 商店：把每一次敲击键盘，变成沉浸式英语词汇与盲打训练'
+title: "WordKey v1.3.0 正式发布：离线英语打字背词、网页一键提词与 7 天留存验证 Chrome 插件"
 date: '2026-12-04'
-description: 'WordKey Chrome 扩展正式上架应用商店：内置 13 套全学段离线词库与 30,000+ 词条、60fps 立体机械键盘与双手动态指法引导、网页按需提词与侧边栏跟打，坚持零追踪纯本地隐私优先，并支持可选 BYOK 个人 AI 语境释义。'
-keywords: [WordKey, Chrome扩展, Chrome插件, 英语单词盲打, 标准指法练习, 离线词库, 机械键盘音效, 网页提词, 艾宾浩斯背单词, BYOK, 隐私优先]
-tags: [技术学习, Chrome扩展, WordKey, 效率工具, 英语学习, 产品发布]
+updatedDate: '2026-12-14'
+description: "WordKey Chrome 扩展（v1.3.0）内置 15 套全学段离线词库（含小初高教材/四六级/雅思/托福/程序员），支持 Chrome 侧边栏网页一键提词、60fps 十指盲打机械键盘音效、跟打/默写/听写/语境填空/无提示独立测试 5 大模式、7 天延迟留存看板、A4 默写单打印与免 AnkiConnect 导出 Anki，100% 本地离线零追踪。"
+keywords: [WordKey, Chrome扩展, Chrome插件, 英语单词盲打, 打字背单词, 标准指法练习, 离线词库, 机械键盘音效, 网页提词, 7天留存验证, 语境填空, Anki导出, BYOK, 隐私优先]
+tags:
+  - 技术学习
+  - Chrome扩展
+  - WordKey
+  - 英语学习
+  - 打字背单词
+  - Anki
+  - 效率工具
+  - 产品发布
 author: DoggyDad
 category: tech-learning
-recommendedFor: 希望用盲打肌肉记忆高效记单词的英语学习者、小学生亲子伴学家长、备考人群及阅读英文文档的程序员
+recommendedFor: 希望用盲打肌肉记忆与无提示独立测试验证英语词汇掌握度的学习者、小初高亲子伴学家长、备考人群及阅读英文文档的程序员
 rating: 4.8
 takeaways:
-  - WordKey Chrome 扩展基于 Manifest V3 构建，融合「视觉拼写 + 真人听音 + 60fps 十指肌肉记忆 + 双语同步短文」，让背单词不再停留在用眼睛刷卡片。
-  - 安装即内置 13 套完整离线词库（30,000+ 词条）与 46 篇双语同步短文，覆盖小学教材、美国 K–5、RAZ、Word Power 词根、四六级、雅思托福、考研、Oxford 5000 与程序员词汇，断网秒开且支持一键打印 A4 默写单。
-  - 支持 Chrome 侧边栏按需提取当前英文网页生词并直接跟打，遵循零侵入最小权限架构，错词自动归入本地生词本配合艾宾浩斯循环默写。
-  - 无需注册、零云端追踪，全部学习进度仅保存在本地浏览器；进阶用户可在设置中按需接入自己的 DeepSeek、OpenAI 兼容或 Gemini API Key 实现直连 BYOK AI 语境精讲。
+  - WordKey Chrome 扩展（v1.3.0）基于 Manifest V3 构建，融合「视觉拼写 + 真人听音 + 60fps 十指肌肉记忆 + 双语同步短文」，并把训练与无提示独立测试彻底分离。
+  - 安装即内置 15 套全学段离线词库（完整补齐人教版初中 7–9 年级与高中必修/选修全 11 册，含小学教材、美国 K–5、RAZ、Word Power 词根、四六级、考研、雅思托福、Oxford 5000 与程序员词汇）及 46 篇双语同步短文，断网秒开且支持一键打印 A4 默写单。
+  - 支持 Chrome 侧边栏按需提取当前英文网页生词、屈折词形归一化与多语境保存，提供 7 天/30 天延迟留存看板，并支持免 AnkiConnect 一键导出 Anki TSV/CSV 与 Schema v3 JSON 档案。
+  - 无需注册、零云端追踪，全部学习进度与复习事件 100% 保存在本地 `chrome.storage.local`；可选 BYOK 个人 AI 释义密钥仅留本地，导出备份时自动剔除。
 ---
 
 <style>
@@ -159,11 +168,11 @@ takeaways:
 
 <div class="wk-cta">
   <div class="wk-cta-copy">
-    <strong>WordKey Chrome 扩展已正式上架应用商店</strong>
-    <span>13 套离线词库 · 60fps 双手动态指法引导 · 词句文同步朗读 · 零追踪纯本地隐私优先</span>
+    <strong>WordKey v1.3.0 已正式发布上线 Chrome 应用商店</strong>
+    <span>15 套全学段离线词库 · 5 大训练/独立测试模式 · 7 天延迟留存验证 · 免 AnkiConnect 导出 Anki · 100% 本地零追踪</span>
   </div>
   <div class="wk-cta-actions">
-    <a class="wk-btn-primary" href="https://chromewebstore.google.com/detail/iojhmhhfojajolmjaehcajahbocnclml?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">前往 Chrome 商店安装 ↗</a>
+    <a class="wk-btn-primary" href="https://chromewebstore.google.com/detail/iojhmhhfojajolmjaehcajahbocnclml?utm_source=wordsmaster&utm_medium=seo&utm_campaign=launch_v130" target="_blank" rel="noopener noreferrer">前往 Chrome 商店安装 ↗</a>
     <a class="wk-btn-secondary" href="https://learn.wordsmaster.app/" target="_blank" rel="noopener noreferrer">在线网页版体验</a>
   </div>
 </div>
@@ -283,13 +292,14 @@ takeaways:
 
 ---
 
-## 三、13 套全学段离线词库：30,000+ 精选词条与「词·句·文」同步短文
+## 三、15 套全学段离线词库：从小学启蒙、初高中教材到雅思与程序员英语
 
-安装扩展即自带完整本地词库包，**断网也能秒开流畅练习**，并支持按年级/单元一键跳转，以及字母序、词长序、随机洗牌等多种训练节奏：
+安装扩展即自带完整本地词库包，断网也能秒开流畅练习，支持按年级/单元一键跳转，以及字母序、词长序、随机洗牌等多种训练节奏：
 
-- **小学与少儿启蒙全覆盖**：沪教牛津版小学 1–6 年级、人教版 PEP 小学 3–6 年级、外研版小学 3–6 年级、**美国小学 K–5 核心 2,200 词**（完整 K–G5 分级）、**RAZ 分级阅读 AA–G**（1,917 词）。
-- **经典词根系统扩词**：完整收录《*Word Power Made Easy*》12 大主题单元（1,727 个拉丁/希腊词根核心词），逐词标注词根拆解、美/英双音标、语境例句与中文译文。
-- **进阶考试与职场必备**：大学英语 CET-4、CET-6、IELTS 雅思、TOEFL 托福、考研 2024 核心词、Oxford 5000，以及程序员高频英语词库。
+- **小学与少儿启蒙全覆盖**：沪教牛津版小学 1–6 年级、人教版 PEP 小学 3–6 年级、外研版小学 3–6 年级、美国小学 K–5 核心 2,200 词（完整 K–G5 分级）、RAZ 分级阅读 AA–G（1,917 词）。
+- **初高中同步教材（v1.3.0 补齐）**：完整收录**人教版初中 7–9 年级全 5 册**、**人教版高中必修 1–5 & 选修 6–11 全 11 册**，100% 配备双语语境例句。
+- **经典词根系统扩词**：完整收录《Word Power Made Easy》12 大主题单元（1,727 个拉丁/希腊词根核心词），逐词标注词根拆解、美/英双音标、语境例句与中文译文。
+- **进阶考试与职场必备**：大学英语 CET-4、CET-6、IELTS 雅思、TOEFL 托福、考研核心词、Oxford 5000，以及程序员高频英语词库。
 - **46 篇双语同步短文 + 全文朗读**：每学完一组重点词，可直接原地展开「同步短文」，把刚敲过的生词放回真实英文故事中复读巩固，点击任意例句或段落即可流畅朗读。
 
 ---
@@ -332,16 +342,34 @@ takeaways:
 
 ---
 
-## 五、纯本地隐私守护 + 可选 BYOK 个人 AI 语境释义
+## 五、v1.3.0 核心升级：从“打字练习器”升级为「个人词汇资产 + 掌握度验证系统」
+
+很多背词工具最大的盲区在于**把“看着抄 5 遍”当成了“已经掌握”**。在最新的 **v1.3.0** 中，WordKey 在 Web 端与 [Chrome 扩展](https://chromewebstore.google.com/detail/iojhmhhfojajolmjaehcajahbocnclml) 独立全屏工作台同步补齐了三大核心闭环：
+
+1. **训练与测试彻底分离（5 大独立模式）**
+   - 除了「跟打（Copy）」「看释义默写（Recall）」「听音拼写（Dictation）」，新增 **「语境填空（Context Cloze）」**（自动把原网页例句中的目标词及其词形变化如 `leveraged` / `leveraging` / `studied` 精准挖空）与 **「无提示独立测试（Exam）」**（彻底关闭字母提示，用来检验真实拼写掌握度）。
+   - 系统在本地记录不可变的 `ReviewEvent` 复习事件，只有**无提示且首次独立拼对**的词才计入“已验证掌握”，杜绝虚假掌握感。
+
+2. **生词本升级为「个人词汇资产库」+ 免 AnkiConnect 导出 Anki**
+   - **屈折词形归一化（Lemma Normalization）**：你在不同网页里遇到的 `develop`、`developed`、`developing` 会自动归并到同一个词元 `develop` 下，并完整保留多篇原网页的 **URL、标题与原句语境**；而派生词如 `development` 不会被粗暴误合并，而是作为独立词条通过词族关系关联。
+   - **标签检索与跨平台互通**：支持自定义 `#标签`、状态筛选与实时搜索；无需安装 Anki 桌面端或配置 AnkiConnect，即可一键导入/导出 **Anki TSV**、**RFC-4180 标准 CSV**，以及 **Schema v3 JSON 完整学习档案备份**（兼容旧版 v1.2.x 备份合并，且导出时自动剔除个人 BYOK API Key）。
+
+3. **家长掌握度验证看板 & 7 天 / 30 天延迟记忆留存**
+   - 新增「掌握度看板」：直观呈现 **已验证掌握词数、独立首次拼写正确率、7 天 / 30 天延迟留存率、14 天双线掌握度趋势图、教材单元掌握进度条**。
+   - 历史错词或依赖提示的词汇自动进入「薄弱词诊断表」，支持一键发起「薄弱词专项独立测试」，独立拼对后自动清零移出；配合 **一键打印 A4 默写单** 与 **家长学习战报图片**，让长期学习效果有据可查。
+
+---
+
+## 六、纯本地隐私守护 + 可选 BYOK 个人 AI 语境释义
 
 我们认为，一款真正好用的学习工具应当**干净、克制、尊重边界**：
 
 - **零账号、零云端追踪**：WordKey 不要求注册登录、不设开发者后台、不收集浏览历史；你的所有词表进度、错题记录与自定义设置 100% 存储在浏览器本地（`chrome.storage.local`）。完整隐私说明可随时查阅 [WordKey Chrome Extension Privacy Policy](/wordKey_privacy/)。
-- **可选 BYOK（Bring Your Own Key）个人 AI 语境释义**：针对希望深入拆解长难句或一词多义的进阶读者，我们在全屏工作台提供了可选的「设置 · BYOK」入口——你可以填入自己的 **DeepSeek、OpenAI 兼容接口或 Google Gemini** API Key，请求从你的浏览器直连官方接口，密钥仅保存在本地，绝不经过第三方中转服务器。
+- **可选 BYOK（Bring Your Own Key）个人 AI 语境释义**：针对希望深入拆解长难句或一词多义的进阶读者，我们在全屏工作台提供了可选的「设置 · BYOK」入口——你可以填入自己的 **DeepSeek、OpenAI 兼容接口或 Google Gemini** API Key，请求从你的浏览器直连官方接口，密钥仅保存在本地，导出备份时也会自动剔除，绝不经过第三方中转服务器。
 
 ---
 
-## 六、三步开启你的第一次键盘背词
+## 七、三步开启你的第一次键盘背词
 
 现在即可前往 Chrome 应用商店免费安装，只需 1 分钟上手：
 
@@ -354,12 +382,12 @@ takeaways:
   <div class="wk-step-card">
     <span class="wk-step-num">STEP 02</span>
     <strong>选择词库开启全屏盲打</strong>
-    <p>打开全屏练习工作台挑选目标词库（如美国小学 K–5、Word Power 词根、雅思或程序员词库），按 <code>Tab</code> 重听发音、按 <code>Esc</code> 快速重输。</p>
+    <p>打开全屏练习工作台挑选目标词库（如小初高同步教材、美国小学 K–5、Word Power 词根、雅思或程序员词库），按 <code>Tab</code> 重听发音、按 <code>Esc</code> 快速重输。</p>
   </div>
   <div class="wk-step-card">
     <span class="wk-step-num">STEP 03</span>
-    <strong>阅读外刊时侧边栏即提即练</strong>
-    <p>浏览英文文章时打开 Chrome 侧边栏，点击「提当前页」，把眼前真实读到的生词直接转成今天的跟打词表。</p>
+    <strong>侧边栏提词并用独立测试验收</strong>
+    <p>浏览英文文章时在 Chrome 侧边栏点击「提当前页」，随后用「语境填空」与「无提示独立测试」验收 7 天真实留存，或一键导出 Anki TSV。</p>
   </div>
 </div>
 
@@ -367,19 +395,31 @@ takeaways:
 
 | 使用人群 | 推荐内置词库 | 核心高效用法 |
 | :--- | :--- | :--- |
-| **小学生与亲子伴学家长** | 沪教 / 人教 / 外研小学词库、美国小学 K–5、RAZ AA–G | 60fps 双手动画养成正确盲打指法 + 双语短文听读 + 一键打印 A4 默写单 |
-| **四六级 / 雅思 / 托福 / 考研党** | CET-4/6、IELTS、TOEFL、考研 2024、Word Power 词根 | 盲打拼写杜绝提笔忘字 + 错词自动入生词本 + 艾宾浩斯循环默写 |
-| **程序员与英文外刊读者** | 程序员高频词库、Oxford 5000 + 当前网页按需提词 | 阅读英文技术文档时侧边栏即提即练 + 可选 BYOK AI 语境精讲 |
+| **小初高学生与亲子伴学家长** | 沪教/人教/外研小学、人教版初中 7–9 年级、人教版高中 11 册、美国小学 K–5、RAZ AA–G | 60fps 双手动画养成盲打指法 + 家长掌握度看板追踪 7 天留存 + 一键打印 A4 默写单 |
+| **四六级 / 雅思 / 托福 / 考研党** | CET-4/6、IELTS、TOEFL、考研核心词、Word Power 词根 | 训练与无提示独立测试分离杜绝虚假掌握 + 薄弱词专项测试 + 免 AnkiConnect 导出 Anki |
+| **程序员与英文外刊读者** | 程序员高频词库、Oxford 5000 + 当前网页按需提词 | 侧边栏一键提词 + 屈折词形归一化保存多篇原句语境 + 语境填空与可选 BYOK AI 精讲 |
 
 ---
 
-<div class="wk-cta">
-  <div class="wk-cta-copy">
-    <strong>立即安装体验 WordKey Chrome 扩展</strong>
-    <span>如果 WordKey 帮到了你或孩子的英语学习，欢迎在 Chrome 应用商店留下五星好评与建议，也欢迎分享给身边的朋友与学习伙伴。</span>
-  </div>
-  <div class="wk-cta-actions">
-    <a class="wk-btn-primary" href="https://chromewebstore.google.com/detail/iojhmhhfojajolmjaehcajahbocnclml?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Chrome 应用商店免费获取 ↗</a>
-    <a class="wk-btn-secondary" href="/wordKey_privacy/">查看隐私政策</a>
-  </div>
-</div>
+## 八、常见问题（FAQ）
+
+**Q1：WordKey 和 Qwerty Learner 有什么区别？需要来回导入词表吗？**  
+不需要。Qwerty Learner 主要提供网页版与 VSCode 插件，在浏览英文网页时仍需借助其他划词工具导出再导入；WordKey 是原生 Chrome 扩展，在浏览器侧边栏即可完成「一键提取当前页生词 → 十指盲打练习 → 语境填空与 7 天留存验收」，一步打通阅读与拼写闭环。
+
+**Q2：导出到 Anki 需要配置 AnkiConnect 或一直开着 Anki 桌面端吗？**  
+不需要。WordKey 在浏览器本地直接导出包含音标、释义、原句与标签的标准 Anki TSV 与 CSV 文件，随时导入 Anki 即可使用。
+
+**Q3：家长给孩子打印英语默写单，需要每次手动输入单词吗？**  
+不需要。WordKey 内置小学、初中、高中同步教材及 RAZ/K–5 词库，并自动收集孩子的错词，可一键生成整洁的 A4 英语默写单直接打印。
+
+**Q4：插件完全离线可用吗？会不会上传我的浏览记录或 API Key？**  
+完全离线可用且无需注册账号。所有词库、生词资产与复习数据 100% 存储在本地 `chrome.storage.local`，默认采用「按需提词」并支持「纯净零注入模式」；即使开启可选的 BYOK AI 释义，API Key 也只留在本地，导出备份时会自动剔除。
+
+---
+
+### 立即体验与安装
+
+- **Chrome 应用商店免费安装**：[WordKey — Offline Vocabulary Typing & Extractor](https://chromewebstore.google.com/detail/iojhmhhfojajolmjaehcajahbocnclml?utm_source=wordsmaster&utm_medium=seo&utm_campaign=launch_v130)
+- **免安装 Web 版在线试打**：[WordKey 在线练习平台 (learn.wordsmaster.app)](https://learn.wordsmaster.app/)
+- **更新日志、隐私说明与词库许愿（GitHub）**：[datashowme-me/wordkey-chrome-extension](https://github.com/datashowme-me/wordkey-chrome-extension)
+- **扩展隐私政策**：[WordKey Chrome Extension Privacy Policy](/wordKey_privacy/)
