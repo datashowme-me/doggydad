@@ -36,12 +36,30 @@ class PixelFxEngine {
   private animId: number | null = null;
   private lastTime = 0;
   private isEnabled = true;
+  private resizeHandler = () => this.resize();
+  private resizeBound = false;
+
+  /**
+   * pixelfx bitmap fonts only support ASCII A-Z, 0-9, +, -, !, ?, and spaces.
+   * Strip unsupported characters and fall back so banners never render blank.
+   */
+  private toPixelText(text: string, fallback: string): string {
+    const cleaned = text
+      .toUpperCase()
+      .replace(/[^A-Z0-9 +\-!?]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return /[A-Z0-9]/.test(cleaned) ? cleaned : fallback;
+  }
 
   public init(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d', { willReadFrequently: false });
     this.resize();
-    window.addEventListener('resize', () => this.resize(), { passive: true });
+    if (!this.resizeBound) {
+      window.addEventListener('resize', this.resizeHandler, { passive: true });
+      this.resizeBound = true;
+    }
     console.log('[PixelFX] Initialized with 8 retro visual effects from patch-gg/pixelfx.');
   }
 
@@ -229,7 +247,7 @@ class PixelFxEngine {
 
     const inst = this.createInstance(comboCounterMod, {
       count: streak,
-      label: 'COMBO 连对',
+      label: 'COMBO',
       seed: streak + 12
     }, x, y, 2.1);
 
@@ -285,7 +303,7 @@ class PixelFxEngine {
     const y = window.innerHeight * 0.45;
 
     const inst = this.createInstance(levelUpMod, {
-      text,
+      text: this.toPixelText(text, 'LEVEL UP!'),
       palette: ['#2a1405', '#5c3008', '#9a5a0e', '#d48e18', '#f5b92c', '#ffde5e', '#fff4bc', '#ffffff'],
       seed: 8
     }, x, y, 2.4);
@@ -324,7 +342,7 @@ class PixelFxEngine {
     setTimeout(() => {
       const ach = this.createInstance(achievementMod, {
         title: 'VICTORY!',
-        text: '速算大闯关通关',
+        text: 'STAGE CLEARED!',
         seed: 7
       }, cx, window.innerHeight * 0.22, 2.0);
       if (ach) {

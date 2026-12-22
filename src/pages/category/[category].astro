@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getCollection } from 'astro:content';
-import { categories, getPostDate, withBase, type CategoryKey } from '../../lib/blog';
+import { categories, getPostCategory, getPostDate, withBase, type CategoryKey } from '../../lib/blog';
 
 export function getStaticPaths() {
   return Object.keys(categories).map((category) => ({ params: { category }, props: { category } }));
@@ -12,7 +12,7 @@ const { category } = Astro.props as { category: CategoryKey };
 const categoryInfo = categories[category];
 const allPosts = await getCollection('posts');
 const posts = allPosts
-  .filter((post) => (post.data.category || post.slug.split('/')[0]) === category)
+  .filter((post) => getPostCategory(post) === category)
   .sort((a, b) => category === 'investment'
     ? a.slug.localeCompare(b.slug, 'en', { numeric: true })
     : getPostDate(b).getTime() - getPostDate(a).getTime());

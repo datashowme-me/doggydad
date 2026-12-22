@@ -62,7 +62,7 @@ export function readingTime(body = '') {
   return Math.max(1, Math.ceil(chineseCharacters / 400 + latinWords / 220));
 }
 
-export function relatedPosts<T extends { slug: string; data: { tags?: string[]; category?: string } }>(
+export function relatedPosts<T extends { slug: string; data: { tags?: string[]; category?: string; date?: string | Date; publishDate?: string | Date } }>(
   current: T,
   allPosts: T[],
   limit = 3

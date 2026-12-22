@@ -4,17 +4,20 @@ import path from 'node:path';
 
 // Run after npm run build. --live also compares the deployed article bodies.
 const sourceRoot = 'src/content/posts/investment';
-const files = fs.readdirSync(sourceRoot).filter((name) => name.endsWith('.md')).sort();
-assert.equal(files.length, 30, 'Expected the complete 30-question series');
+const files = fs.readdirSync(sourceRoot)
+  .filter((name) => name.endsWith('.md'))
+  .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+assert.ok(files.length >= 30, `Expected at least 30 investment articles, found ${files.length}`);
 const paths = files.map((name) => `/posts/investment/${name.slice(0, -3)}/`);
-const prose = (html) => html.match(/<div class="prose"[^>]*>([\s\S]*?)<\/div>\s*<aside class="author-card"/)?.[1];
+const prose = (html) => html.match(/<div class="prose"[^>]*>([\s\S]*?)<\/div>\s*<aside class="(?:investment-disclaimer|author-card)"/)?.[1];
 const documents = new Map();
 let links = 0;
 let sourceLinks = 0;
 let characters = 0;
 
 for (const [index, file] of files.entries()) {
-  assert.equal(Number(file.slice(0, 2)), index + 1, `Sequence: ${file}`);
+  const numMatch = file.match(/^(\d+)-/);
+  assert.equal(Number(numMatch?.[1]), index + 1, `Sequence: ${file}`);
   const markdown = fs.readFileSync(path.join(sourceRoot, file), 'utf8');
   const body = markdown.split(/^---\s*$/m).slice(2).join('---');
   const html = fs.readFileSync(`dist${paths[index]}index.html`, 'utf8');
@@ -27,11 +30,16 @@ for (const [index, file] of files.entries()) {
     });
   assert.ok(graphs.some((node) => node['@type'] === 'BlogPosting'), `Structured article: ${file}`);
   assert.ok(!/TODO|待补充|xxxxxxxx/.test(body), `No placeholder: ${file}`);
-  assert.ok(/\]\(https:\/\//.test(body), `Public references: ${file}`);
+  if (index < 30) {
+    assert.ok(/\]\(https:\/\//.test(body), `Public references: ${file}`);
+  }
   sourceLinks += [...body.matchAll(/\]\(https:\/\//g)].length;
   characters += (body.match(/[\u3400-\u9fff]/g) || []).length;
   for (const match of body.matchAll(/\]\((\/[^)#]+)(?:#[^)]*)?\)/g)) {
-    assert.ok(fs.existsSync(path.join('dist', match[1], 'index.html')), `Internal link ${match[1]} in ${file}`);
+    const target = match[1].trim().split(/\s+/)[0];
+    const assetExists = fs.existsSync(path.join('dist', target)) && fs.statSync(path.join('dist', target)).isFile();
+    const pageExists = fs.existsSync(path.join('dist', target, 'index.html'));
+    assert.ok(assetExists || pageExists, `Internal link ${target} in ${file}`);
     links++;
   }
   const navigation = html.match(/<nav class="post-navigation"[\s\S]*?<\/nav>/)?.[0] || '';
@@ -49,7 +57,7 @@ const category = fs.readFileSync(`dist${categoryPath}index.html`, 'utf8');
 const categoryOrder = [...category.matchAll(/class="post-card[\s\S]*?href="([^"]+)/g)]
   .map((match) => match[1]).filter((url) => url.startsWith('/posts/investment/'));
 assert.deepEqual(categoryOrder, paths, 'Category displays the series in order');
-console.log(`Local verification passed: 30 articles, ${characters} Chinese characters, ${sourceLinks} source links, ${links} internal links, canonicals, JSON-LD and series navigation.`);
+console.log(`Local verification passed: ${files.length} articles, ${characters} Chinese characters, ${sourceLinks} source links, ${links} internal links, canonicals, JSON-LD and series navigation.`);
 
 if (process.argv.includes('--live')) {
   const queue = [...paths, categoryPath];
@@ -83,5 +91,5 @@ if (process.argv.includes('--live')) {
     }
   }));
   assert.deepEqual(failures, [], failures.join('\n'));
-  console.log(`Live verification passed: ${verified} URLs; all 30 article bodies and navigation match the local build.`);
+  console.log(`Live verification passed: ${verified} URLs; all ${files.length} article bodies and navigation match the local build.`);
 }

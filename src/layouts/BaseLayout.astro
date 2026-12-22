@@ -315,8 +315,11 @@ const navItems = [
     </script>
 
     <script is:inline>
-      const storedTheme = localStorage.getItem('theme');
-      const preferredTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var storedTheme = null;
+      try {
+        storedTheme = localStorage.getItem('theme');
+      } catch (e) {}
+      var preferredTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = storedTheme || preferredTheme;
     </script>
   </head>
@@ -389,7 +392,9 @@ const navItems = [
       themeToggle?.addEventListener('click', () => {
         const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
         root.dataset.theme = nextTheme;
-        localStorage.setItem('theme', nextTheme);
+        try {
+          localStorage.setItem('theme', nextTheme);
+        } catch {}
       });
 
       function setMenuOpen(open: boolean) {
@@ -432,6 +437,7 @@ const navItems = [
     color-scheme: light;
     --color-bg: #f8f6f0;
     --color-surface: #f3f0e8;
+    --color-surface-alt: #fffdf7;
     --color-surface-raised: #fffdf7;
     --color-heading: #23231f;
     --color-text: #363731;
@@ -440,20 +446,26 @@ const navItems = [
     --color-border: #d8d5c8;
     --color-border-strong: #a6a497;
     --color-accent: #973d31;
+    --color-primary: var(--color-accent);
     --color-accent-soft: #f0dfd7;
     --color-code: #272521;
     --font-sans: 'Avenir Next', Avenir, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
     --font-serif: Georgia, 'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', 'SimSun', serif;
+    --shadow-sm: 0 2px 8px rgba(75, 58, 38, .06);
+    --shadow-md: 0 8px 24px rgba(75, 58, 38, .08);
+    --shadow-lg: 0 18px 45px rgba(75, 58, 38, .12);
     --shadow-raised: 0 18px 45px rgba(75, 58, 38, .08);
     --radius-sm: .35rem;
     --radius-md: .4rem;
     --radius-lg: .7rem;
+    --radius-xl: 1rem;
   }
 
   [data-theme='dark'] {
     color-scheme: dark;
     --color-bg: #201f1b;
     --color-surface: #23231f;
+    --color-surface-alt: #2c2823;
     --color-surface-raised: #2c2823;
     --color-heading: #f3eee5;
     --color-text: #ddd5c8;
@@ -462,8 +474,12 @@ const navItems = [
     --color-border: #403a32;
     --color-border-strong: #62584b;
     --color-accent: #ee9e88;
+    --color-primary: var(--color-accent);
     --color-accent-soft: #51342b;
     --color-code: #171614;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, .2);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, .26);
+    --shadow-lg: 0 18px 45px rgba(0, 0, 0, .34);
     --shadow-raised: 0 18px 45px rgba(0, 0, 0, .22);
   }
 

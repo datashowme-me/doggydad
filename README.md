@@ -24,7 +24,7 @@ npm install
 npm run dev
 ```
 
-开发地址：`http://localhost:4321/`
+开发地址：`http://localhost:3000/`
 
 ## 构建与预览
 
@@ -119,6 +119,7 @@ Markdown 正文可以从 `#` 开始；构建时会自动将正文中的第一个
 - `reading-notes`：读书笔记
 - `turing-award`：图灵奖系列
 - `tech-learning`：技术学习
+- `investment`：投资笔记
 - `general`：随笔
 
 ## 代码托管与部署

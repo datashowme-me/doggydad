@@ -1,5 +1,5 @@
 // WordsMaster PWA Service Worker
-const CACHE_NAME = 'wordsmaster-cache-v2';
+const CACHE_NAME = 'wordsmaster-cache-v3';
 const PRECACHE_URLS = [
   '/',
   '/games/',
@@ -11,6 +11,23 @@ const PRECACHE_URLS = [
   '/icon-192.png',
   '/icon-512.png'
 ];
+
+const BYPASS_PATHS = new Set([
+  '/games/fruitwave/game.js',
+  '/rss.xml',
+  '/llms.txt',
+  '/robots.txt',
+  '/sitemap.xml',
+  '/sitemap-index.xml',
+  '/sitemap-0.xml'
+]);
+
+function isImmutableAsset(pathname) {
+  return (
+    pathname.startsWith('/_astro/') ||
+    pathname.startsWith('/games/fruitwave/vendor/')
+  );
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -36,8 +53,19 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Navigation requests: Network first, fall back to cached page
+  const url = new URL(req.url);
+  // Never intercept cross-origin requests (analytics, comments, CDNs, etc.)
+  if (url.origin !== self.location.origin) return;
+  // Respect non-cacheable scripts and feeds
+  if (BYPASS_PATHS.has(url.pathname)) return;
+
+  // Navigation requests: Network first, fall back to cached page or homepage
   if (req.mode === 'navigate') {
+    const offlineFallback = url.pathname.startsWith('/games/words/')
+      ? '/games/words/standalone.html'
+      : url.pathname.startsWith('/games/math/')
+        ? '/games/math/standalone.html'
+        : '/';
     event.respondWith(
       fetch(req)
         .then((res) => {
@@ -47,22 +75,39 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('/games/words/standalone.html')))
+        .catch(() => caches.match(req).then((cached) => cached || caches.match(offlineFallback) || caches.match('/')))
     );
     return;
   }
 
-  // Static assets: Cache first, fallback to network
+  // Hashed / immutable assets: Cache first, fallback to network
+  if (isImmutableAsset(url.pathname)) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+
+  // Other same-origin static assets: Stale-while-revalidate so updates propagate
   event.respondWith(
     caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
-        if (res && res.status === 200 && (req.url.startsWith('http://') || req.url.startsWith('https://'))) {
+      const networkFetch = fetch(req).then((res) => {
+        if (res && res.status === 200) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
         }
         return res;
       });
+      return cached || networkFetch;
     })
   );
 });

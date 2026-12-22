@@ -71,12 +71,14 @@ export default defineConfig({
   integrations: [
     sitemap({
       customPages: [
-        'https://wordsmaster.app/games/artcatcher/',
-        'https://wordsmaster.app/games/nipponciv/'
+        `${site.replace(/\/$/, '')}/games/artcatcher/`,
+        `${site.replace(/\/$/, '')}/games/nipponciv/`
       ],
       filter: (page) =>
         !page.includes('/posts/general/getting-started') &&
-        !page.includes('/sitemap.xml'),
+        !page.includes('/sitemap.xml') &&
+        !page.includes('/games/kousuan') &&
+        !/\/search\/?$/.test(page),
       serialize(item) {
         const cleanUrl = item.url.replace(/\/$/, '');
         const origin = site.replace(/\/$/, '');
@@ -92,7 +94,13 @@ export default defineConfig({
 
         // 2. Blog posts (real frontmatter / file dates)
         if (cleanUrl.startsWith(`${origin}/posts/`)) {
-          const rawSlug = cleanUrl.slice(`${origin}/posts/`.length).toLowerCase();
+          const encodedSlug = cleanUrl.slice(`${origin}/posts/`.length);
+          let rawSlug = encodedSlug.toLowerCase();
+          try {
+            rawSlug = decodeURIComponent(encodedSlug).toLowerCase();
+          } catch {
+            // keep rawSlug if malformed percent-encoding
+          }
           const dateStr = postDates.get(rawSlug);
           if (dateStr) {
             item.lastmod = new Date(dateStr);

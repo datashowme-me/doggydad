@@ -106,8 +106,8 @@ const structuredData = [
   title={`${post.data.title} — DoggyDad`}
   description={post.data.description}
   image={ogImage}
-  imageWidth={1400}
-  imageHeight={788}
+  imageWidth={ogImage ? 1400 : 1200}
+  imageHeight={ogImage ? 788 : 630}
   keywords={post.data.keywords?.length ? post.data.keywords : post.data.tags}
   article={{
     publishedTime: published,

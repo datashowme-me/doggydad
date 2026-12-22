@@ -257,7 +257,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 专为少儿、学生与英语爱好者打造的沉浸式单词游戏。融合 <strong>大陆牛津版 + 统编人教PEP版（1-6年级全套教材同步）</strong>、<strong>A4单词打卡练习卷打印</strong>、<strong>生词本闭环专训</strong>、<strong>亲子成长勋章墙</strong>、<strong>字母气泡拼词</strong>、<strong>听音辨词小侦探</strong>、<strong>限时冲关狂飙 (1/2/3分钟)</strong> 与 <strong>单词连连看消消乐</strong>。涵盖牛津与人教PEP全学段、动物、果蔬、日常等 15 大精选词库，支持慢速发音跟读、PixelFX 像素打击特效与移动端触觉振动。
               </p>
               <div class="math-hero-actions">
-                <a class="btn-primary-action" style="background:#0284c7;" href={`${base}/games/words/`}>
+                <a class="btn-primary-action" style="background:#0284c7; color:#ffffff;" href={`${base}/games/words/`}>
                   🎮 立即开始单词冒险
                 </a>
                 <a class="btn-secondary-action" href={`${base}/games/words/standalone.html`} target="_blank" rel="noopener">
@@ -555,7 +555,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   .tab-item.active {
     background: var(--color-primary);
-    color: #ffffff;
+    color: var(--color-bg);
     border-color: var(--color-primary);
     box-shadow: 0 4px 14px color-mix(in srgb, var(--color-primary) 35%, transparent);
   }
@@ -572,8 +572,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     border-radius: 999px;
   }
   .tab-item.active .tab-count {
-    background: rgba(255, 255, 255, 0.25);
-    color: #ffffff;
+    background: color-mix(in srgb, var(--color-bg) 22%, transparent);
+    color: var(--color-bg);
   }
 
   .tab-pill {
@@ -585,8 +585,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     font-weight: 700;
   }
   .tab-item.active .tab-pill {
-    background: rgba(255, 255, 255, 0.25);
-    color: #ffffff;
+    background: color-mix(in srgb, var(--color-bg) 22%, transparent);
+    color: var(--color-bg);
   }
 
   /* 选项卡内容区 */
@@ -888,7 +888,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     align-items: center;
     gap: 0.5rem;
     background: var(--color-primary);
-    color: #ffffff;
+    color: var(--color-bg);
     font-weight: 700;
     font-size: 1rem;
     padding: 0.75rem 1.4rem;

@@ -108,9 +108,9 @@ const homeItems = visiblePosts.map((post, index) => ({
 
             <div class="zen-dock-right" style="display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;">
               <div class="zen-time-controls" role="radiogroup" aria-label="限时冲刺" style="display: inline-flex; border: 1px solid var(--color-border, #e2e8f0); border-radius: 6px; background: var(--color-surface, #ffffff); padding: 0.12rem; gap: 0.15rem;">
-                <button type="button" class="zen-time-btn wk-time-pill" data-time="60" style="padding: 0.18rem 0.52rem; border: 0; border-radius: 4px; background: transparent; color: var(--color-text-muted, #64748b); font-size: 0.73rem; font-weight: 600; font-family: ui-monospace, monospace; cursor: pointer;">1m</button>
-                <button type="button" class="zen-time-btn wk-time-pill active" data-time="120" style="padding: 0.18rem 0.52rem; border: 0; border-radius: 4px; background: var(--color-heading, #0f172a); color: var(--color-bg, #ffffff); font-size: 0.73rem; font-weight: 600; font-family: ui-monospace, monospace; cursor: pointer;">2m</button>
-                <button type="button" class="zen-time-btn wk-time-pill" data-time="0" style="padding: 0.18rem 0.52rem; border: 0; border-radius: 4px; background: transparent; color: var(--color-text-muted, #64748b); font-size: 0.73rem; font-weight: 600; font-family: ui-monospace, monospace; cursor: pointer;">∞</button>
+                <button type="button" class="zen-time-btn wk-time-pill" data-time="60">1m</button>
+                <button type="button" class="zen-time-btn wk-time-pill active" data-time="120">2m</button>
+                <button type="button" class="zen-time-btn wk-time-pill" data-time="0">∞</button>
               </div>
               <span class="zen-timer-clock" id="timer-counter" style="font-family: ui-monospace, monospace; font-size: 0.86rem; font-weight: 700; color: var(--color-heading, #0f172a); padding: 0.2rem 0.4rem; font-variant-numeric: tabular-nums;">02:00</span>
               <button type="button" class="zen-mini-btn" id="sound-toggle-btn" title="机械按键音开关" aria-label="按键音" style="display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.22rem 0.5rem; border: 1px solid var(--color-border, #e2e8f0); border-radius: 6px; background: var(--color-surface, #ffffff); color: var(--color-text-muted, #64748b); font-size: 0.74rem; cursor: pointer;">
@@ -585,7 +585,8 @@ const homeItems = visiblePosts.map((post, index) => ({
 
   // 快捷键 1, 2, 3 秒切 Tab: 1=单词练习, 2=游戏实验室, 3=博客文章
   window.addEventListener('keydown', (e) => {
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
     if (e.key === '1') {
       e.preventDefault();
       switchTab('words');
@@ -985,7 +986,12 @@ const homeItems = visiblePosts.map((post, index) => ({
   function playSuccessDing() {
     if (!soundEnabled) return;
     try {
-      if (!audioCtx) audioCtx = new AudioContext();
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
       const osc1 = audioCtx.createOscillator();
       const osc2 = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
@@ -1203,7 +1209,7 @@ const homeItems = visiblePosts.map((post, index) => ({
     wkVicModal?.classList.add('hidden');
   }
 
-  function renderCurrentWord() {
+  function renderCurrentWord(resetBubbles = true) {
     const bank = getActiveBank();
     const entry = bank[currentWordIndex];
     if (!entry || !lettersTrack) return;
@@ -1269,7 +1275,9 @@ const homeItems = visiblePosts.map((post, index) => ({
     const nextCharToType = entry.word[typedInput.length] || '';
     updateFingerRadar(nextCharToType);
 
-    renderLetterBubbles(entry.word);
+    if (resetBubbles) {
+      renderLetterBubbles(entry.word);
+    }
   }
 
   function renderLetterBubbles(targetWord: string) {
@@ -1322,71 +1330,67 @@ const homeItems = visiblePosts.map((post, index) => ({
 
     const targetWord = currentEntry.word;
     const nextCharIndex = typedInput.length;
+    if (nextCharIndex >= targetWord.length) return;
 
     totalKeystrokes++;
 
-    if (nextCharIndex < targetWord.length) {
-      const expectedChar = targetWord[nextCharIndex].toLowerCase();
-      if (char.toLowerCase() === expectedChar) {
-        typedInput += targetWord[nextCharIndex];
-        correctKeystrokes++;
-        playKeySound(true);
+    const expectedChar = targetWord[nextCharIndex].toLowerCase();
+    if (char.toLowerCase() === expectedChar) {
+      typedInput += targetWord[nextCharIndex];
+      correctKeystrokes++;
+      playKeySound(true);
 
-        // 标记气泡使用
-        if (bubbleId !== undefined) {
-          const b = bubbleList.find(x => x.id === bubbleId);
-          if (b) b.used = true;
-        } else {
-          const b = bubbleList.find(x => x.char.toLowerCase() === char.toLowerCase() && !x.used);
-          if (b) b.used = true;
-        }
-        updateBubbleUsedState();
-
-        // 触发 PixelFX 命中动效
-        pixelFx.triggerCorrect(lettersTrack, streak, true);
-
-        // 单词全部拼写完成
-        if (typedInput.length === targetWord.length) {
-          streak++;
-          if (streak > maxStreak) maxStreak = streak;
-          score += 10 + streak * 2;
-          if (scoreCounter) scoreCounter.textContent = String(score);
-
-          playSuccessDing();
-          pronounceWord(targetWord);
-          if (streakCounter) streakCounter.textContent = `🔥 ${streak}`;
-
-          // 触发 PixelFX 连击或大通关动效
-          pixelFx.triggerCorrect(trainerCard, streak, true);
-          if (streak >= 3 && (streak % 3 === 0 || streak % 5 === 0)) {
-            pixelFx.triggerCombo(streak, trainerCard);
-          }
-
-          setTimeout(() => {
-            currentWordIndex = (currentWordIndex + 1) % bank.length;
-            typedInput = '';
-            if (currentWordIndex === 0) {
-              pixelFx.triggerLevelUp(`进入下一个挑战!`);
-            }
-            renderCurrentWord();
-          }, 450);
-        }
+      // 标记气泡使用
+      if (bubbleId !== undefined) {
+        const b = bubbleList.find(x => x.id === bubbleId);
+        if (b) b.used = true;
       } else {
-        streak = 0;
-        playKeySound(false);
-        if (streakCounter) streakCounter.textContent = `🔥 0`;
-        trainerCard?.classList.add('shake-card');
-        setTimeout(() => trainerCard?.classList.remove('shake-card'), 260);
-
-        // 触发 PixelFX 护盾碎裂反馈
-        pixelFx.triggerWrong(lettersTrack, trainerCard);
+        const b = bubbleList.find(x => x.char.toLowerCase() === char.toLowerCase() && !x.used);
+        if (b) b.used = true;
       }
+      updateBubbleUsedState();
 
-      const acc = totalKeystrokes > 0 ? Math.round((correctKeystrokes / totalKeystrokes) * 100) : 100;
-      if (accuracyCounter) accuracyCounter.textContent = `${acc}%`;
+      // 单词全部拼写完成
+      if (typedInput.length === targetWord.length) {
+        streak++;
+        if (streak > maxStreak) maxStreak = streak;
+        score += 10 + streak * 2;
+        if (scoreCounter) scoreCounter.textContent = String(score);
 
-      renderCurrentWord();
+        playSuccessDing();
+        pronounceWord(targetWord);
+        if (streakCounter) streakCounter.textContent = `🔥 ${streak}`;
+
+        // 触发 PixelFX 连击或大通关动效（内部按连击数自动触发 combo）
+        pixelFx.triggerCorrect(trainerCard, streak, true);
+
+        setTimeout(() => {
+          currentWordIndex = (currentWordIndex + 1) % bank.length;
+          typedInput = '';
+          if (currentWordIndex === 0) {
+            pixelFx.triggerLevelUp('NEXT ROUND!');
+          }
+          renderCurrentWord(true);
+        }, 450);
+      } else {
+        // 单字母命中动效
+        pixelFx.triggerCorrect(lettersTrack, 1, false);
+      }
+    } else {
+      streak = 0;
+      playKeySound(false);
+      if (streakCounter) streakCounter.textContent = `🔥 0`;
+      trainerCard?.classList.add('shake-card');
+      setTimeout(() => trainerCard?.classList.remove('shake-card'), 260);
+
+      // 触发 PixelFX 护盾碎裂反馈
+      pixelFx.triggerWrong(lettersTrack, trainerCard);
     }
+
+    const acc = totalKeystrokes > 0 ? Math.round((correctKeystrokes / totalKeystrokes) * 100) : 100;
+    if (accuracyCounter) accuracyCounter.textContent = `${acc}%`;
+
+    renderCurrentWord(false);
   }
 
   function handleBackspace() {
@@ -1403,7 +1407,7 @@ const homeItems = visiblePosts.map((post, index) => ({
       }
     }
     updateBubbleUsedState();
-    renderCurrentWord();
+    renderCurrentWord(false);
   }
 
   function handleHint() {
@@ -1426,9 +1430,8 @@ const homeItems = visiblePosts.map((post, index) => ({
       typedInput = '';
       streak = 0;
       if (streakCounter) streakCounter.textContent = '0';
-      renderCurrentWord();
-      const selectedOption = deckSelect.options[deckSelect.selectedIndex];
-      pixelFx.triggerLevelUp(`切换词库: ${selectedOption?.text || selectedKey}`);
+      renderCurrentWord(true);
+      pixelFx.triggerLevelUp('DECK READY!');
     }
   });
 
@@ -1444,8 +1447,8 @@ const homeItems = visiblePosts.map((post, index) => ({
         typedInput = '';
         streak = 0;
         if (streakCounter) streakCounter.textContent = '0';
-        renderCurrentWord();
-        pixelFx.triggerLevelUp(`切换词库: ${btn.textContent?.trim()}`);
+        renderCurrentWord(true);
+        pixelFx.triggerLevelUp('DECK READY!');
       }
     });
   });
@@ -1493,12 +1496,13 @@ const homeItems = visiblePosts.map((post, index) => ({
     if (streakCounter) streakCounter.textContent = '0';
     currentWordIndex = (currentWordIndex + 1) % bank.length;
     typedInput = '';
-    renderCurrentWord();
+    renderCurrentWord(true);
   });
 
   resetStatsBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
     streak = 0;
+    maxStreak = 0;
     score = 0;
     totalKeystrokes = 0;
     correctKeystrokes = 0;
@@ -1508,7 +1512,7 @@ const homeItems = visiblePosts.map((post, index) => ({
     if (scoreCounter) scoreCounter.textContent = '0';
     if (accuracyCounter) accuracyCounter.textContent = '100%';
     startTimer();
-    renderCurrentWord();
+    renderCurrentWord(true);
   });
 
   // 结算弹窗重启与关闭
@@ -1516,12 +1520,16 @@ const homeItems = visiblePosts.map((post, index) => ({
     closeVictoryModal();
     score = 0;
     streak = 0;
+    maxStreak = 0;
+    totalKeystrokes = 0;
+    correctKeystrokes = 0;
     currentWordIndex = 0;
     typedInput = '';
     if (scoreCounter) scoreCounter.textContent = '0';
     if (streakCounter) streakCounter.textContent = '0';
+    if (accuracyCounter) accuracyCounter.textContent = '100%';
     startTimer();
-    renderCurrentWord();
+    renderCurrentWord(true);
   });
   wkVicCloseBtn?.addEventListener('click', closeVictoryModal);
 
@@ -1567,7 +1575,7 @@ const homeItems = visiblePosts.map((post, index) => ({
       return;
     }
 
-    if (e.key.length === 1 && /^[a-zA-Z]$/.test(e.key) && !e.metaKey && !e.ctrlKey) {
+    if (e.key.length === 1 && /^[a-zA-Z]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
       handleKeystroke(e.key);
     }
@@ -2755,7 +2763,7 @@ const homeItems = visiblePosts.map((post, index) => ({
   }
   .zen-link-pill.zen-link-highlight:hover {
     background: var(--color-primary, #2563eb);
-    color: #fff;
+    color: var(--color-bg);
     border-color: var(--color-primary, #2563eb);
   }
 

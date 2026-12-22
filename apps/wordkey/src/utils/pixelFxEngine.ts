@@ -190,7 +190,7 @@ class PixelFxEngine {
 
   // 4. 连击数字特效 (Combo Counter)
   public triggerCombo(x: number, y: number, count: number, scale = 2.6) {
-    const inst = this.createInstance(comboCounterMod, { combo: count }, x, y, scale);
+    const inst = this.createInstance(comboCounterMod, { count }, x, y, scale);
     if (inst) {
       this.instances.push(inst);
       this.ensureLoop();
