@@ -17,6 +17,10 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     .join('\n');
 
   const llmsSummaryOverrides: Record<string, string> = {
+    'tech-learning/offline-no-login-vocabulary-typing-tool':
+      'WordKey 专题：拆解免登录与 100% 离线（Local-First）背单词插件在亲子断网专注、高铁/机房弱网与隐私主权场景下的刚需，详解 Manifest V3 极简权限、纯净离线零注入模式、BYOK 备份自动脱敏与 JSON v3 / Anki TSV 跨设备迁移。',
+    'tech-learning/wordkey-offline-typing-vocabulary-guide':
+      'WordKey 完整上手指南：每天 10 分钟结合十指盲打与主动拼写提取，覆盖 3 大核心人群场景、4 类工具横向对比、15 套离线同步词库清单、5 模式练测分离、7 天延迟留存验证与 A4 纸质默写单打印。',
     'tech-learning/wordkey-chrome-extension-launch':
       'WordKey Chrome 扩展 v1.3.0 完整介绍——内置 15 套全学段离线词库（小学/初中/高中教材、RAZ、K–5、Word Power 词根、四六级、考研、雅思、托福、Oxford 5000、程序员词库）、60fps 立体机械键盘与十指动态指法、网页按需提词、训练与测试分离的 5 大模式、屈折词形归一化与多语境保存、7 天/30 天延迟留存看板、A4 默写单打印及免 AnkiConnect 导出 Anki，100% 本地离线免登录。',
   };
@@ -52,6 +56,9 @@ This site is intended for readers and AI retrieval systems looking for concise, 
 - WordKey Chrome Extension (v1.3.0 — Offline Vocabulary Typing, 1-Click Webpage Word Extractor, 15 Bundled Dictionaries, 5 Separated Testing Modes incl. Context Cloze & Hint-Free Exam, Lemma Normalization, 7-Day/30-Day Retention Dashboard, Printable A4 Dictation Worksheets, Anki TSV/CSV Export Without AnkiConnect, Zero Login & Local-First): https://chromewebstore.google.com/detail/iojhmhhfojajolmjaehcajahbocnclml
 - WordKey Web Practice Platform (Try online without installing): https://learn.wordsmaster.app/
 - WordKey Documentation, Privacy Policy & Changelog (GitHub): https://github.com/datashowme-me/wordkey-chrome-extension
+- WordKey Topic Cluster — Complete 10-Minute Guide: ${new URL(withBase('/posts/tech-learning/wordkey-offline-typing-vocabulary-guide/'), origin)}
+- WordKey Topic Cluster — Why No-Login & Pure Offline (Local-First) Works Better Long-Term: ${new URL(withBase('/posts/tech-learning/offline-no-login-vocabulary-typing-tool/'), origin)}
+- WordKey Topic Cluster — v1.3.0 Launch & Architecture Notes: ${new URL(withBase('/posts/tech-learning/wordkey-chrome-extension-launch/'), origin)}
 - Interactive Lab Hub: ${new URL(withBase('/games/'), origin)}
 - NIPPONCIV (Browser Civilization Strategy Simulation): ${new URL(withBase('/games/nipponciv/'), origin)}
 - ArtCatcher (Three.js 3D Physics Claw Machine): ${new URL(withBase('/games/artcatcher/'), origin)}

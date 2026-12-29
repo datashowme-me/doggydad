@@ -1,6 +1,7 @@
 ---
 title: "每天 10 分钟边练盲打边背单词：WordKey 离线英语默写 Chrome 插件完整指南"
 date: '2026-12-27'
+updatedDate: '2026-12-28'
 description: "告别看一遍眼熟、合上书拼不出。WordKey 是 100% 离线免登录 Chrome 插件，内置小学到雅思 15 套同步词库，支持十指盲打、网页提词、练测分离、7 天留存验证与 A4 默写单打印。"
 keywords: [WordKey, 背单词插件, 离线英语默写, 十指盲打, Chrome扩展, 网页提词, 7天留存验证, A4英语默写单, Anki导出]
 tags:
@@ -174,6 +175,8 @@ takeaways:
 2. **权限最小化（Manifest V3）**：仅声明 `sidePanel`、`storage`、`contextMenus`、`activeTab`、`scripting`；只有当你主动点击「提取当前网页生词」时才临时读取当前页文本，默认提供**纯净离线零注入模式**，绝不在无关网页后台注入脚本。
 3. **可选 BYOK 安全隔离**：如果你希望针对冷门专业词调用自己的大模型接口生成语境释义，可自填 API Key；导出 JSON 备份迁移设备时，系统会**自动剥离密钥字段**，防止误泄露。
 
+想进一步了解纯离线断网场景、Manifest V3 权限边界以及无云账号如何用 JSON v3 / Anki TSV 稳妥防丢，可继续阅读专题深挖：[不用注册、断网秒开：为什么免登录+纯离线背单词插件更适合长期坚持？](/posts/tech-learning/offline-no-login-vocabulary-typing-tool/)。
+
 <figure class="wkg-fig">
   <svg viewBox="0 0 680 202" role="img" aria-label="WordKey Local-First 本地优先架构、词形归并、免 AnkiConnect 导出与 BYOK 密钥隔离示意图">
     <rect class="wkg-bg" x="8" y="8" width="664" height="186" rx="10" />
@@ -237,6 +240,7 @@ takeaways:
 
 ### 延伸阅读
 
+- [不用注册、断网秒开：为什么免登录+纯离线背单词插件更适合长期坚持？](/posts/tech-learning/offline-no-login-vocabulary-typing-tool/) —— 拆解 Local-First 架构、断网刚需场景、MV3 极简权限与无账号防丢备份策略。
 - [WordKey v1.3.0 正式发布：离线英语打字背词、网页一键提词与 7 天留存验证 Chrome 插件](/posts/tech-learning/wordkey-chrome-extension-launch/) —— 查看 v1.3.0 完整版本更新说明。
 - [选择题满分，实战只有 4 分：我是如何重新学会读一本书的](/posts/reading-notes/the-mom-test-ai-roleplay-reading-method/) —— 我们拿「指法背单词」插件做用户需求访谈复盘的幕后记录。
 - 浏览更多工具与工程实践：[技术学习专栏](/category/tech-learning/) ｜ [关于作者 DoggyDad](/about/) ｜ [WordKey 隐私政策](/wordKey_privacy/)。

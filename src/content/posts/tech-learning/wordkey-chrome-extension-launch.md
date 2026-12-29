@@ -1,7 +1,7 @@
 ---
 title: "WordKey v1.3.0 正式发布：离线英语打字背词、网页一键提词与 7 天留存验证 Chrome 插件"
 date: '2026-12-04'
-updatedDate: '2026-12-14'
+updatedDate: '2026-12-28'
 description: "WordKey Chrome 扩展（v1.3.0）内置 15 套全学段离线词库（含小初高教材/四六级/雅思/托福/程序员），支持 Chrome 侧边栏网页一键提词、60fps 十指盲打机械键盘音效、跟打/默写/听写/语境填空/无提示独立测试 5 大模式、7 天延迟留存看板、A4 默写单打印与免 AnkiConnect 导出 Anki，100% 本地离线零追踪。"
 keywords: [WordKey, Chrome扩展, Chrome插件, 英语单词盲打, 打字背单词, 标准指法练习, 离线词库, 机械键盘音效, 网页提词, 7天留存验证, 语境填空, Anki导出, BYOK, 隐私优先]
 tags:
@@ -366,6 +366,8 @@ takeaways:
 
 - **零账号、零云端追踪**：WordKey 不要求注册登录、不设开发者后台、不收集浏览历史；你的所有词表进度、错题记录与自定义设置 100% 存储在浏览器本地（`chrome.storage.local`）。完整隐私说明可随时查阅 [WordKey Chrome Extension Privacy Policy](/wordKey_privacy/)。
 - **可选 BYOK（Bring Your Own Key）个人 AI 语境释义**：针对希望深入拆解长难句或一词多义的进阶读者，我们在全屏工作台提供了可选的「设置 · BYOK」入口——你可以填入自己的 **DeepSeek、OpenAI 兼容接口或 Google Gemini** API Key，请求从你的浏览器直连官方接口，密钥仅保存在本地，导出备份时也会自动剔除，绝不经过第三方中转服务器。
+
+关于免登录与纯离线（Local-First）的技术实现、断网场景取舍及无云账号数据防丢方案，可进一步阅读专题文章：[不用注册、断网秒开：为什么免登录+纯离线背单词插件更适合长期坚持？](/posts/tech-learning/offline-no-login-vocabulary-typing-tool/)；如需每天 10 分钟分步上手节奏，可参阅 [WordKey 离线英语默写 Chrome 插件完整指南](/posts/tech-learning/wordkey-offline-typing-vocabulary-guide/)。
 
 ---
 
